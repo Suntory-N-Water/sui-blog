@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -9,6 +9,7 @@ type Block = {
   name?: string;
   input?: { questions?: { options?: { label?: string }[] }[] };
 };
+
 type Entry = {
   type?: string;
   isMeta?: boolean;
@@ -24,11 +25,24 @@ if ((mode !== 'dump' && mode !== 'check') || !sessionId || (mode === 'check' && 
   process.exit(2);
 }
 
-const projectDir = process.cwd().replace(/[^A-Za-z0-9]/g, '-');
-const transcriptPath = join(homedir(), '.claude', 'projects', projectDir, `${sessionId}.jsonl`);
+function findTranscriptPath(id: string): string | null {
+  const projectsRoot = join(homedir(), '.claude', 'projects');
+  const projectDir = process.cwd().replace(/[^A-Za-z0-9]/g, '-');
+  const direct = join(projectsRoot, projectDir, `${id}.jsonl`);
+  if (existsSync(direct)) return direct;
+  if (!existsSync(projectsRoot)) return null;
+  for (const dir of readdirSync(projectsRoot, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const candidate = join(projectsRoot, dir.name, `${id}.jsonl`);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
 
-if (!existsSync(transcriptPath)) {
-  console.error(`セッションログが見つかりません: ${transcriptPath}`);
+const transcriptPath = findTranscriptPath(sessionId);
+
+if (!transcriptPath) {
+  console.error(`セッションログが見つかりません: ~/.claude/projects/*/${sessionId}.jsonl`);
   process.exit(2);
 }
 
@@ -38,10 +52,19 @@ function textOfToolResult(content: unknown): string {
   return '';
 }
 
-const entries = readFileSync(transcriptPath, 'utf8')
-  .split('\n')
-  .filter((line) => line.trim())
-  .map((line) => JSON.parse(line) as Entry);
+function parseJsonl(filePath: string): Entry[] {
+  const entries: Entry[] = [];
+  for (const line of readFileSync(filePath, 'utf8').split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      entries.push(JSON.parse(trimmed) as Entry);
+    } catch {}
+  }
+  return entries;
+}
+
+const entries = parseJsonl(transcriptPath);
 
 const optionLabels = new Set(
   entries.flatMap((entry) => {
@@ -61,7 +84,7 @@ function withoutPasted(text: string): string {
 
 function answersOf(toolResult: string): string[] {
   if (!/have been answered|The user answered/.test(toolResult)) return [];
-  return [...toolResult.matchAll(/"="([\s\S]*?)"(?=, "|\.\s|$)/g)]
+  return [...toolResult.matchAll(/"="([\s\S]*?)"(?=, "|\.\s|\.$|$)/g)]
     .map((m) => m[1])
     .filter((answer) => !optionLabels.has(answer));
 }
@@ -108,17 +131,66 @@ const normalize = (s: string) =>
     .toLowerCase()
     .replace(/(?<=\d),(?=\d{3})/g, '');
 
+function stripYamlQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1);
+  }
+  return trimmed;
+}
+
+function extractFrontmatterValues(frontmatter: string, keys: Set<string>): string[] {
+  const lines = frontmatter.split('\n');
+  const values: string[] = [];
+  let activeKey: string | null = null;
+
+  for (const line of lines) {
+    const keyMatch = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (keyMatch) {
+      const [, key, rest] = keyMatch;
+      if (keys.has(key)) {
+        if (/^[>|][+-]?$/.test(rest.trim())) {
+          activeKey = key;
+        } else {
+          activeKey = null;
+          const cleaned = stripYamlQuotes(rest);
+          if (cleaned) values.push(cleaned);
+        }
+      } else {
+        activeKey = null;
+      }
+      continue;
+    }
+
+    if (activeKey && /^\s+/.test(line)) {
+      const trimmed = line.trim();
+      if (trimmed) values.push(trimmed);
+    } else if (line.trim() !== '') {
+      activeKey = null;
+    }
+  }
+
+  return values;
+}
+
+function bodyLinesWithoutFenceLangs(body: string): string[] {
+  return body.split('\n').filter((line) => !/^\s*```/.test(line));
+}
+
 const talk = normalize(utterances.join('\n'));
 
 const article = readFileSync(articlePath, 'utf8');
 const frontmatterEnd = article.startsWith('---') ? article.indexOf('\n---', 3) : -1;
-const frontmatter = frontmatterEnd > 0 ? article.slice(0, frontmatterEnd) : '';
+const frontmatter = frontmatterEnd > 0 ? article.slice(3, frontmatterEnd).trim() : '';
 const body =
   frontmatterEnd > 0 ? article.slice(article.indexOf('\n', frontmatterEnd + 1) + 1) : article;
 
 const checkedLines = [
-  ...frontmatter.split('\n').filter((line) => /^(title|description):/.test(line)),
-  ...body.split('\n'),
+  ...extractFrontmatterValues(frontmatter, new Set(['title', 'description'])),
+  ...bodyLinesWithoutFenceLangs(body),
 ];
 
 const patterns: [string, RegExp][] = [
@@ -130,6 +202,7 @@ const patterns: [string, RegExp][] = [
 const missing = new Map<string, { kind: string; lines: Set<string> }>();
 
 for (const line of checkedLines) {
+  if (!line.trim()) continue;
   const withoutUrls = line.replace(patterns[0][1], ' ');
   for (const [kind, pattern] of patterns) {
     const target = kind === 'URL' ? line : withoutUrls;
