@@ -45,12 +45,12 @@ const MERMAID_FONT_TOKEN = '__site-font__';
 
 const MERMAID_THEME = {
   bg: 'transparent',
-  fg: 'light-dark(#333333, #ededed)',
-  accent: 'light-dark(#0066cc, #64b5ff)',
-  muted: 'light-dark(#595959, #b3b3b3)',
-  surface: 'light-dark(#f5f5f7, #333333)',
-  border: 'light-dark(#dbdbdb, #474747)',
-  line: 'light-dark(#dbdbdb, #474747)',
+  fg: 'light-dark(#162030, #dde5f0)',
+  accent: 'light-dark(#003b89, #8ecfff)',
+  muted: 'light-dark(#44536b, #9fadc2)',
+  surface: 'light-dark(#f2f6fa, #131c2c)',
+  border: 'light-dark(#dbe3ec, #22314b)',
+  line: 'light-dark(#dbe3ec, #22314b)',
   font: MERMAID_FONT_TOKEN,
   transparent: true,
   padding: 8,

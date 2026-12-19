@@ -2,26 +2,32 @@
 	--font-body: var(--font-latin), var(--font-jp);
 	--font-mono: var(--font-mono-latin), var(--font-jp), monospace;
 
+	--color-brand-light: #003b89;
+	--color-brand-dark: #8ecfff;
+	--color-mark-light: #d5f2ff;
+	--color-mark-dark: #1d3d5e;
+
 	--color-bg: light-dark(#ffffff, #0b1220);
 	--color-bg-subtle: light-dark(#ffffff, #0b1220);
-	--color-text: light-dark(#162030, #dde5f0);
+	--color-surface: light-dark(#f2f6fa, #131c2c);
 	--color-heading: light-dark(#0d1826, #eef3f9);
+	--color-text: light-dark(#162030, #dde5f0);
 	--color-text-secondary: light-dark(#44536b, #9fadc2);
 	--color-muted: light-dark(#6a7584, #707f97);
 	--color-border: light-dark(#dbe3ec, #22314b);
 	--color-border-subtle: light-dark(#dbe3ec, #22314b);
-	--color-surface: light-dark(#f2f6fa, #131c2c);
 	--color-rule-strong: light-dark(#162030, #c9d6e6);
-	--color-brand: light-dark(#003b89, #8ecfff);
+	--color-brand: light-dark(var(--color-brand-light), var(--color-brand-dark));
 	--color-brand-hover: light-dark(#002a63, #b3e0ff);
 	--color-brand-underline: light-dark(#7fb4e6, #35618f);
-	--color-mark: light-dark(#d5f2ff, #1d3d5e);
+	--color-on-brand: light-dark(#ffffff, #0b1220);
+	--color-mark: light-dark(var(--color-mark-light), var(--color-mark-dark));
 	--color-code-bg: light-dark(#0d1826, #17243b);
 	--color-code-bar: light-dark(#050c16, #0e192a);
 	--color-code-text: light-dark(#dde6f1, #dbe5f2);
 	--color-code-label: light-dark(#9aa8bd, #a3b1c6);
 	--color-code-rule: light-dark(#243348, #2d3d59);
-	--color-code-accent: #8ecfff;
+	--color-code-accent: var(--color-brand-dark);
 
 	--rule-width: 1px;
 	--rule-width-accent: 2px;
@@ -46,24 +52,45 @@
 		color-scheme: light;
 		--color-bg: #ffffff;
 		--color-bg-subtle: #ffffff;
-		--color-text: #162030;
+		--color-surface: #f2f6fa;
 		--color-heading: #0d1826;
+		--color-text: #162030;
 		--color-text-secondary: #44536b;
 		--color-muted: #6a7584;
 		--color-border: #dbe3ec;
 		--color-border-subtle: #dbe3ec;
-		--color-surface: #f2f6fa;
 		--color-rule-strong: #162030;
-		--color-brand: #003b89;
+		--color-brand: var(--color-brand-light);
 		--color-brand-hover: #002a63;
 		--color-brand-underline: #7fb4e6;
-		--color-mark: #d5f2ff;
+		--color-on-brand: #ffffff;
+		--color-mark: var(--color-mark-light);
 		--color-code-bg: #0d1826;
 		--color-code-bar: #050c16;
 		--color-code-text: #dde6f1;
 		--color-code-label: #9aa8bd;
 		--color-code-rule: #243348;
-		--color-code-accent: #8ecfff;
+		--color-code-accent: var(--color-brand-dark);
+	}
+}
+
+@media (forced-colors: active) {
+	:root:where(.site-root) {
+		--color-bg: Canvas;
+		--color-bg-subtle: Canvas;
+		--color-surface: Canvas;
+		--color-heading: CanvasText;
+		--color-text: CanvasText;
+		--color-text-secondary: CanvasText;
+		--color-muted: CanvasText;
+		--color-border: CanvasText;
+		--color-border-subtle: CanvasText;
+		--color-rule-strong: CanvasText;
+		--color-brand: LinkText;
+		--color-brand-hover: LinkText;
+		--color-brand-underline: LinkText;
+		--color-on-brand: Canvas;
+		--color-mark: Mark;
 	}
 }
 

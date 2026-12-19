@@ -47,6 +47,19 @@ const metaDescription = description ?? siteTagline;
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta name='color-scheme' content='light dark' />
+    <meta
+      name='theme-color'
+      content='#ffffff'
+      media='(prefers-color-scheme: light)'
+      data-theme-color='light'
+    />
+    <meta
+      name='theme-color'
+      content='#0b1220'
+      media='(prefers-color-scheme: dark)'
+      data-theme-color='dark'
+    />
     <Font cssVariable='--font-latin' preload />
     <Font cssVariable='--font-jp' />
     <Font cssVariable='--font-mono-latin' />
@@ -78,6 +91,14 @@ const metaDescription = description ?? siteTagline;
         const theme = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/)?.[1];
         if (theme === 'dark' || theme === 'light') {
           document.documentElement.classList.add(theme);
+          const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (colorSchemeMeta) {
+            colorSchemeMeta.setAttribute('content', theme);
+          }
+          const color = theme === 'dark' ? '#0b1220' : '#ffffff';
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+            meta.setAttribute('content', color);
+          });
         }
       })();
     </script>
@@ -248,11 +269,35 @@ const metaDescription = description ?? siteTagline;
         }
       }
 
+      function syncThemeMeta(theme: string) {
+        const colorSchemeMeta = document.querySelector<HTMLMetaElement>(
+          'meta[name="color-scheme"]',
+        );
+        if (colorSchemeMeta) {
+          colorSchemeMeta.content = theme === 'light' || theme === 'dark' ? theme : 'light dark';
+        }
+        const lightMeta = document.querySelector<HTMLMetaElement>('meta[data-theme-color="light"]');
+        const darkMeta = document.querySelector<HTMLMetaElement>('meta[data-theme-color="dark"]');
+        if (lightMeta && darkMeta) {
+          if (theme === 'light') {
+            lightMeta.content = '#ffffff';
+            darkMeta.content = '#ffffff';
+          } else if (theme === 'dark') {
+            lightMeta.content = '#0b1220';
+            darkMeta.content = '#0b1220';
+          } else {
+            lightMeta.content = '#ffffff';
+            darkMeta.content = '#0b1220';
+          }
+        }
+      }
+
       function applyTheme(theme: string) {
         root.classList.remove('light', 'dark');
         if (theme === 'light' || theme === 'dark') {
           root.classList.add(theme);
         }
+        syncThemeMeta(theme);
         updateActiveBtn(theme);
       }
 
@@ -328,6 +373,7 @@ const metaDescription = description ?? siteTagline;
         :where(.site-root) a {
           color: var(--color-brand);
           text-decoration: none;
+          -webkit-tap-highlight-color: var(--color-mark);
           transition: color var(--transition-fast);
         }
 
