@@ -67,7 +67,7 @@ Claude Code には、処理の実行前やツールの実行後に任意のコ�
 Biome v2 では、カスタムルールを記述できるため、プロジェクト固有の複雑な制約も自動検証できるようになりました。これにより、従来のリンターでは実装できなかった「オレオレルール」を機械的に定義できます。
 よろしければ、以前書いたこちらの記事を見てください！
 
-https://suntory-n-water.com/blog/delegate-coding-rules-to-biome
+https://blog.suise.dev/posts/delegate-coding-rules-to-biome
 
 Hooks の中でも Stop Hooks は、Claude Code がファイルを編集した直後に任意のコマンドを自動実行できるしくみです。このしくみにより、コード作成と検証のサイクルを人間の介入なしで自動化できます。
 
@@ -80,7 +80,7 @@ Hooks の中でも Stop Hooks は、Claude Code がファイルを編集した�
 まずはシンプルに、TypeScript のファイルが編集されたら型チェックを実行するという Stop Hooks を作成しました。この内容は以前、参考記事や私のブログで紹介したもので、これにより単純な型エラーに気付かない事態は防げるようになりました。
 こちらもよろしければ、見てください！
 
-https://suntory-n-water.com/blog/dont-forget-check-typescript-types-stop
+https://blog.suise.dev/posts/dont-forget-check-typescript-types-stop
 
 しかし、このしくみを実務レベルで運用し始めると、すぐに改善点が見えてきました。主な問題は 2 つあります。
 

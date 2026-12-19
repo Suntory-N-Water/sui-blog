@@ -264,4 +264,4 @@ https://developers.google.com/apps-script/guides/web
 
 https://developers.google.com/apps-script/guides/v8-runtime
 
-https://suntory-n-water.com/blog/did-you-know-you-can-easily
+https://blog.suise.dev/posts/did-you-know-you-can-easily

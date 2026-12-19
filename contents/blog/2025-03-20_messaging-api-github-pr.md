@@ -359,7 +359,7 @@ export function transformLinksToPreviewComponent(markdown: string): string {
 既存のライブラリを使用せずに独自の変換処理を実装した理由は、すでにフロントエンドで特定の形式のコンポーネントを用意しているためです。
 作成したブログページの例はこちらでご確認いただけます。
 
-https://suntory-n-water.com/blog/add-blog-to-portfolio
+https://blog.suise.dev/posts/add-blog-to-portfolio
 
 ## GitHubにPRを発行する
 
