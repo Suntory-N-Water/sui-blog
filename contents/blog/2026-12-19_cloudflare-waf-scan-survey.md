@@ -1,5 +1,5 @@
 ---
-title: 自分のサイトにスキャンが来ているか、Cloudflare WAFを1か月分集計した
+title: 自分のサイトにスキャンが来ているかCloudflare WAFを1か月分集計した
 slug: cloudflare-waf-scan-survey
 date: 2026-12-19
 description: Claude Codeの変更履歴を日本語で解説するサイトにどんなスキャンが来ているかを、Cloudflare WAFで1か月分集計しました。AIの認証情報を狙うリクエストが意外と多く、昔作ったWAFのルールも役立っていました。
