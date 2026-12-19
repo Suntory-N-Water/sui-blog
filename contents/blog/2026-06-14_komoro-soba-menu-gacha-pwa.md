@@ -21,7 +21,7 @@ tags:
 
 PWA[^pwa] として組んで、スマートフォンのホーム画面から起動できる形にしました。サイトは[こちら](https://komoro-gacha.suntory-n-water.com/)にあります。
 
-![小諸そばガチャのトップ画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/f3f1b80ff49104f3c3fcc9080c40a9ad.png)
+![小諸そばガチャのトップ画面](https://assets.blog.suise.dev/images/094318efbd833b5cfb65.webp)
 
 ## ガチャに身を委ねたかった
 
@@ -70,7 +70,7 @@ export const MENU_CATEGORIES = [
 
 最終的に、SVGでそれっぽいイラストを描くことに落ち着きました。SVGならAI生成のように出力がぶれず、メニューごとに同じ品質で表示できます。完璧に写実的である必要はなく、「そばっぽいもの」「丼っぽいもの」が伝われば十分です。
 
-![ガチャを引いた後の結果画面。SVGで描いたメニューイラストが表示されている](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/29baf3a66db5b42241879ae674f12610.png)
+![ガチャを引いた後の結果画面。SVGで描いたメニューイラストが表示されている](https://assets.blog.suise.dev/images/51b529d4520fe196379d.webp)
 
 ## まとめ
 

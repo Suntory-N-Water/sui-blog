@@ -20,6 +20,9 @@ pnpm run knip             # 使われていないファイルと export の検�
 
 - 記事は `contents/blog/*.md` に置く。frontmatter の `slug` が URL の `/posts/{slug}` になる。
 - `icon` に絵文字か Fluent Emoji の URL を書き、`pnpm run icons` を実行すると `public/icons` に SVG を保存して `icon_url` を書き込む。
+- 記事の画像はR2バケット`sui-blog-media`に置き、`https://assets.blog.suise.dev/images/<ハッシュ>.webp`で配信する。リポジトリには画像を置かない。
+  - ユーザーがチャットに画像を貼ったら、`pnpm run image <画像のパス>`を実行する。画像をWebPに変換してアップロードし、URLを出力するので、そのURLを記事の該当箇所に`![説明](URL)`で書く。
+  - 変換には`cwebp`と`gif2webp`（Homebrewの`webp`）、アップロードにはwranglerのログインが必要。
 - `tags` に書いたタグは自動で一覧に載る。タグの URL は小文字・数字・ハイフンだけにする。日本語や大文字を含むタグ名は、`src/lib/tags.ts` の `TAG_SLUG_OVERRIDES` に URL 用の名前を登録しないとビルドが失敗する。
 
 ## デプロイ

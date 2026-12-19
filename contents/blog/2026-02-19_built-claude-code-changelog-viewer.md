@@ -179,7 +179,7 @@ diagram:
 
 https://claude-code-log.com/
 
-![Claude Codeのアップデートで「変更前/変更後/恩恵」が表示されている](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/7718a01d6b131c07f8464c39f7bed383.png)
+![Claude Codeのアップデートで「変更前/変更後/恩恵」が表示されている](https://assets.blog.suise.dev/images/3208635d843071a8d470.webp)
 
 GitHubリポジトリも公開しています。
 
@@ -213,7 +213,7 @@ Claude Codeの変更項目は、MCP、Hooks、IDE/VSCode、Skillsなど、さま
 
 各変更項目に機能エリアのタグを自動で付与し、機能単位でバージョンを横断して変更を一覧できるページを用意しました。
 
-![Claude Codeの変更が機能単位で表示されているページ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/bff28ffa829752dfd2e6f285238dfa79.png)
+![Claude Codeの変更が機能単位で表示されているページ](https://assets.blog.suise.dev/images/b91756d86a08d3b5337f.webp)
 
 https://claude-code-log.com/features
 
@@ -226,9 +226,9 @@ https://claude-code-log.com/features
 
 サイトを毎回見に行くのも手間ですので、新しいバージョンがリリースされたらDiscordに通知を飛ばす機能も作りました。
 
-![Discordの通知送信を登録する画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/d07387fa46fd60b8ba4c19fc74c5e3f6.png)
+![Discordの通知送信を登録する画面](https://assets.blog.suise.dev/images/ee511a65ab8bce9e3553.webp)
 
-![実際に送信された通知の例](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/31c7939ea533694f9f6f470402c7a136.png)
+![実際に送信された通知の例](https://assets.blog.suise.dev/images/704eb49f3795bc05ce70.webp)
 
 https://claude-code-log.com/notify
 

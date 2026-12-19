@@ -29,7 +29,7 @@ Cloudflare でドメインを購入するには、以下の手順に従います
 5. 支払い情報を入力して購入手続きを完了します
 
 購入が完了すると、下図のようにドメイン一覧にあなたのドメインが表示されます。
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693786925.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693786925.png)
+![https://assets.blog.suise.dev/images/eb721948e4558d9d2fb8.webp](https://assets.blog.suise.dev/images/eb721948e4558d9d2fb8.webp)
 
 ## Cloudflareで必要なDNSレコードを設定する
 
@@ -44,7 +44,7 @@ Cloudflare でドメインを購入するには、以下の手順に従います
 
 下図のように設定されていることを確認してください。
 
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693788045.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693788045.png)
+![https://assets.blog.suise.dev/images/331426476da05eb58627.webp](https://assets.blog.suise.dev/images/331426476da05eb58627.webp)
 
 ## Vercelでドメインをプロジェクトに追加する
 
@@ -59,7 +59,7 @@ Vercel のプロジェクトに購入したドメインを紐づけます。
 7. 「Add」ボタンをクリックして確定します
 
 設定後は、下図のように初期設定のドメインから購入したドメインへのリダイレクトが設定されます。
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693789166.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742693789166.png)
+![https://assets.blog.suise.dev/images/a02826316b1341917718.webp](https://assets.blog.suise.dev/images/a02826316b1341917718.webp)
 
 ## Vercelの検証を確認する
 

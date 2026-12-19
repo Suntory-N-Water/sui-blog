@@ -119,7 +119,7 @@ src/test-js-plugin.js:1:17 plugin ━━━━━━━━━━━━━━━�
     3 │ }
 ```
 
-![Biome拡張機能がVSCode上でエラーを指摘している様子](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/f99c28f962c802e7eacea86484421631.png)
+![Biome拡張機能がVSCode上でエラーを指摘している様子](https://assets.blog.suise.dev/images/14a4123180069148e166.webp)
 
 それでは実際に TypeScript の関数を対象に、ルールを作成してきましょう。今回は引数を 2 つ以上の関数と、3 つ以上の関数を用意しました。
 ```ts
@@ -155,7 +155,7 @@ or {
 ```
 
 ルールを設定後に、VSCode を再起動して確認してみましょう。正常にルールが適用されています。
-![TypeScriptのコード、Biome拡張機能がVSCode上でエラーを指摘している様子](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/8ac116ceee847641172a064042a892c0.png)
+![TypeScriptのコード、Biome拡張機能がVSCode上でエラーを指摘している様子](https://assets.blog.suise.dev/images/b6974be0dcadf437e2cf.webp)
 
 ## まとめ
 

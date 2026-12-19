@@ -12,7 +12,7 @@ WebRTCを使ってブラウザ同士でチャットする[Webアプリ](https://
 
 と今更ながら思いました。もやもやしたので、手を動かして確かめるためのリポジトリを作りました。Honoでサクッと動かしたものを、Claude Codeに図解してもらっています。
 
-![image](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/11c457c6849ea32096013ec0c421a948.png)
+![image](https://assets.blog.suise.dev/images/3546e9af96e0721985a2.webp)
 
 ざっくりした理解ですが、WebSocketはブラウザとサーバーをつなぎっぱなしにする仕組みだと考えています。HTTP通信でAPIから返ってくるような形とは違い、ずっとつながったままになります。
 

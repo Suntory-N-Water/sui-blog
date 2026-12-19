@@ -106,7 +106,7 @@ npx emdash content create posts --json --url http://localhost:4322 --data '{
 
 管理画面の記事一覧でも、公開済みとして並んでいます。
 
-![管理画面の Posts 一覧。CLI から作った記事のステータスが公開済みになっている](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/60ee1e85e71c8ff719e179675d451464.png)
+![管理画面の Posts 一覧。CLI から作った記事のステータスが公開済みになっている](https://assets.blog.suise.dev/images/05fb457e3dcbda35bb70.webp)
 
 `content create --help` には `--draft` があり、説明は `Keep as draft instead of auto-publishing` (自動公開せずに下書きのままにする) です。指定しなければ自動公開になると、ヘルプの文面からも読み取れます。
 

@@ -2,5 +2,6 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": ["src/pages/**/*.{astro,ts}", "scripts/*.ts"],
   "project": ["src/**/*.{ts,astro}", "scripts/*.ts"],
-  "ignoreExportsUsedInFile": true
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": ["cwebp", "gif2webp"]
 }

@@ -21,7 +21,7 @@ tags:
 
 しくみは、iPhone のヘルスケアアプリから書き出した export.xml を Python のスクリプトで SQLite のデータベースに変換し、Docker で起動した Grafana に表示するというものです。すべて手元の PC で動くため、クラウドサービスの利用料金はかかりません。
 
-![Grafana のダッシュボード画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/4c0ab85e397d328d288fbe2b2cc70926.png)
+![Grafana のダッシュボード画面](https://assets.blog.suise.dev/images/92d52f8ab1055a0b4542.webp)
 
 セットアップの手順は、次のリポジトリの README に書いています。
 
@@ -31,7 +31,7 @@ https://github.com/Suntory-N-Water/apple-health-grafana
 
 私は週 3 日出社し、2 日は在宅勤務をしています。通勤に徒歩はほとんど使わないので歩数が少ないことは分かっていましたが、グラフを見ると、出社した日でもほとんどの日で 1 万歩に届いていませんでした。
 
-![歩数の推移](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/8f6fdb80f1a89cdaa0d56c631192d8ee.png)
+![歩数の推移](https://assets.blog.suise.dev/images/e5f27e79d305083757c0.webp)
 *歩数が突出して多い日は旅行で普段より歩いた日で、それ以外の日は低い歩数のまま推移しています*
 
 週 1〜2 回のランニングを続けていても、ランニング以外の日常生活で歩く量は増えていません。私はランニングで運動量を補えていると考えていましたが、日常の歩数はランニングとは別に増やす必要があると思います。
@@ -40,7 +40,7 @@ https://github.com/Suntory-N-Water/apple-health-grafana
 
 歩数とは反対に、VO2 Max は上がっていました。計測を始めたころは 40 台前半だった VO2 Max が、2026 年 5 月の時点では 46 になっています。2025 年 11 月からの約半年間、ランニングを続けたことで上がったと考えられます。
 
-![VO2 Max の推移](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/55379f36e27405445055087da4881cd1.png)
+![VO2 Max の推移](https://assets.blog.suise.dev/images/7c079458f1bf932f7b70.webp)
 
 ランニングを始めたころは、効果が出ているのか分からないまま続けていました。VO2 Max の推移を見て、半年間のランニングで心肺持久力が上がっていることを数字で確認できました。
 

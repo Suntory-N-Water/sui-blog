@@ -244,9 +244,9 @@ export default app;
 ```
 
 試しに POSTMAN とかで POST・GET リクエストを送ってみると、正常に動いていることが確認できますね。
-![POSTMANでKVへのPOSTリクエストを送信した結果](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/763842fcdb6c796ed3c515ba37936b0a.png)
+![POSTMANでKVへのPOSTリクエストを送信した結果](https://assets.blog.suise.dev/images/0752c1d5216676ec6de5.webp)
 
-![POSTMANでKVからのGETリクエストを送信した結果](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/059d73e8bcbe24b4a2ee43180efc2b7f.png)
+![POSTMANでKVからのGETリクエストを送信した結果](https://assets.blog.suise.dev/images/5a414e798ed926697b5c.webp)
 
 ## Obsidianプラグイン側のセットアップ
 
@@ -690,15 +690,15 @@ Obsidian の `設定` (左下の歯車アイコン) > `コミュニティプラ�
 一覧の中に `Obsidian Hono Plugin Example` (manifest.json で設定した名前) があるはずなので、トグルをオンにして有効化します。
 
 これで、コマンドパレット (Windows なら `Ctrl + P`、Mac なら `Cmd + P`) を開いて、たとえば「Get value from KV」と入力すると、さきほど追加したコマンドが出てくるはずです。
-![Obsidianのコマンドパレットに表示されたKV操作コマンド](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/1053836f7dbdf7f799a6ef0762231fbe.png)
+![Obsidianのコマンドパレットに表示されたKV操作コマンド](https://assets.blog.suise.dev/images/4ed879bc3473a1c87754.webp)
 
 Obsidian 上から実際に KV ストアに値を登録してみましょう。
 コマンドパレットから `Set value in KV via Hono` を実行してみてください。キーとバリューを入力するモーダルが出てくるので、適当な値を設定してリクエストを送信します。
 
 すると、ローカルで動いている Hono の開発サーバーに POST リクエストが飛んでいくのがコンソールで確認できます。
-![KVに値を設定するためのキーとバリュー入力モーダル](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/46951f32c5a8011c3265c7ba487f22c5.png)
+![KVに値を設定するためのキーとバリュー入力モーダル](https://assets.blog.suise.dev/images/75d7de5cff031b5728de.webp)
 
-![KVへの値登録が成功した通知](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/a1a54e4c83b78c91b8403d93f1c2f195.png)
+![KVへの値登録が成功した通知](https://assets.blog.suise.dev/images/ec3dd9507c42281b128f.webp)
 
 Cloudflare Worker 側のコンソールにはこのようなログが表示されているでしょう。
 ```bash
@@ -709,11 +709,11 @@ Cloudflare Worker 側のコンソールにはこのようなログが表示さ�
 
 登録した値もちゃんと取り出せるか試してみましょう。
 コマンドパレットから `Get value from KV via Hono` を実行して、さっき登録した `キー` を入力して送信します。
-![KVから値を取得するためのキー入力モーダル](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/abb76c37d89e0e712b3120adfef4682c.png)
+![KVから値を取得するためのキー入力モーダル](https://assets.blog.suise.dev/images/fc270ed3b8a9e3d1dd5a.webp)
 
 実行後、画面右上に「KV Get: key=... value=...」みたいに、さっき登録した値が返ってきたら成功です！
 
-![KVから取得した値が通知で表示された画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/c20ed8fbea8654aa7198713b14d6dce1.png)
+![KVから取得した値が通知で表示された画面](https://assets.blog.suise.dev/images/c521bcd51a6c6f71bb03.webp)
 
 ## デプロイ
 
@@ -755,11 +755,11 @@ Deployed obsidian-hono-api triggers (X.XX sec)
 デプロイが完了したら、Obsidian プラグインの設定画面で「Hono URL」を、ログの最後に出てきた `https://obsidian-hono-api.your-username.workers.dev` のような URL に変更することを忘れないようにしましょう。
 
 これで本番環境へリクエストを送っても、ちゃんと KV への値が登録されたり、取得できたりするのが確認できるはずです！
-![本番環境のCloudflare WorkersへKV値を登録した結果](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/88612944036c6c7aae5839bb786eca31.png)
+![本番環境のCloudflare WorkersへKV値を登録した結果](https://assets.blog.suise.dev/images/55bacbba04ffb7a9d4c6.webp)
 
-![本番環境からKV値を取得した結果](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/97b782de0cd864b87be096bc0df52bcf.png)
+![本番環境からKV値を取得した結果](https://assets.blog.suise.dev/images/9071a14abdd79b288d04.webp)
 
-![Cloudflareダッシュボードで確認したKVの登録データ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/3e163106fb8086c9ae99613c40573073.png)
+![Cloudflareダッシュボードで確認したKVの登録データ](https://assets.blog.suise.dev/images/009e07d60c6766fada90.webp)
 
 ## まとめ
 

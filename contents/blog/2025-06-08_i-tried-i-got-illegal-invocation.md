@@ -295,7 +295,7 @@ export async function searchSites(
 ### 動作確認
 
 修正後に MCP インスペクターでテストを実行したところ、データベースの中身を検索して正しく取得できました🎉
-![MCPインスペクターで正しく取得できたときの画像](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/4c71646f40bc0c7a714b9274b81851c4.png)
+![MCPインスペクターで正しく取得できたときの画像](https://assets.blog.suise.dev/images/9bce568c19252fc0c4c1.webp)
 
 ## 根本原因の分析
 

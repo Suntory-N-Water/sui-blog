@@ -193,7 +193,7 @@ diagram:
 
 さらに URLエンコード(`/.%65%6Ev` → `/.env`)や二重エンコードで WAF の検知を回避しようとするリクエストも多数含まれていました。`/.env;.css` や `/.env;.jpg` のような拡張子偽装まであります。
 
-![CloudflareのダッシュボードでURLエンコードやクレデンシャルを狙った攻撃が多数観測される](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/d096e4e5d70550fa64fe378cbcab3fe8.png)
+![CloudflareのダッシュボードでURLエンコードやクレデンシャルを狙った攻撃が多数観測される](https://assets.blog.suise.dev/images/fb602299a111ff09ef5b.webp)
 
 Cloudflare は「無料プランでも全部守ってくれる」ではなく、「WordPress に対する典型的な攻撃はブロックできるが、それ以外の広範な攻撃パターンは通過する」が正確な理解です。
 

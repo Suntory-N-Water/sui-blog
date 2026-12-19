@@ -211,7 +211,7 @@ async function processImage(
 - 処理結果をマッピング情報として保存
 
 格納した画像はこのような形式になっています。
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742870665994.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-1742870665994.png)
+![https://assets.blog.suise.dev/images/13a089d50fb59603da99.webp](https://assets.blog.suise.dev/images/13a089d50fb59603da99.webp)
 
 ### extractFileName関数
 

@@ -225,11 +225,11 @@ playwright-cli resize <w> <h>           # resize the browser window
 ❯ Playwright CLI を使用して https://www.yahoo.co.jp/から最新のニュースを１件取得し、ニュースの詳細画面へ遷移して内容を取得してください。
 ```
 
-![Playwright CLIでYahoo! JAPANを開きスナップショットを取得する操作例](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/a122905462523b3f4231a3d08f8a3b38.png)
+![Playwright CLIでYahoo! JAPANを開きスナップショットを取得する操作例](https://assets.blog.suise.dev/images/7fde871602f3d3fb8a0c.webp)
 
-![Playwright CLIでスナップショットからニュースリンクをGrep検索する操作例](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/6e3108bc6e0069c5d1d214866dd7c421.png)
+![Playwright CLIでスナップショットからニュースリンクをGrep検索する操作例](https://assets.blog.suise.dev/images/ddad7391d8020dc407a8.webp)
 
-![Playwright CLIでニュース記事をクリックし本文を取得する操作例](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/7ba96f6d3f2b116b04fe140d911d0bd4.png)
+![Playwright CLIでニュース記事をクリックし本文を取得する操作例](https://assets.blog.suise.dev/images/b35c62e092eb903c1dcd.webp)
 
 ここで特徴的な点は、ページにアクセスすると、その時点でのスナップショットが `.playwright-cli/page-xxx.yml` にファイルとして保存されることです。エージェントへの返却はそのパスが提供されるというしくみです。
 ```bash

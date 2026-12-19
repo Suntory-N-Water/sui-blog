@@ -570,10 +570,10 @@ if (import.meta.main) {
 
 実際に設定を行って試したところ、正しくスキルを起動できているようでした。念のため確認を行うと、システムリマインダーに設定したプロンプトが注入されていました。これにより、Claude Code が自律的にスキルを利用してタスクを実行していることが確認できます。
 
-![Hooksによるスキル自動起動のシステムリマインダー表示](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/aa2a20bed9f355db065f85d4b7a97855.png)
+![Hooksによるスキル自動起動のシステムリマインダー表示](https://assets.blog.suise.dev/images/690543982693373916e1.webp)
 
 試しに一度 Hooks を削除してから同じ内容を Claude Code に依頼したところ、今回はスキルが使用されませんでした。これは、Claude の推論判定に依存してしまった結果であると推測できます。
-![Hooks削除後のスキル非起動の状態](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/44121c1cac68ecbcc0bbf98d7a3edc0f.png)
+![Hooks削除後のスキル非起動の状態](https://assets.blog.suise.dev/images/61deeebb8398b7c6065d.webp)
 
 ## まだ試せていないもの
 

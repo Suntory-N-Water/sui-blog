@@ -211,7 +211,7 @@ export default () =>
 
 `pnpm run dev` を実行するとコンテンツが何もないまっさらなマーケティングページが表示されます。
 
-![初期状態のマーケティングページ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/d6eaee72a76d2f82fc211df355089249.png)
+![初期状態のマーケティングページ](https://assets.blog.suise.dev/images/9210cdc3591671d3996a.webp)
 
 殺風景なので公式が用意しているシードデータを流し込みましょう。
 
@@ -238,7 +238,7 @@ npx emdash seed seed/seed.json
 
 なお管理画面の初期セットアップを完了した後は、シードデータが反映されてこのような状態になります。
 
-![シードデータ反映後のマーケティングページ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/aabe26e0f848869a84f8f3b2153c38b8.png)
+![シードデータ反映後のマーケティングページ](https://assets.blog.suise.dev/images/13a4b7cd593d0383bfa2.webp)
 
 ## Seed と DB のしくみでハマる
 
@@ -286,19 +286,19 @@ CSS 変数(`--color-accent` など)はマーケティングテンプレートの
 
 移植後は管理画面(`/_emdash/admin`)からブログ記事を追加できます。ログインはパスキー[^passkey]ベースなのでパスワードがいりません。Cloudflare の発表ブログでも、*passkey-based authentication by default* と説明されています。管理画面も SPA[^spa] として作られていて、コレクション(投稿タイプ)の作成からフィールド定義まで、すべてブラウザ上で完結するようになっています。
 
-![管理画面ダッシュボード](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/a6477056d479d40d29e7409f1aae23a6.png)
+![管理画面ダッシュボード](https://assets.blog.suise.dev/images/cc87b49f8563a4f99825.webp)
 
 コレクション一覧からブログ記事の管理画面を開くと、seed.json で投入済みの記事が並んでいます。
 
-![記事一覧画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/29e8434cd5aff17ad5bbe6594670a21c.png)
+![記事一覧画面](https://assets.blog.suise.dev/images/995b0162ad1514f50a2d.webp)
 
 エディタはマークダウン記法に対応していて、記入しながらプレビューが確認できます。
 
-![ブログエディタ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/138fdf4e19ee2ead56cd379a3f6efec3.png)
+![ブログエディタ](https://assets.blog.suise.dev/images/cb2d8dcff407cd04984a.webp)
 
 公開すると、こんな感じでブログページに反映されます。思ったよりスムーズに移植できましたね。
 
-![公開後のブログページ](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/c1085475bf5dbce35666b0bb226f6b61.png)
+![公開後のブログページ](https://assets.blog.suise.dev/images/ed5a9b06528b7c85bbd4.webp)
 
 公開後のブログ URL はこちらです。
 
@@ -316,34 +316,34 @@ CSSは `theme.css` が本来のカスタマイズ用ファイルになります�
 
 このように柔らかい雰囲気の色にしてみました。実際の変更は[こちらのコミット履歴](https://github.com/Suntory-N-Water/sui-corporate-example/commit/5e881980ba3bb94ec9913ceba1ffd4f4402e3acf)を見てください。
 
-![カスタマイズ後のサイト全体の雰囲気](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/c0ef59c2ade67fc813db6115db829df6.png)
+![カスタマイズ後のサイト全体の雰囲気](https://assets.blog.suise.dev/images/28cd6a0b7c41fc4d3e82.webp)
 
 ## 管理画面のアクセス制限
 
 ひとつ気になったのは管理パスが `/_emdash/admin` で固定されている点です。URL を直打ちすれば、誰でもログインページに到達できてしまいます。
 
-![URL直打ちで管理画面のログインページが表示される](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/2d422e7a3972d6cfa899598173a423da.png)
+![URL直打ちで管理画面のログインページが表示される](https://assets.blog.suise.dev/images/c1305cd9de788c3f95d7.webp)
 
 そこで今回は、`/_emdash/admin` に到達できるユーザーを指定したメールアドレスだけに絞るために Cloudflare Access を設定していきましょう。
 Cloudflare のダッシュボードからアプリケーションを追加して、セルフホストを選びます。
 
-![セルフホストを選択](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/f170d1daa3b15cc75d2e9ffaf6c29323.png)
+![セルフホストを選択](https://assets.blog.suise.dev/images/28896689b4caada53058.webp)
 
 選択後は、アプリケーション名を `emdash-admin`、セッション時間を `24 hours` に設定します。合わせてパブリック ホスト名のパスには `/_emdash/admin*` を指定します。
 
-![アプリケーションの設定画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/bc23c30312023c89530743af29489c64.png)
+![アプリケーションの設定画面](https://assets.blog.suise.dev/images/a170b6da7bbf1db2e8d9.webp)
 
 次に Access ポリシーを追加して、許可したいメールアドレスを `包含` ルールの `Emails` セレクタに設定します。
 
-![ポリシーの作成画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/76336ea9ec0cf0b3bc25857a207ce8ff.png)
+![ポリシーの作成画面](https://assets.blog.suise.dev/images/4c22639f544caf126dcf.webp)
 
 保存後、`allow-my-email` がポリシー一覧に表示されていれば設定完了です。
 
-![ポリシー一覧](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/e75a48978ec01f03e4dd5d4df518da8e.png)
+![ポリシー一覧](https://assets.blog.suise.dev/images/742947cd4abca6c52c5e.webp)
 
 設定後に `/_emdash/admin` へ直アクセスすると、Cloudflare のログイン画面が割り込んできます。
 
-![Cloudflare Accessのログイン画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/eeb5897576a7f40a2b22c77162dcec6d.png)
+![Cloudflare Accessのログイン画面](https://assets.blog.suise.dev/images/94d37710b098ccf6500d.webp)
 
 許可していないメールアドレスでワンタイムコードを送信しても、UI 上は「送信しました」と表示されますが実際にはメールは届きません。これは [Cloudflare の One-time PIN ドキュメント](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/) にある通り、ブロック状態を外部から判別しにくくするための仕様です。
 

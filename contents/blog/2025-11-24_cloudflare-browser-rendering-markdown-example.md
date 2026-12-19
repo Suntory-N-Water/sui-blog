@@ -348,7 +348,7 @@ https://developers.cloudflare.com/api/resources/browser_rendering/subresources/m
 
 実行してみたところ、不要な部分が取得対象外になっていることが確認できます。
 
-![Zennの記事からasideタグとfooterタグが削除されたレスポンスの画像](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/2250b25255d6eb5fe6a688f20ea66ba3.png)
+![Zennの記事からasideタグとfooterタグが削除されたレスポンスの画像](https://assets.blog.suise.dev/images/4130453f1c678158860f.webp)
 
 
 より、Markdown 変換の精度を上げるために、不要なリソースの読み込みをブロックできます。`rejectResourceTypes` と `rejectRequestPattern` パラメータを使うことで、CSS や画像ファイルなどのコンテンツに直接関係のないリソースを除外できます。

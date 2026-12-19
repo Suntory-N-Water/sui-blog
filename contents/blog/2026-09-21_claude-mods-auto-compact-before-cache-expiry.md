@@ -322,7 +322,7 @@ transcript には次の 2 行が残ります。
 
 最初の行が起動時の表示、その下の `date` の出力が 15 時 44 分 26 秒、最後の行が 56 分後の compact の完了です。
 
-![Claude Code の transcript。上から順に、cache-ttl-compact が 55 分の無操作で compact する旨を表示した行、date コマンドの出力「2026年9月21日 15時44分26秒」、Conversation compacted の行、SessionStart:compact says: で始まる複数の行、そして cache-ttl-compact が 56 分の離席を検知して 15729 から 3321 トークンへ compact したことを表示した行](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/61815335f56c3a65633e7edc62692d99.png)
+![Claude Code の transcript。上から順に、cache-ttl-compact が 55 分の無操作で compact する旨を表示した行、date コマンドの出力「2026年9月21日 15時44分26秒」、Conversation compacted の行、SessionStart:compact says: で始まる複数の行、そして cache-ttl-compact が 56 分の離席を検知して 15729 から 3321 トークンへ compact したことを表示した行](https://assets.blog.suise.dev/images/d5d0b8c8a6f30c80f86c.webp)
 
 ## 使うときに確認すること
 

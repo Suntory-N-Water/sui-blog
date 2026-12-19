@@ -532,13 +532,13 @@ main().catch((error) => {
 
 Claude Desktop を開くと MCP サーバーが使用可能になっています。
 早速チンチロをやっていきましょう。
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-549a9b13-b0d1-4614-a169-26578d3d0a42.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-549a9b13-b0d1-4614-a169-26578d3d0a42.png)
+![https://assets.blog.suise.dev/images/417f3cbc0a4080af9625.webp](https://assets.blog.suise.dev/images/417f3cbc0a4080af9625.webp)
 
 実行したところチンチロができていることが確認できます。
 コンピュータは 3 で私は 456 なので私の勝ちです🎲
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-20387efb-9979-4066-9712-8df0af141355.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-20387efb-9979-4066-9712-8df0af141355.png)
+![https://assets.blog.suise.dev/images/33d068c012b97d6e1b18.webp](https://assets.blog.suise.dev/images/33d068c012b97d6e1b18.webp)
 試しに 5 回振りなおそうと送ったら、ルール通り振ることはできませんでした。
-![https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-24988621-6eb2-48a8-9591-6f06c1602e2f.png](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/image.png-24988621-6eb2-48a8-9591-6f06c1602e2f.png)
+![https://assets.blog.suise.dev/images/03381d017bb09efcfea4.webp](https://assets.blog.suise.dev/images/03381d017bb09efcfea4.webp)
 
 ## まとめ
 

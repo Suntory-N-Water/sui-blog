@@ -506,7 +506,7 @@ fetch-docs の失敗から Issue 作成まで約 4 分ほどで、そのうち�
 
 実際にエージェントが作成した Issue #32 は[こちら](https://github.com/Suntory-N-Water/claude-code-changelog-viewer/issues/32)です。
 
-![GitHub Agentic Workflowで作成されたissue](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/1b0988bc77322c8c5b399d4c0cacbe70.png)
+![GitHub Agentic Workflowで作成されたissue](https://assets.blog.suise.dev/images/150a5fa239bbb9928350.webp)
 
 - 根本原因を正確に特定し、`exit 1` を含むテストステップが原因と正しく診断
 - 該当ステップのログを正確に抜粋

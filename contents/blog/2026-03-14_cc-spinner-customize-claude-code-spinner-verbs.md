@@ -130,7 +130,7 @@ https://github.com/Suntory-N-Water/cc-spinner
 
 Claude Code が処理中にターミナルに表示する文字列です。デフォルトでは「Moonwalking」「Photosynthesizing」「Lollygagging」など、Anthropic が用意したユーモアのある英語の動詞が表示されます。
 
-![Claude Codeのデフォルト文字列であるCaramelizingが表示されている](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/3160b2f033aa08aedbbf21f3d20186d3.png)
+![Claude Codeのデフォルト文字列であるCaramelizingが表示されている](https://assets.blog.suise.dev/images/e9903ab8114406b07b93.webp)
 
 
 設定ファイルはユーザー共通の `~/.claude/settings.json`、プロジェクト単位の `.claude/settings.json`、ローカル用の `.claude/settings.local.json` の3種類があります。
@@ -163,7 +163,7 @@ Claude Code が処理中にターミナルに表示する文字列です。デ�
 
 cc-spinner を使って Claude Code を動かしていたとき、スピナーの横に「縦ロールになっちゃった…」と流れてきました。その瞬間、髪の毛が縦ロールになったフリーレン様の顔が浮かびます。
 
-![縦ロールになっちゃったフリーレン様(葬送のフリーレン』第23話「迷宮攻略」より)](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/fadd94616f54a473fd6a919a59ddd9dd.jpg)
+![縦ロールになっちゃったフリーレン様(葬送のフリーレン』第23話「迷宮攻略」より)](https://assets.blog.suise.dev/images/c58964f83b384ca709ab.webp)
 *縦ロールになっちゃったフリーレン様(葬送のフリーレン』第23話「迷宮攻略」より)*
 
 この体験こそ、自分が作りたかったものそのものでした。先ほどの記事で紹介されていた「待ち時間を癒す」という方向性もよいのですが、cc-spinner で実現したかったのは「**アニメを見たときの記憶を追体験できる**」ことです。ターミナルに知っているセリフが流れてくると、そのシーンの映像や感情が蘇ります。
@@ -191,7 +191,7 @@ npx @suntory-n-water/cc-spinner add frieren --local
 
 CLIツールとしての操作性は Vercel が提供している skills を参考にしています。
 
-![cc-spinner のテーマ選択インタラクティブ画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/b482436c805f03a8b54145d330a48651.png)
+![cc-spinner のテーマ選択インタラクティブ画面](https://assets.blog.suise.dev/images/f84ff5d9d4d984656e7e.webp)
 
 ### テーマをプレビューする
 

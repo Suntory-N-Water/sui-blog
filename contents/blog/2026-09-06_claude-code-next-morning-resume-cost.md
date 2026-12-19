@@ -297,13 +297,13 @@ bun add -d cc-hooks-ts@^2.1.251 pathe@^2.0.3
 
 60 分以上あけたセッションに「こんばんは！」と送りました。次の画面で見てほしいのは、その入力が処理に進まず、フックのメッセージが表示されていることです。
 
-![UserPromptSubmit operation blocked by hook と表示され、前回のやり取りから 1 時間経過していることを知らせて /clear を促すフックのメッセージ。その下に Original prompt: こんばんは！ と、止められた入力が残っている](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/f4a0bd5b92378194fdfb64669d58b26d.png)
+![UserPromptSubmit operation blocked by hook と表示され、前回のやり取りから 1 時間経過していることを知らせて /clear を促すフックのメッセージ。その下に Original prompt: こんばんは！ と、止められた入力が残っている](https://assets.blog.suise.dev/images/2c26f8c72263a62e8729.webp)
 
 入力欄の内容は消えますが、`Original prompt:` の行に残っています。長い入力を書いたあとに止められても、ここからコピーして送り直せます。
 
 同じ内容をもう一度送ると、今度は止まりません。
 
-![再送した「こんばんは！」がフックに止められず、Claude Code が応答を返している画面](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/351893a8ee6d41f841587761784244a3.png)
+![再送した「こんばんは！」がフックに止められず、Claude Code が応答を返している画面](https://assets.blog.suise.dev/images/260421ef03e0ef2a1847.webp)
 
 画面とは別に、スクリプト単体の動作も確かめてあります。終了時刻の記録を 95 分前に書き換えたうえで、フックのイベントを表す JSON を標準入力から渡し、終了コードを見ました。
 

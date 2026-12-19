@@ -72,7 +72,7 @@ https://gist.github.com/Suntory-N-Water/014ef19e993a2db4ea3761b6dd81c9e8#file-cr
 
 ChatGPT Images 2.0 で `squishy-wondering-mango` を画像出力してみました。結局最後までなんなのかわかりませんでした。
 
-![squishy-wondering-mango](https://pub-151065dba8464e6982571edb9ce95445.r2.dev/images/ce427b7ff754a86eb493242a0b9d1b62.png)
+![squishy-wondering-mango](https://assets.blog.suise.dev/images/f60f6de1873b978c8fe2.webp)
 </details>
 
 ## 参考
