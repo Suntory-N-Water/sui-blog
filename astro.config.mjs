@@ -6,7 +6,7 @@ import { remarkArticle } from './src/markdown/remark-article.ts';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://suntory-n-water.com',
+  site: 'https://blog.suise.dev',
   trailingSlash: 'never',
   build: {
     format: 'file',

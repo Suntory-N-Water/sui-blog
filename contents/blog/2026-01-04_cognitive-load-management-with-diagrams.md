@@ -139,7 +139,7 @@ Antigravity の主な特徴は、AWS 製の「kiro」エディタと同じく、
 
 フロントマターに必要な定義を追加するだけで、対応する図解ページを新たに作成できる設計にし、既存の記事を最大限活用できるようにしました。記事本文と図解ページを 1 対 1 で管理できるため、後から構成を変更することも容易です。
 
-たとえば、 [Claude Codeへ「スキルを使って」と言うのに疲れたあなたへ](https://suntory-n-water.com/blog/claude-code-dynamic-skill-loading/) という記事では、図解ページ用に以下のフロントマターを定義しています。
+たとえば、 [Claude Codeへ「スキルを使って」と言うのに疲れたあなたへ](https://blog.suise.dev/posts/claude-code-dynamic-skill-loading) という記事では、図解ページ用に以下のフロントマターを定義しています。
 
 ```yaml
 ---

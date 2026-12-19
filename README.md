@@ -2,4 +2,4 @@
 
 Astro で作られた個人ブログです。
 
-https://suntory-n-water.com
+https://blog.suise.dev
