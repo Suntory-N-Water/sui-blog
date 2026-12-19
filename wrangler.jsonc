@@ -16,14 +16,6 @@
     {
       "pattern": "blog.suise.dev",
       "custom_domain": true
-    },
-    {
-      "pattern": "suntory-n-water.com",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.suntory-n-water.com",
-      "custom_domain": true
     }
   ]
 }
