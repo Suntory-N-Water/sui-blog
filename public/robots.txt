@@ -8,5 +8,4 @@ Allow: /
 Sitemap: https://blog.suise.dev/sitemap.xml
 
 # Block common non-content paths
-Disallow: /search
 Disallow: /pagefind/

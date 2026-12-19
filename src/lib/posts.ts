@@ -4,7 +4,7 @@ import { assertUniqueTagSlugs, type Tag, toTags } from './tags';
 export type Post = CollectionEntry<'posts'>;
 
 export const PER_PAGE = 10;
-export const HOME_POST_LIMIT = 6;
+export const HOME_POST_LIMIT = 8;
 const CHARS_PER_MINUTE_JA = 650;
 
 let postsPromise: Promise<Post[]> | undefined;

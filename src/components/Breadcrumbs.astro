@@ -6,9 +6,10 @@ interface Crumb {
 
 interface Props {
   items: Crumb[];
+  structuredData?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, structuredData = true } = Astro.props;
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -53,7 +54,7 @@ const jsonLd = JSON.stringify({
     ))}
   </ol>
 </nav>
-<script type='application/ld+json' set:html={jsonLd} />
+{structuredData && <script type='application/ld+json' set:html={jsonLd} />}
 <style>
   .breadcrumbs {
     font-size: 0.875rem;
