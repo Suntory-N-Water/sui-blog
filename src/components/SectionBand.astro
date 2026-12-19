@@ -3,44 +3,70 @@ interface Props {
   title: string;
   href?: string | null;
   linkLabel?: string | null;
-  flush?: boolean;
 }
 
-const { title, href, linkLabel, flush = false } = Astro.props;
+const { title, href, linkLabel } = Astro.props;
 ---
 
-<div class:list={['band', flush && 'is-flush']}>
+<div class='section-header'>
   <h2>{title}</h2>
-  {href && linkLabel && <a href={href}>{linkLabel}</a>}
+  {href && linkLabel && (
+    <a href={href} class='section-link'>
+      <span>{linkLabel}</span>
+      <svg
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+        aria-hidden='true'
+      >
+        <path d='M5 12h14'></path>
+        <path d='m12 5 7 7-7 7'></path>
+      </svg>
+    </a>
+  )}
 </div>
 
 <style>
-  .band {
+  .section-header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 44px 0 10px;
-    max-width: var(--index-width);
+    gap: 1rem;
+    margin-bottom: 1rem;
   }
 
-  .is-flush {
-    padding-top: 0;
+  .section-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-heading);
   }
 
-  .band h2 {
-    font-size: 14px;
-    font-weight: var(--font-weight-heading);
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.75rem;
+    padding: 0 0.625rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
-  .band a {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    border-bottom: var(--rule-width) solid var(--color-border);
+  .section-link:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
   }
 
-  .band a:hover {
-    color: var(--color-brand);
-    border-bottom-color: var(--color-brand);
+  .section-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
   }
 </style>

@@ -2,15 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageShell from '../components/PageShell.astro';
 import SectionBand from '../components/SectionBand.astro';
+import PostCard from '../components/PostCard.astro';
 import PostIndex from '../components/PostIndex.astro';
 import PostRow from '../components/PostRow.astro';
-import PostIcon from '../components/PostIcon.astro';
 import TagIndex from '../components/TagIndex.astro';
-import { formatIndexDate } from '../utils/format-date';
 import { AUTHOR_NAME, AUTHOR_SAME_AS, SITE_TAGLINE, SITE_TITLE, siteOrigin } from '../lib/site';
 import {
   getPosts,
-  HOME_POST_LIMIT,
   postPath,
   postTags,
   readingMinutes,
@@ -18,17 +16,19 @@ import {
   updatedAt,
 } from '../lib/posts';
 
-const HOME_TAG_LIMIT = 12;
+const LATEST_COUNT = 3;
+const LIST_COUNT = 5;
+const HOME_TAG_LIMIT = 20;
 
 const allPosts = await getPosts();
-const posts = allPosts.slice(0, HOME_POST_LIMIT);
+const latestPosts = allPosts.slice(0, LATEST_COUNT);
+const morePosts = allPosts.slice(LATEST_COUNT, LATEST_COUNT + LIST_COUNT);
+const featuredPosts = allPosts.slice(0, LATEST_COUNT + LIST_COUNT);
+const topTags = summarizeTags(allPosts).slice(0, HOME_TAG_LIMIT);
+
 const siteTitle = SITE_TITLE;
 const siteTagline = SITE_TAGLINE;
-
-const leadPost = posts[0] ?? null;
-const listPosts = posts.slice(1);
-const leadTags = leadPost ? postTags(leadPost) : [];
-const topTags = summarizeTags(allPosts).slice(0, HOME_TAG_LIMIT);
+const githubUrl = AUTHOR_SAME_AS[0] ?? null;
 
 const origin = siteOrigin(Astro.site);
 const personId = `${origin}/#person`;
@@ -51,7 +51,7 @@ const structuredData = {
       inLanguage: 'ja',
       author: { '@id': personId },
       isPartOf: { '@id': `${origin}/#website` },
-      blogPost: posts.map((post) => ({
+      blogPost: featuredPosts.map((post) => ({
         '@type': 'BlogPosting',
         '@id': `${origin}${postPath(post)}#article`,
         headline: post.data.title,
@@ -72,65 +72,73 @@ const structuredData = {
     is:inline
     set:html={JSON.stringify(structuredData).replace(/</gu, '\\u003c')}
   />
-  <PageShell>
-    <header class='home-intro'>
-      <h1 class='visually-hidden'>{siteTitle}</h1>
-      <p>{siteTagline}</p>
-    </header>
+  <PageShell class='home-stack'>
+    <section class='hero'>
+      <h1 class='hero-title'>{siteTitle}</h1>
+      <p class='hero-desc'>{siteTagline}</p>
+      <div class='hero-actions'>
+        <a href='/posts' class='btn-primary'>
+          <span>記事一覧を見る</span>
+          <svg
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='2'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            aria-hidden='true'
+          >
+            <path d='M5 12h14'></path>
+            <path d='m12 5 7 7-7 7'></path>
+          </svg>
+        </a>
+        {githubUrl && (
+          <a href={githubUrl} target='_blank' rel='noreferrer' class='btn-outline'>
+            <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'>
+              <path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12' />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        )}
+      </div>
+    </section>
 
-    {posts.length === 0 ? (
+    {allPosts.length === 0 ? (
       <div class='empty-state'>
         <p>まだ記事がありません。</p>
       </div>
     ) : (
       <Fragment>
-        {leadPost && (
-          <article class='lead'>
-            <PostIcon iconUrl={leadPost.data.icon_url} class='lead-icon' />
-            <div class='lead-date'>
-              <time datetime={leadPost.data.date.toISOString()}>
-                {formatIndexDate(leadPost.data.date)}
-              </time>
-            </div>
-            <h2>
-              <a href={postPath(leadPost)}>{leadPost.data.title}</a>
-            </h2>
-            {leadPost.data.description && <p class='lead-excerpt'>{leadPost.data.description}</p>}
-            <footer class='lead-foot'>
-              <span class='lead-readtime'>{readingMinutes(leadPost.body)} 分</span>
-              {leadTags.length > 0 && (
-                <ul class='lead-tags' aria-label='タグ'>
-                  {leadTags.map((tag) => (
-                    <li>
-                      <a href={`/tags/${tag.slug}`} class='tag'>
-                        #{tag.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </footer>
-          </article>
-        )}
+        <section aria-label='最新の記事'>
+          <SectionBand title='最新の記事' />
+          <div class='card-grid'>
+            {latestPosts.map((post) => (
+              <PostCard
+                title={post.data.title}
+                href={postPath(post)}
+                date={post.data.date}
+                excerpt={post.data.description}
+                tags={postTags(post)}
+              />
+            ))}
+          </div>
+        </section>
 
-        {listPosts.length > 0 && (
-          <section aria-label='最近の記事'>
-            <SectionBand title='最近の記事' href='/posts' linkLabel='記事一覧' />
-            <div class='index-wrap'>
-              <PostIndex>
-                {listPosts.map((post) => (
-                  <PostRow
-                    title={post.data.title}
-                    href={postPath(post)}
-                    date={post.data.date}
-                    readingTime={readingMinutes(post.body)}
-                    excerpt={post.data.description}
-                    iconUrl={post.data.icon_url}
-                    tags={postTags(post)}
-                  />
-                ))}
-              </PostIndex>
-            </div>
+        {morePosts.length > 0 && (
+          <section aria-label='その他の記事'>
+            <SectionBand title='その他の記事' href='/posts' linkLabel='すべての記事を見る' />
+            <PostIndex>
+              {morePosts.map((post) => (
+                <PostRow
+                  title={post.data.title}
+                  href={postPath(post)}
+                  date={post.data.date}
+                  readingTime={readingMinutes(post.body)}
+                  excerpt={post.data.description}
+                  tags={postTags(post)}
+                />
+              ))}
+            </PostIndex>
           </section>
         )}
       </Fragment>
@@ -139,124 +147,131 @@ const structuredData = {
     {topTags.length > 0 && (
       <section aria-label='タグから探す'>
         <SectionBand title='タグから探す' href='/tags' linkLabel='すべてのタグ' />
-        <div class='index-wrap'>
-          <TagIndex tags={topTags} />
-        </div>
+        <TagIndex tags={topTags} />
       </section>
     )}
   </PageShell>
 </Base>
 
 <style>
-  .home-intro {
-    padding: 64px 0 40px;
-    max-width: 640px;
+  :global(.home-stack) {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
   }
 
-  .home-intro p {
-    font-size: 16px;
-    line-height: 1.95;
-    color: var(--color-text-secondary);
+  @media (min-width: 768px) {
+    :global(.home-stack) {
+      gap: 5rem;
+      padding-top: 4rem;
+    }
   }
 
-  .index-wrap {
-    max-width: var(--index-width);
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 
-  .lead {
-    max-width: var(--index-width);
-    padding: 30px 0 34px;
-    border-top: var(--rule-width) solid var(--color-rule-strong);
-    border-bottom: var(--rule-width) solid var(--color-border);
-  }
-
-  .lead :global(.lead-icon) {
-    width: 34px;
-    height: 34px;
-    margin-bottom: 14px;
-  }
-
-  .lead-date {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-text-secondary);
-    margin-bottom: 8px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .lead h2 {
-    font-size: 28px;
-    font-weight: var(--font-weight-display);
-    line-height: 1.6;
+  .hero-title {
+    font-size: 2.25rem;
+    font-weight: 600;
     letter-spacing: var(--tracking-tight);
-    max-width: 660px;
+    line-height: 1.15;
   }
 
-  .lead h2 a {
-    color: inherit;
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: 3rem;
+    }
   }
 
-  .lead h2 a:hover {
-    color: var(--color-brand);
-  }
-
-  .lead-excerpt {
-    margin: 14px 0 0;
-    font-size: 15px;
-    line-height: 1.95;
+  .hero-desc {
+    max-width: 42rem;
+    font-size: 1rem;
+    line-height: 1.7;
     color: var(--color-text-secondary);
-    max-width: 660px;
   }
 
-  .lead-foot {
+  @media (min-width: 768px) {
+    .hero-desc {
+      font-size: 1.125rem;
+    }
+  }
+
+  .hero-actions {
+    margin-top: 0.5rem;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 14px;
-    margin-top: 14px;
+    gap: 0.5rem;
   }
 
-  .lead-readtime {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .lead-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    list-style: none;
-  }
-
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .btn-primary,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
     white-space: nowrap;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-hover);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-outline {
+    border-color: var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-surface);
     color: var(--color-brand);
+    border-color: var(--color-brand-underline);
   }
 
-  .tag:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .btn-primary svg,
+  .btn-outline svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .card-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .empty-state {
-    max-width: var(--index-width);
-    padding: 40px 0 64px;
-    border-top: var(--rule-width) solid var(--color-border);
-  }
-
-  .empty-state p {
-    color: var(--color-text-secondary);
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
   }
 </style>

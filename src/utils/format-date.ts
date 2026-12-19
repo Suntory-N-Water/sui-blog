@@ -20,20 +20,5 @@ export function formatIndexDate(date: Date | null | undefined) {
     return null;
   }
   const { year, month, day } = partsOf(date);
-  return `${year}.${month}.${day}`;
-}
-
-export function formatYearMonthJp(date: Date | null | undefined) {
-  if (!date) {
-    return null;
-  }
-  const { year, month } = partsOf(date);
-  return `${year}年${Number(month)}月`;
-}
-
-export function getYear(date: Date | null | undefined) {
-  if (!date) {
-    return null;
-  }
-  return partsOf(date).year;
+  return `${year}/${Number(month)}/${Number(day)}`;
 }

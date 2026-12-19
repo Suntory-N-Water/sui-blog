@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import {
+  AUTHOR_SAME_AS,
   GA_MEASUREMENT_ID,
   GOOGLE_SITE_VERIFICATION,
   SITE_TAGLINE,
@@ -36,6 +37,7 @@ const {
 const origin = siteOrigin(Astro.site);
 const siteTitle = SITE_TITLE;
 const siteTagline = SITE_TAGLINE;
+const githubUrl = AUTHOR_SAME_AS[0] ?? null;
 const ogImage = image ?? `${origin}/opengraph-image.png`;
 const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
 const canonicalUrl = canonical ?? `${origin}${Astro.url.pathname.replace(/\.html$/u, '')}`;
@@ -121,139 +123,166 @@ const metaDescription = description ?? siteTagline;
     )}
   </head>
   <body>
-    <header class='site-header'>
-      <nav class='nav' aria-label='サイト'>
-        <a href='/' class='site-title'>
-          {siteTitle}
-        </a>
-        <div class='nav-right'>
-          <search class='site-search-area'>
-            <form class='site-search' action='/search' method='get' role='search' data-site-search>
-              <input
-                type='search'
-                name='q'
-                placeholder='記事を検索'
-                aria-label='記事を検索'
-                autocomplete='off'
-                class='site-search-input'
-                data-site-search-input
-              />
-              <div class='site-search-results' hidden data-site-search-results></div>
-            </form>
-          </search>
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <slot />
-    </main>
-
-    <footer class='site-footer'>
-      <div class='footer-inner'>
-        <div class='footer-grid'>
-          <div class='footer-brand'>
-            <a href='/' class='footer-logo'>
-              {siteTitle}
-            </a>
-            <p class='footer-tagline'>{siteTagline}</p>
+    <div class='app-shell'>
+      <header class='site-header'>
+        <nav class='nav' aria-label='サイト'>
+          <a href='/' class='site-title'>
+            <img src='/apple-touch-icon.jpg' alt='' width='26' height='26' class='site-logo-img' />
+            <span>{siteTitle}</span>
+          </a>
+          <div class='nav-right'>
+            <search class='site-search-area'>
+              <form class='site-search' role='search' data-site-search>
+                <input
+                  type='search'
+                  name='q'
+                  placeholder='記事を検索'
+                  aria-label='記事を検索'
+                  autocomplete='off'
+                  class='site-search-input'
+                  data-site-search-input
+                />
+                <div class='site-search-results' hidden data-site-search-results></div>
+              </form>
+            </search>
           </div>
-          <nav class='footer-nav' aria-labelledby='footer-pages-heading'>
-            <h2 class='footer-heading' id='footer-pages-heading'>
-              ページ
-            </h2>
-            <ul class='footer-links'>
-              <li>
-                <a href='/'>ホーム</a>
-              </li>
-              <li>
-                <a href='/posts'>記事一覧</a>
-              </li>
-              <li>
-                <a href='/tags'>タグ一覧</a>
-              </li>
-              <li>
-                <a href='/search'>記事を検索</a>
-              </li>
-            </ul>
-          </nav>
-          <nav class='footer-nav' aria-labelledby='footer-links-heading'>
-            <h2 class='footer-heading' id='footer-links-heading'>
-              リンク
-            </h2>
-            <ul class='footer-links'>
-              <li>
-                <a href='/rss.xml'>RSS</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <div class='footer-bottom'>
-          <div class='theme-switcher' role='group' aria-label='表示テーマ'>
-            <button type='button' class='theme-btn' data-theme='light' aria-label='ライトテーマ'>
-              <svg
-                aria-hidden='true'
-                width='16'
-                height='16'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                stroke-width='2'
-                stroke-linecap='round'
-                stroke-linejoin='round'
+        </nav>
+      </header>
+
+      <main class='site-main'>
+        <slot />
+      </main>
+
+      <footer class='site-footer'>
+        <div class='footer-inner'>
+          <div class='footer-grid'>
+            <div class='footer-brand'>
+              <a href='/' class='footer-logo'>
+                <img
+                  src='/apple-touch-icon.jpg'
+                  alt=''
+                  width='24'
+                  height='24'
+                  class='site-logo-img'
+                />
+                <span>{siteTitle}</span>
+              </a>
+              <p class='footer-tagline'>{siteTagline}</p>
+            </div>
+            <nav class='footer-nav' aria-labelledby='footer-pages-heading'>
+              <h2 class='footer-heading' id='footer-pages-heading'>
+                ページ
+              </h2>
+              <ul class='footer-links'>
+                <li>
+                  <a href='/'>ホーム</a>
+                </li>
+                <li>
+                  <a href='/posts'>記事一覧</a>
+                </li>
+                <li>
+                  <a href='/tags'>タグ一覧</a>
+                </li>
+              </ul>
+            </nav>
+            <nav class='footer-nav' aria-labelledby='footer-links-heading'>
+              <h2 class='footer-heading' id='footer-links-heading'>
+                リンク
+              </h2>
+              <ul class='footer-links'>
+                {githubUrl && (
+                  <li>
+                    <a href={githubUrl} target='_blank' rel='noreferrer'>
+                      GitHub
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a href='/rss.xml'>RSS</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class='footer-bottom'>
+            <div class='theme-switcher' role='group' aria-label='表示テーマ'>
+              <button
+                type='button'
+                class='theme-btn'
+                data-theme='light'
+                aria-label='ライトテーマ'
+                title='ライトテーマ'
               >
-                <circle cx='12' cy='12' r='5'></circle>
-                <line x1='12' y1='1' x2='12' y2='3'></line>
-                <line x1='12' y1='21' x2='12' y2='23'></line>
-                <line x1='4.22' y1='4.22' x2='5.64' y2='5.64'></line>
-                <line x1='18.36' y1='18.36' x2='19.78' y2='19.78'></line>
-                <line x1='1' y1='12' x2='3' y2='12'></line>
-                <line x1='21' y1='12' x2='23' y2='12'></line>
-                <line x1='4.22' y1='19.78' x2='5.64' y2='18.36'></line>
-                <line x1='18.36' y1='5.64' x2='19.78' y2='4.22'></line>
-              </svg>
-            </button>
-            <button type='button' class='theme-btn' data-theme='dark' aria-label='ダークテーマ'>
-              <svg
-                aria-hidden='true'
-                width='16'
-                height='16'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                stroke-width='2'
-                stroke-linecap='round'
-                stroke-linejoin='round'
+                <svg
+                  aria-hidden='true'
+                  width='16'
+                  height='16'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                >
+                  <circle cx='12' cy='12' r='5'></circle>
+                  <line x1='12' y1='1' x2='12' y2='3'></line>
+                  <line x1='12' y1='21' x2='12' y2='23'></line>
+                  <line x1='4.22' y1='4.22' x2='5.64' y2='5.64'></line>
+                  <line x1='18.36' y1='18.36' x2='19.78' y2='19.78'></line>
+                  <line x1='1' y1='12' x2='3' y2='12'></line>
+                  <line x1='21' y1='12' x2='23' y2='12'></line>
+                  <line x1='4.22' y1='19.78' x2='5.64' y2='18.36'></line>
+                  <line x1='18.36' y1='5.64' x2='19.78' y2='4.22'></line>
+                </svg>
+              </button>
+              <button
+                type='button'
+                class='theme-btn'
+                data-theme='dark'
+                aria-label='ダークテーマ'
+                title='ダークテーマ'
               >
-                <path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'></path>
-              </svg>
-            </button>
-            <button
-              type='button'
-              class='theme-btn'
-              data-theme='system'
-              aria-label='システム設定に合わせる'
-            >
-              <svg
-                aria-hidden='true'
-                width='16'
-                height='16'
-                viewBox='0 0 24 24'
-                fill='none'
-                stroke='currentColor'
-                stroke-width='2'
-                stroke-linecap='round'
-                stroke-linejoin='round'
+                <svg
+                  aria-hidden='true'
+                  width='16'
+                  height='16'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                >
+                  <path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'></path>
+                </svg>
+              </button>
+              <button
+                type='button'
+                class='theme-btn'
+                data-theme='system'
+                aria-label='システム設定に合わせる'
+                title='システム設定に合わせる'
               >
-                <rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect>
-                <line x1='8' y1='21' x2='16' y2='21'></line>
-                <line x1='12' y1='17' x2='12' y2='21'></line>
-              </svg>
-            </button>
+                <svg
+                  aria-hidden='true'
+                  width='16'
+                  height='16'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                >
+                  <rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect>
+                  <line x1='8' y1='21' x2='16' y2='21'></line>
+                  <line x1='12' y1='17' x2='12' y2='21'></line>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
 
     <script>
       const THEME_REGEX = /(?:^|;\s*)theme=([^;]*)/;
@@ -327,6 +356,7 @@ const metaDescription = description ?? siteTagline;
         });
       });
     </script>
+
     <style is:global>
       @layer base;
 
@@ -345,6 +375,7 @@ const metaDescription = description ?? siteTagline;
         :where(.site-root) :is(ul, ol) {
           padding: 0;
         }
+
         @supports (color: light-dark(#000, #fff)) {
           :root:where(.site-root).light {
             color-scheme: light;
@@ -367,7 +398,10 @@ const metaDescription = description ?? siteTagline;
           background: var(--color-bg);
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
-          min-height: 100vh;
+          font-synthesis-weight: none;
+          text-rendering: optimizeLegibility;
+          overscroll-behavior: none;
+          min-height: 100svh;
         }
 
         :where(.site-root) a {
@@ -391,27 +425,31 @@ const metaDescription = description ?? siteTagline;
           font-family: var(--font-heading);
           line-height: var(--leading-tight);
           font-weight: var(--font-weight-heading);
-          letter-spacing: var(--tracking-snug);
-        }
-
-        :where(.site-root) h1 {
-          font-weight: var(--font-weight-display);
           letter-spacing: var(--tracking-tight);
         }
 
         :where(.site-root) ::selection {
-          background: var(--color-brand);
-          color: var(--color-on-brand);
+          background: var(--color-selection);
+          color: var(--color-selection-foreground);
         }
       }
     </style>
 
     <style>
+      .app-shell {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        min-height: 100svh;
+        flex-direction: column;
+        background: var(--color-bg);
+      }
+
       .site-header {
         position: sticky;
         top: 0;
         z-index: 100;
-        background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+        background: color-mix(in srgb, var(--color-bg) 75%, transparent);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: var(--rule-width) solid var(--color-border-subtle);
@@ -427,16 +465,31 @@ const metaDescription = description ?? siteTagline;
         height: var(--nav-height);
       }
 
+      @media (min-width: 1024px) {
+        .nav {
+          padding-inline: var(--spacing-8);
+        }
+      }
+
       .site-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
         font-size: var(--font-size-lg);
         font-weight: 600;
-        color: var(--color-text);
+        color: var(--color-heading);
         text-decoration: none;
         letter-spacing: var(--tracking-snug);
       }
 
       .site-title:hover {
         color: var(--color-brand);
+      }
+
+      .site-logo-img {
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
       }
 
       .nav-right {
@@ -457,7 +510,7 @@ const metaDescription = description ?? siteTagline;
         font-family: var(--font-body);
         font-size: var(--font-size-sm);
         border: 1px solid var(--color-border);
-        border-radius: var(--radius);
+        border-radius: var(--radius-md);
         background: var(--color-bg);
         color: var(--color-text);
         transition:
@@ -472,7 +525,7 @@ const metaDescription = description ?? siteTagline;
       :global(.site-search-input):focus,
       :global(.site-search-input):focus-visible {
         outline: none;
-        border-color: var(--color-brand) !important;
+        border-color: var(--color-brand);
         box-shadow: 0 0 0 3px var(--color-brand-ring);
       }
 
@@ -482,9 +535,9 @@ const metaDescription = description ?? siteTagline;
         right: 0;
         width: min(360px, calc(100vw - 32px));
         margin-top: var(--spacing-2);
-        background: var(--color-bg);
+        background: var(--color-card);
         border: 1px solid var(--color-border);
-        border-radius: var(--radius-lg);
+        border-radius: var(--radius-xl);
         box-shadow: var(--shadow-lg);
         max-height: 400px;
         overflow-y: auto;
@@ -536,16 +589,19 @@ const metaDescription = description ?? siteTagline;
       }
 
       :global(.site-search-result-snippet mark) {
-        background: none;
+        background: var(--color-mark);
         font-weight: 600;
         color: var(--color-text);
+        padding: 0 2px;
+        border-radius: 3px;
       }
 
-      main {
-        min-height: calc(100vh - var(--nav-height) - 300px);
+      .site-main {
+        display: flex;
+        flex: 1 1 0%;
+        flex-direction: column;
       }
 
-      /* Footer */
       .site-footer {
         background: var(--color-bg-subtle);
         border-top: var(--rule-width) solid var(--color-border-subtle);
@@ -554,14 +610,20 @@ const metaDescription = description ?? siteTagline;
       .footer-inner {
         max-width: var(--wide-width);
         margin: 0 auto;
-        padding: var(--spacing-16) var(--spacing-6) var(--spacing-8);
+        padding: var(--spacing-12) var(--spacing-6);
+      }
+
+      @media (min-width: 1024px) {
+        .footer-inner {
+          padding-inline: var(--spacing-8);
+        }
       }
 
       .footer-grid {
         display: grid;
         grid-template-columns: 2fr 1fr 1fr;
         gap: var(--spacing-12);
-        margin-bottom: var(--spacing-12);
+        margin-bottom: var(--spacing-10);
       }
 
       .footer-brand {
@@ -569,11 +631,18 @@ const metaDescription = description ?? siteTagline;
       }
 
       .footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
         font-size: var(--font-size-lg);
         font-weight: 600;
-        color: var(--color-text);
+        color: var(--color-heading);
         text-decoration: none;
         letter-spacing: var(--tracking-snug);
+      }
+
+      .footer-logo:hover {
+        color: var(--color-brand);
       }
 
       .footer-tagline {
@@ -590,7 +659,6 @@ const metaDescription = description ?? siteTagline;
       .footer-heading {
         font-size: var(--font-size-xs);
         font-weight: 500;
-        text-transform: uppercase;
         letter-spacing: var(--tracking-wider);
         color: var(--color-muted);
         margin-bottom: var(--spacing-4);
@@ -612,7 +680,7 @@ const metaDescription = description ?? siteTagline;
       }
 
       .footer-links a:hover {
-        color: var(--color-text);
+        color: var(--color-brand);
       }
 
       .footer-bottom {
@@ -623,13 +691,13 @@ const metaDescription = description ?? siteTagline;
         border-top: var(--rule-width) solid var(--color-border);
       }
 
-      /* Theme switcher */
       .theme-switcher {
         display: flex;
         gap: var(--spacing-1);
         padding: var(--spacing-1);
         background: var(--color-surface);
-        border-radius: var(--radius);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
       }
 
       .theme-btn {
@@ -641,18 +709,20 @@ const metaDescription = description ?? siteTagline;
         background: transparent;
         border: none;
         color: var(--color-muted);
-        border-radius: var(--radius);
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        transition: all var(--transition-fast);
+        transition:
+          color var(--transition-fast),
+          background-color var(--transition-fast);
       }
 
       .theme-btn:hover {
-        color: var(--color-text-secondary);
+        color: var(--color-text);
       }
 
       .theme-btn.active {
         background: var(--color-bg);
-        color: var(--color-text);
+        color: var(--color-brand);
         box-shadow: var(--shadow-sm);
       }
 
@@ -674,48 +744,29 @@ const metaDescription = description ?? siteTagline;
       }
 
       @media (max-width: 640px) {
-        .site-header {
-          position: relative;
-          border-bottom: none;
-        }
-
         .nav {
-          display: grid;
-          grid-template-columns: auto minmax(0, 1fr) auto;
-          align-items: center;
           height: auto;
-          column-gap: var(--spacing-3);
-          row-gap: var(--spacing-2);
+          gap: var(--spacing-3);
           padding: var(--spacing-3) var(--spacing-4);
         }
 
         .site-title {
-          grid-column: 1;
-          grid-row: 1;
           font-size: var(--font-size-base);
           white-space: nowrap;
         }
 
-        .nav-right {
-          display: contents;
-        }
-
         .site-search-area {
-          grid-column: 2;
-          grid-row: 1;
-          justify-self: end;
-          width: min(100%, 220px);
+          width: min(100%, 180px);
           min-width: 0;
         }
 
         .site-search {
           width: 100%;
-          max-width: none;
         }
 
         :global(.site-search-input) {
-          width: 100% !important;
-          font-size: var(--font-size-sm) !important;
+          width: 100%;
+          font-size: var(--font-size-sm);
         }
 
         .footer-grid {
@@ -724,12 +775,6 @@ const metaDescription = description ?? siteTagline;
 
         .footer-brand {
           grid-column: span 1;
-        }
-
-        .footer-bottom {
-          flex-direction: column;
-          gap: var(--spacing-4);
-          text-align: center;
         }
       }
     </style>
@@ -754,6 +799,10 @@ const metaDescription = description ?? siteTagline;
       if (form && input && results) {
         let timer: number | undefined;
         let latest = 0;
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+        });
 
         const close = () => {
           results.hidden = true;

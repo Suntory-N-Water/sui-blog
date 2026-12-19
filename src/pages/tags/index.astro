@@ -9,7 +9,7 @@ const tags = summarizeTags(await getPosts());
 ---
 
 <Base title='タグ一覧' description='記事のタグ一覧'>
-  <PageShell>
+  <PageShell class='tags-page'>
     <ArchiveHead title='タグ一覧' sub={`${tags.length} タグ / 記事数の多い順`} />
     <div class='tag-index-wrap'>
       <TagIndex tags={tags} />
@@ -18,7 +18,11 @@ const tags = summarizeTags(await getPosts());
 </Base>
 
 <style>
+  :global(.tags-page) {
+    padding-bottom: 4rem;
+  }
+
   .tag-index-wrap {
-    max-width: var(--index-width);
+    margin-top: 2rem;
   }
 </style>

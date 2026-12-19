@@ -1,0 +1,144 @@
+---
+import { formatIndexDate } from '../utils/format-date';
+import type { Tag } from '../lib/tags';
+
+interface Props {
+  title: string;
+  href: string;
+  date?: Date | null;
+  excerpt?: string | null;
+  tags?: Tag[];
+}
+
+const { title, href, date, excerpt, tags = [] } = Astro.props;
+const displayDate = formatIndexDate(date);
+---
+
+<a href={href} class='post-card-link'>
+  <article class='post-card'>
+    <div class='post-card-header'>
+      <div class='post-card-meta'>
+        {displayDate && <time datetime={date?.toISOString()}>{displayDate}</time>}
+        {tags.slice(0, 3).map((tag) => (
+          <span class='meta-tag'>{tag.label}</span>
+        ))}
+      </div>
+      <h3 class='post-card-title'>{title}</h3>
+      {excerpt && <p class='post-card-desc'>{excerpt}</p>}
+    </div>
+    <div class='post-card-footer'>
+      <span>記事を読む</span>
+      <svg
+        class='arrow-icon'
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='2'
+        stroke-linecap='round'
+        stroke-linejoin='round'
+        aria-hidden='true'
+      >
+        <path d='M5 12h14'></path>
+        <path d='m12 5 7 7-7 7'></path>
+      </svg>
+    </div>
+  </article>
+</a>
+
+<style>
+  .post-card-link {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-xl);
+    color: var(--color-text);
+    outline: none;
+  }
+
+  .post-card-link:focus-visible {
+    box-shadow: 0 0 0 3px var(--color-brand-ring);
+  }
+
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.125rem;
+    border-radius: var(--radius-xl);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .post-card-link:hover .post-card {
+    background: var(--color-surface);
+    border-color: var(--color-brand-underline);
+  }
+
+  .post-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .post-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-tag::before {
+    content: '·';
+    margin-right: 0.375rem;
+  }
+
+  .post-card-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-snug);
+    color: var(--color-heading);
+    overflow-wrap: break-word;
+    transition: color var(--transition-fast);
+  }
+
+  .post-card-link:hover .post-card-title {
+    color: var(--color-brand);
+  }
+
+  .post-card-desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-brand);
+  }
+
+  .arrow-icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .post-card-link:hover .arrow-icon {
+    transform: translateX(2px);
+  }
+</style>

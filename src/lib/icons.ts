@@ -30,7 +30,7 @@ function loadIcon(iconUrl: string): string {
   });
 }
 
-export function inlineIcon(iconUrl: string | undefined): string | undefined {
+function inlineIcon(iconUrl: string | undefined): string | undefined {
   if (!iconUrl) {
     return undefined;
   }

@@ -1,4 +1,4 @@
-export const SITE_TITLE = 'sui Blog';
+export const SITE_TITLE = 'sui blog';
 export const SITE_TAGLINE = '日々の開発で得た知見や、実験的な実装、日常を記録するブログです。';
 export const AUTHOR_NAME = 'sui';
 export const AUTHOR_SAME_AS = ['https://github.com/Suntory-N-Water'];

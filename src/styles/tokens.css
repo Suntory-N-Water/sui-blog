@@ -1,138 +1,132 @@
-/*
-  tokens.css -- the design tokens for this template. These are the
-  defaults; to customize the site, override any variable in
-  src/styles/theme.css rather than editing this file. Declarations in
-  theme.css are unlayered, so they always beat these @layer base
-  defaults -- no specificity tricks needed.
-
-  Colors use light-dark(): the first value applies in light mode, the
-  second in dark mode. Overriding a color with a plain value changes
-  both modes at once; use light-dark(<light>, <dark>) in an override to
-  keep them distinct.
-
-  --font-body is defined by the font pipeline in astro.config.mjs, not
-  here. To swap the loaded webfont, edit the fonts entry there. To use a
-  system font, or a different face for headings only, override
-  --font-body / --font-heading in theme.css.
-*/
-
 @layer base {
-	:root:where(.site-root) {
-		color-scheme: light dark;
+  :root:where(.site-root) {
+    color-scheme: light dark;
 
-		/* Colors */
-		--color-bg: light-dark(#ffffff, #0d0d0d);
-		--color-bg-subtle: light-dark(#fafafa, #141414);
-		--color-text: light-dark(#1a1a1a, #ededed);
-		--color-text-secondary: light-dark(#525252, #a0a0a0);
-		--color-muted: light-dark(#8b8b8b, #6b6b6b);
-		--color-border: light-dark(#e5e5e5, #2a2a2a);
-		--color-border-subtle: light-dark(#f0f0f0, #1f1f1f);
-		--color-surface: light-dark(#f7f7f7, #181818);
-		--color-brand: light-dark(#0066cc, #4d9fff);
-		--color-brand-hover: light-dark(#0052a3, #6eb0ff);
-		--color-on-brand: white;
-		--color-brand-ring: color-mix(in srgb, var(--color-brand) 25%, transparent);
+    --color-brand-light: #003b89;
+    --color-brand-dark: #8ecfff;
+    --color-mark-light: #d5f2ff;
+    --color-mark-dark: #1d3d5e;
 
-		/* Typography */
-		--font-heading: var(--font-body);
-		--font-weight-heading: 600; /* h2-h6, card and list titles */
-		--font-weight-display: 700; /* h1 and large page titles */
+    --color-bg: light-dark(#ffffff, #0b1220);
+    --color-bg-subtle: light-dark(#f8fafc, #0f1829);
+    --color-card: light-dark(#ffffff, #10192b);
+    --color-surface: light-dark(#f2f6fa, #131c2c);
+    --color-surface-hover: light-dark(#eaf1f8, #19253a);
+    --color-heading: light-dark(#0d1826, #eef3f9);
+    --color-text: light-dark(#162030, #dde5f0);
+    --color-text-secondary: light-dark(#44536b, #9fadc2);
+    --color-muted: light-dark(#6a7584, #707f97);
+    --color-border: light-dark(#dbe3ec, #22314b);
+    --color-border-subtle: light-dark(#dbe3ec, #22314b);
+    --color-input: light-dark(#dbe3ec, #22314b);
+    --color-ring: light-dark(#003b89, #8ecfff);
+    --color-brand: light-dark(var(--color-brand-light), var(--color-brand-dark));
+    --color-brand-hover: light-dark(#002a63, #b3e0ff);
+    --color-brand-underline: light-dark(#7fb4e6, #35618f);
+    --color-primary: var(--color-brand);
+    --color-primary-foreground: light-dark(#ffffff, #0b1220);
+    --color-on-brand: light-dark(#ffffff, #0b1220);
+    --color-brand-ring: color-mix(in srgb, var(--color-brand) 25%, transparent);
+    --color-selection: var(--color-brand);
+    --color-selection-foreground: var(--color-on-brand);
+    --color-mark: light-dark(var(--color-mark-light), var(--color-mark-dark));
 
-		/* Type scale */
-		--font-size-xs: 0.8125rem;
-		--font-size-sm: 0.875rem;
-		--font-size-base: 1rem;
-		--font-size-lg: 1.125rem;
-		--font-size-xl: 1.25rem;
-		--font-size-2xl: 1.5rem;
-		--font-size-3xl: 2rem;
-		--font-size-4xl: 2.5rem;
-		--font-size-5xl: 3.5rem;
+    --color-code-bg: light-dark(#0d1826, #17243b);
+    --color-code-bar: light-dark(#050c16, #0e192a);
+    --color-code-text: light-dark(#dde6f1, #dbe5f2);
+    --color-code-label: light-dark(#9aa8bd, #a3b1c6);
+    --color-code-rule: light-dark(#243348, #2d3d59);
+    --color-code-accent: var(--color-brand-dark);
 
-		/* Line heights */
-		--leading-tight: 1.15;
-		--leading-snug: 1.3;
-		--leading-normal: 1.5;
-		--leading-relaxed: 1.7;
+    --font-heading: var(--font-body);
+    --font-weight-heading: 600;
+    --font-weight-display: 600;
 
-		/* Letter spacing */
-		--tracking-tight: -0.03em; /* h1 and large titles */
-		--tracking-snug: -0.02em; /* h2-h6, site/card titles */
-		--tracking-wide: 0.06em; /* meta labels, TOC/widget titles */
-		--tracking-wider: 0.08em; /* footer headings, section labels */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
 
-		/* Spacing */
-		--spacing-1: 0.25rem;
-		--spacing-2: 0.5rem;
-		--spacing-3: 0.75rem;
-		--spacing-4: 1rem;
-		--spacing-5: 1.25rem;
-		--spacing-6: 1.5rem;
-		--spacing-8: 2rem;
-		--spacing-10: 2.5rem;
-		--spacing-12: 3rem;
-		--spacing-16: 4rem;
-		--spacing-20: 5rem;
-		--spacing-24: 6rem;
+    --leading-tight: 1.2;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.75;
 
-		/* Legacy spacing aliases */
-		--spacing-xs: var(--spacing-1);
-		--spacing-sm: var(--spacing-2);
-		--spacing-md: var(--spacing-4);
-		--spacing-lg: var(--spacing-6);
-		--spacing-xl: var(--spacing-8);
-		--spacing-2xl: var(--spacing-12);
-		--spacing-3xl: var(--spacing-16);
+    --tracking-tight: -0.025em;
+    --tracking-snug: -0.015em;
+    --tracking-wide: 0.04em;
+    --tracking-wider: 0.06em;
 
-		/* Layout */
-		--content-width: 680px; /* article/page body column */
-		--wide-width: 1200px; /* max container (home, archives) */
-		--max-width: var(--content-width);
-		--gutter-width: 200px; /* right sidebar column (TOC) on article pages */
-		--meta-col-width: 180px; /* left meta column on article pages */
-		--nav-height: 64px; /* sticky header height */
-		--search-input-width: 180px; /* nav search box width */
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+    --spacing-20: 5rem;
+    --spacing-24: 6rem;
 
-		/* Borders & radius */
-		--radius: 4px;
-		--radius-lg: 8px;
+    --content-width: 48rem;
+    --wide-width: 64rem;
+    --nav-height: 4rem;
+    --search-input-width: 11rem;
+    --rule-width: 1px;
+    --rule-width-accent: 2px;
 
-		/* Transitions */
-		--transition-fast: 120ms ease;
-		--transition-base: 180ms ease;
+    --radius: 0.625rem;
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.2);
+    --radius-pill: 9999px;
 
-		/* Avatars */
-		--avatar-size-xs: 18px; /* card byline avatars */
-		--avatar-size-sm: 20px; /* post list byline avatars */
-		--avatar-size-md: 24px; /* featured post byline avatars */
-		--avatar-size-lg: 32px; /* single post byline avatars */
+    --transition-fast: 120ms ease;
+    --transition-base: 180ms ease;
 
-		/* Shadows */
-		--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-		--shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
 
-		/* Misc */
-		--tag-padding-y: 2px; /* vertical padding on tag pills */
-	}
-
-	/*
-	 * Light-mode values for browsers without light-dark() (Safari < 17.5,
-	 * Chrome < 123). Must mirror the light values above.
-	 */
-	@supports not (color: light-dark(#000, #fff)) {
-		:root:where(.site-root) {
-			color-scheme: light;
-			--color-bg: #ffffff;
-			--color-bg-subtle: #fafafa;
-			--color-text: #1a1a1a;
-			--color-text-secondary: #525252;
-			--color-muted: #8b8b8b;
-			--color-border: #e5e5e5;
-			--color-border-subtle: #f0f0f0;
-			--color-surface: #f7f7f7;
-			--color-brand: #0066cc;
-			--color-brand-hover: #0052a3;
-		}
-	}
+  @supports not (color: light-dark(#000, #fff)) {
+    :root:where(.site-root) {
+      color-scheme: light;
+      --color-bg: #ffffff;
+      --color-bg-subtle: #f8fafc;
+      --color-card: #ffffff;
+      --color-surface: #f2f6fa;
+      --color-surface-hover: #eaf1f8;
+      --color-heading: #0d1826;
+      --color-text: #162030;
+      --color-text-secondary: #44536b;
+      --color-muted: #6a7584;
+      --color-border: #dbe3ec;
+      --color-border-subtle: #dbe3ec;
+      --color-input: #dbe3ec;
+      --color-ring: #003b89;
+      --color-brand: #003b89;
+      --color-brand-hover: #002a63;
+      --color-brand-underline: #7fb4e6;
+      --color-primary: #003b89;
+      --color-primary-foreground: #ffffff;
+      --color-on-brand: #ffffff;
+      --color-selection: #003b89;
+      --color-selection-foreground: #ffffff;
+      --color-mark: #d5f2ff;
+      --color-code-bg: #0d1826;
+      --color-code-bar: #050c16;
+      --color-code-text: #dde6f1;
+      --color-code-label: #9aa8bd;
+      --color-code-rule: #243348;
+      --color-code-accent: #8ecfff;
+    }
+  }
 }

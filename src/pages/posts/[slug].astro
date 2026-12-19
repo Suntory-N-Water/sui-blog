@@ -8,7 +8,7 @@ import SectionBand from '../../components/SectionBand.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import PostIndex from '../../components/PostIndex.astro';
 import PostRow from '../../components/PostRow.astro';
-import PostIcon from '../../components/PostIcon.astro';
+import TagBadge from '../../components/TagBadge.astro';
 import {
   getPosts,
   type Post,
@@ -18,7 +18,7 @@ import {
   relatedPosts,
   updatedAt,
 } from '../../lib/posts';
-import { AUTHOR_NAME, siteOrigin } from '../../lib/site';
+import { siteOrigin } from '../../lib/site';
 import { formatIndexDate } from '../../utils/format-date';
 import '../../styles/article.css';
 
@@ -36,11 +36,19 @@ const { Content } = await render(post);
 
 const origin = siteOrigin(Astro.site);
 const canonical = `${origin}${postPath(post)}`;
-const authorNames = AUTHOR_NAME;
 const readingTime = readingMinutes(post.body);
 const tags = postTags(post);
+const primaryTag = tags[0] ?? null;
 const publishDate = formatIndexDate(post.data.date);
 const publishDateTime = post.data.date.toISOString();
+
+const breadcrumbItems = [
+  { label: 'ホーム', href: '/' },
+  ...(primaryTag
+    ? [{ label: primaryTag.label, href: `/tags/${primaryTag.slug}` }]
+    : [{ label: '記事一覧', href: '/posts' }]),
+  { label: post.data.title, href: postPath(post) },
+];
 ---
 
 <Base
@@ -53,149 +61,112 @@ const publishDateTime = post.data.date.toISOString();
   modifiedTime={updatedAt(post).toISOString()}
   markdownHref={`${postPath(post)}.md`}
 >
-  <PageShell>
-    <Breadcrumbs
-      items={[
-        { label: 'ホーム', href: '/' },
-        { label: '記事一覧', href: '/posts' },
-        { label: post.data.title, href: postPath(post) },
-      ]}
-    />
-    <article data-pagefind-body>
-      <header class='article-head'>
-        <PostIcon iconUrl={post.data.icon_url} class='head-icon' />
-        <h1 class='title' data-pagefind-meta='title'>
-          {post.data.title}
-        </h1>
-        {post.data.description && <p class='summary'>{post.data.description}</p>}
-      </header>
+  <div class='post-page'>
+    <div class='breadcrumb-top'>
+      <PageShell>
+        <div class='breadcrumb-top-inner'>
+          <Breadcrumbs items={breadcrumbItems} />
+        </div>
+      </PageShell>
+    </div>
 
-      <div class='article-grid'>
-        <div class='meta-col'>
-          <div class='sticky'>
-            <dl class='meta-list'>
-              {authorNames && (
-                <div class='meta-row'>
-                  <dt>著者</dt>
-                  <dd class='nm'>{authorNames}</dd>
-                </div>
-              )}
-              {publishDate && (
-                <div class='meta-row'>
-                  <dt>公開日</dt>
-                  <dd>
-                    <time datetime={publishDateTime}>{publishDate}</time>
-                  </dd>
-                </div>
-              )}
-              <div class='meta-row'>
-                <dt>読了まで</dt>
-                <dd>{readingTime} 分</dd>
-              </div>
-            </dl>
+    <PageShell class='article-shell'>
+      <article class='article-wrap' data-pagefind-body>
+        <header class='article-head'>
+          <div class='article-meta'>
+            {publishDate && <time datetime={publishDateTime}>{publishDate}</time>}
+            <span class='meta-sep' aria-hidden='true'>
+              ·
+            </span>
+            <span>{readingTime} 分</span>
             {tags.length > 0 && (
-              <ul class='meta-tags' aria-label='タグ' data-pagefind-ignore>
+              <div class='article-tags' data-pagefind-ignore>
                 {tags.map((t) => (
-                  <li>
-                    <a href={`/tags/${t.slug}`} class='tag'>
-                      #{t.label}
-                    </a>
-                  </li>
+                  <TagBadge slug={t.slug} label={t.label} />
                 ))}
-              </ul>
+              </div>
             )}
           </div>
+
+          <h1 class='article-title' data-pagefind-meta='title'>
+            {post.data.title}
+          </h1>
+
+          {post.data.description && <p class='article-summary'>{post.data.description}</p>}
+        </header>
+
+        <details class='article-toc' id='article-toc' data-pagefind-ignore>
+          <summary class='toc-summary'>
+            <span>目次</span>
+            <svg
+              class='toc-chevron'
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='2'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+            >
+              <path d='m6 9 6 6 6-6'></path>
+            </svg>
+          </summary>
+          <nav class='toc-nav' aria-label='目次'>
+            <ul id='toc-list'></ul>
+          </nav>
+        </details>
+
+        <div class='prose'>
+          <Content />
         </div>
 
-        <div class='article-main'>
-          <div class='article-mobile' data-pagefind-ignore>
-            <p class='mobile-meta'>
-              {authorNames && <Fragment>{authorNames} / </Fragment>}
-              {publishDate && (
-                <Fragment>
-                  <time datetime={publishDateTime}>{publishDate}</time> /{' '}
-                </Fragment>
-              )}
-              {readingTime} 分
-            </p>
-            <details class='mobile-toc' id='mobile-toc'>
-              <summary>目次</summary>
-              <nav class='toc' aria-label='目次'>
-                <ul id='mobile-toc-list'></ul>
-              </nav>
-            </details>
+        <footer class='article-foot' data-pagefind-ignore>
+          <div class='foot-actions'>
+            <ShareLinks url={canonical} title={post.data.title} />
+            <a href={`${postPath(post)}.md`} class='md-link'>
+              この記事を Markdown で取得
+            </a>
           </div>
+        </footer>
 
-          <div class='prose'>
-            <Content />
-          </div>
+        {related.length > 0 && (
+          <aside class='related-section' aria-label='関連する記事' data-pagefind-ignore>
+            <SectionBand title='関連する記事' />
+            <PostIndex>
+              {related.map((p) => (
+                <PostRow
+                  title={p.data.title}
+                  href={postPath(p)}
+                  date={p.data.date}
+                  readingTime={readingMinutes(p.body)}
+                  tags={postTags(p)}
+                />
+              ))}
+            </PostIndex>
+          </aside>
+        )}
+      </article>
+    </PageShell>
 
-          <footer class='article-foot' data-pagefind-ignore>
-            {tags.length > 0 && (
-              <ul class='foot-tags' aria-label='タグ'>
-                {tags.map((t) => (
-                  <li>
-                    <a href={`/tags/${t.slug}`} class='tag'>
-                      #{t.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div class='foot-actions'>
-              <ShareLinks url={canonical} title={post.data.title} />
-              <a href={`${postPath(post)}.md`} class='btn'>
-                この記事を Markdown で取得
-              </a>
-            </div>
-          </footer>
-
-          {related.length > 0 && (
-            <aside class='more' aria-label='関連する記事' data-pagefind-ignore>
-              <SectionBand title='関連する記事' flush />
-              <PostIndex>
-                {related.map((p) => (
-                  <PostRow
-                    title={p.data.title}
-                    href={postPath(p)}
-                    date={p.data.date}
-                    readingTime={readingMinutes(p.body)}
-                    iconUrl={p.data.icon_url}
-                    tags={postTags(p)}
-                  />
-                ))}
-              </PostIndex>
-            </aside>
-          )}
+    <div class='breadcrumb-bottom'>
+      <PageShell>
+        <div class='breadcrumb-bottom-inner'>
+          <Breadcrumbs items={breadcrumbItems} />
         </div>
-
-        <aside class='toc-col' id='toc-col' data-pagefind-ignore>
-          <div class='sticky'>
-            <nav class='toc' aria-label='目次'>
-              <div class='lbl' aria-hidden='true'>
-                目次
-              </div>
-              <ul id='toc-list'></ul>
-            </nav>
-          </div>
-        </aside>
-      </div>
-    </article>
-  </PageShell>
+      </PageShell>
+    </div>
+  </div>
 
   <script>
     function buildToc() {
       const content = document.querySelector('.prose');
-      const desktopList = document.getElementById('toc-list');
-      const mobileList = document.getElementById('mobile-toc-list');
-      const tocCol = document.getElementById('toc-col');
-      const mobileToc = document.getElementById('mobile-toc');
-      if (!content || !desktopList || !mobileList) return;
+      const tocList = document.getElementById('toc-list');
+      const tocBox = document.getElementById('article-toc');
+      if (!content || !tocList || !tocBox) return;
 
       const headings = content.querySelectorAll(':scope > h2, :scope > h3');
       if (headings.length === 0) {
-        if (tocCol) tocCol.style.display = 'none';
-        if (mobileToc) mobileToc.style.display = 'none';
+        tocBox.style.display = 'none';
         return;
       }
 
@@ -213,46 +184,8 @@ const publishDateTime = post.data.date.toISOString();
         link.textContent = heading.textContent;
 
         li.appendChild(link);
-        desktopList.appendChild(li);
-        mobileList.appendChild(li.cloneNode(true));
+        tocList.appendChild(li);
       });
-
-      const links = document.querySelectorAll('.toc a');
-      let currentId = '';
-
-      function syncActive() {
-        let activeId = headings[0].id;
-        for (const heading of headings) {
-          if (heading.getBoundingClientRect().top > 100) {
-            break;
-          }
-          activeId = heading.id;
-        }
-        if (activeId === currentId) {
-          return;
-        }
-        currentId = activeId;
-        links.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`);
-        });
-      }
-
-      let queued = false;
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (queued) {
-            return;
-          }
-          queued = true;
-          requestAnimationFrame(() => {
-            queued = false;
-            syncActive();
-          });
-        },
-        { passive: true },
-      );
-      syncActive();
     }
 
     buildToc();
@@ -281,159 +214,212 @@ const publishDateTime = post.data.date.toISOString();
 </Base>
 
 <style>
+  .post-page {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+  }
+
+  .breadcrumb-top {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .breadcrumb-top {
+      display: block;
+    }
+  }
+
+  .breadcrumb-top-inner {
+    padding-block: 1rem;
+  }
+
+  .breadcrumb-bottom-inner {
+    padding-block: 1.5rem;
+  }
+
+  :global(.article-shell) {
+    padding-block: 2rem;
+  }
+
+  .article-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+
   .article-head {
-    display: grid;
-    grid-template-columns:
-      var(--meta-col-width) minmax(0, var(--content-width))
-      var(--gutter-width);
-    gap: 0 48px;
-    padding: 52px 0 30px;
-    border-bottom: var(--rule-width) solid var(--color-rule-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .article-head :global(.head-icon) {
-    grid-column: 2;
-    justify-self: start;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 18px;
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .article-head .title {
-    grid-column: 2 / -1;
-    font-size: 30px;
-    font-weight: var(--font-weight-display);
-    line-height: 1.6;
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .article-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
     letter-spacing: var(--tracking-tight);
     color: var(--color-heading);
+    overflow-wrap: break-word;
   }
 
-  .article-head .summary {
-    grid-column: 2;
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.95;
+  @media (min-width: 768px) {
+    .article-title {
+      font-size: 2rem;
+    }
+  }
+
+  .article-summary {
+    font-size: 1rem;
+    line-height: 1.75;
     color: var(--color-text-secondary);
   }
 
-  .article-grid {
-    display: grid;
-    grid-template-columns:
-      var(--meta-col-width) minmax(0, var(--content-width))
-      var(--gutter-width);
-    gap: 48px;
-    padding: 40px 0 96px;
+  @media (min-width: 768px) {
+    .article-summary {
+      font-size: 1.0625rem;
+    }
   }
 
-  .sticky {
-    position: sticky;
-    top: 128px;
+  .article-toc {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
   }
 
-  .meta-list {
-    margin: 0;
-  }
-
-  .meta-row {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 10px;
-    padding: 7px 0;
-    border-bottom: var(--rule-width) solid var(--color-border);
-    font-size: 13px;
-  }
-
-  .meta-row dt {
-    margin: 0;
-    color: var(--color-muted);
-  }
-
-  .meta-row dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-text-secondary);
-  }
-
-  .meta-row dd.nm {
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: var(--color-heading);
-  }
-
-  .meta-tags {
-    padding-top: 12px;
-    list-style: none;
-  }
-
-  .meta-tags .tag,
-  .foot-tags .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--color-brand);
-  }
-
-  .meta-tags .tag {
-    display: block;
-    padding: 2px 0;
-  }
-
-  .article-main {
-    min-width: 0;
-  }
-
-  .article-mobile {
-    display: none;
-    margin-bottom: 32px;
-  }
-
-  .mobile-meta {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--color-text-secondary);
-  }
-
-  .mobile-toc summary {
-    font-size: 13.5px;
+  .toc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
     color: var(--color-heading);
     cursor: pointer;
-    padding: 8px 0;
-    border-bottom: var(--rule-width) solid var(--color-border);
+    list-style: none;
+    user-select: none;
   }
 
-  .mobile-toc .toc {
-    margin-top: 10px;
+  .toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-chevron {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-muted);
+    transition: transform var(--transition-fast);
+  }
+
+  .article-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .toc-nav {
+    padding: 0 1.125rem 1.125rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .toc-nav :global(ul) {
+    list-style: none;
+    margin: 0.875rem 0 0;
+    padding: 0;
+  }
+
+  .toc-nav :global(a) {
+    display: block;
+    padding: 0.375rem 0 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+    border-left: 2px solid var(--color-border);
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .toc-nav :global(a:hover) {
+    color: var(--color-brand);
+    border-left-color: var(--color-brand);
+  }
+
+  .toc-nav :global(li.nest a) {
+    padding-left: 1.75rem;
+    font-size: 0.8125rem;
   }
 
   .prose {
-    font-size: 16px;
-    line-height: 2.05;
+    min-width: 0;
+    overflow-wrap: break-word;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
   }
 
-  .prose > :global(p) {
-    margin-bottom: 26px;
+  .prose > :global(p:not(:first-child)) {
+    margin-top: 1.5rem;
   }
 
   .prose :global(h2) {
-    font-size: 19px;
-    font-weight: var(--font-weight-heading);
-    margin: 52px 0 20px;
-    padding-top: 14px;
-    border-top: var(--rule-width) solid var(--color-rule-strong);
-    scroll-margin-top: 24px;
+    font-size: 1.4375rem;
+    font-weight: 600;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    scroll-margin-top: 5.5rem;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
   }
 
   .prose :global(h3) {
-    font-size: 16.5px;
-    font-weight: var(--font-weight-heading);
-    margin: 36px 0 14px;
-    scroll-margin-top: 24px;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 5.5rem;
   }
 
-  .prose :global(a) {
+  .prose :global(h4) {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose :global(a:not(.link-card)) {
     color: var(--color-brand);
     border-bottom: 1px solid var(--color-brand-underline);
     text-decoration: none;
+  }
+
+  .prose :global(a:not(.link-card):hover) {
+    color: var(--color-brand-hover);
+    border-bottom-color: var(--color-brand-hover);
   }
 
   .prose :global(a:has(> .link-favicon)) {
@@ -453,40 +439,43 @@ const publishDateTime = post.data.date.toISOString();
   .prose :global(mark) {
     background: var(--color-mark);
     color: inherit;
-    padding: 0 2px;
+    padding: 0 0.25rem;
+    border-radius: 3px;
   }
 
   .prose :global(code) {
     font-family: var(--font-mono);
-    font-size: 13.5px;
+    font-size: 0.875em;
     color: var(--color-brand);
-    border: 1px solid var(--color-border);
-    padding: 0 5px;
+    background: var(--color-surface);
+    padding: 0.125rem 0.35rem;
+    border-radius: var(--radius-sm);
     overflow-wrap: anywhere;
   }
 
   .prose :global(pre code) {
-    border: none;
-    padding: 0;
     color: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
     font-size: inherit;
     overflow-wrap: normal;
   }
 
   .prose :global(ul),
   .prose :global(ol) {
-    margin: 0 0 26px;
-    padding-left: 20px;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
   }
 
   .prose :global(li) {
-    margin-bottom: 4px;
+    margin-top: 0.5rem;
   }
 
   .prose :global(blockquote) {
-    margin: 0 0 26px;
-    padding-left: 20px;
-    border-left: var(--rule-width-accent) solid var(--color-rule-strong);
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-brand-underline);
     color: var(--color-text-secondary);
   }
 
@@ -494,14 +483,16 @@ const publishDateTime = post.data.date.toISOString();
     margin-bottom: 0;
   }
 
-  .prose :global(img:not(.link-favicon)) {
-    margin: 26px 0;
+  .prose > :global(p > img:not(.link-favicon)),
+  .prose > :global(img:not(.link-favicon)) {
+    margin: 1.5rem 0;
+    border-radius: var(--radius-md);
   }
 
   .prose :global(hr) {
-    margin: 40px 0;
+    margin: 2rem 0;
     border: none;
-    border-top: var(--rule-width) solid var(--color-border);
+    border-top: 1px solid var(--color-border);
   }
 
   .prose :global(sup) {
@@ -510,23 +501,22 @@ const publishDateTime = post.data.date.toISOString();
   }
 
   .prose :global(.footnotes) {
-    margin-top: 52px;
-    padding-top: 24px;
-    border-top: var(--rule-width) solid var(--color-rule-strong);
-    font-size: 14px;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
     color: var(--color-text-secondary);
   }
 
   .prose :global(.footnotes h2) {
     margin-top: 0;
-    padding-top: 0;
-    border-top: none;
-    font-size: 14px;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
     color: var(--color-muted);
   }
 
   .prose :global(.footnotes li) {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 6rem;
   }
 
   .prose :global(.footnotes li:target),
@@ -535,28 +525,19 @@ const publishDateTime = post.data.date.toISOString();
   }
 
   .prose :global([data-footnote-ref]) {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 6rem;
     border-bottom: none;
   }
 
   .prose :global([data-footnote-backref]) {
-    margin-left: 6px;
+    margin-left: 0.375rem;
     border-bottom: none;
   }
 
   .article-foot {
-    max-width: var(--content-width);
-    margin: 60px 0 0;
-    padding-top: 24px;
-    border-top: var(--rule-width) solid var(--color-rule-strong);
-  }
-
-  .foot-tags {
-    display: none;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    margin-bottom: 20px;
-    list-style: none;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .foot-actions {
@@ -564,99 +545,34 @@ const publishDateTime = post.data.date.toISOString();
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px 24px;
+    gap: 1.25rem 1.5rem;
   }
 
-  .btn {
-    display: inline-block;
-    padding: 8px 16px;
-    border: 1px solid var(--color-rule-strong);
-    color: var(--color-heading);
-    font-size: 13.5px;
-    border-radius: 0;
-  }
-
-  .btn:hover {
-    color: var(--color-brand);
-    border-color: var(--color-brand);
-  }
-
-  .more {
-    padding: 56px 0 0;
-  }
-
-  .toc {
-    font-size: 13px;
-  }
-
-  .toc .lbl {
-    font-size: 12px;
-    color: var(--color-muted);
-    padding-bottom: 7px;
-    border-bottom: var(--rule-width) solid var(--color-border);
-  }
-
-  .toc :global(ul) {
-    list-style: none;
-    margin: 8px 0 0;
-    padding: 0;
-  }
-
-  .toc :global(a) {
-    display: block;
-    padding: 5px 0 5px 12px;
-    color: var(--color-heading);
-    line-height: 1.65;
-    border-left: var(--rule-width-accent) solid var(--color-border);
-  }
-
-  .toc :global(li.nest a) {
-    padding-left: 26px;
-    font-size: 12.5px;
+  .md-link {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--color-text-secondary);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
-  .toc :global(a:hover) {
+  .md-link:hover {
     background: var(--color-surface);
-    border-left-color: var(--color-rule-strong);
-  }
-
-  .toc :global(a.active) {
-    background: var(--color-surface);
+    border-color: var(--color-brand);
     color: var(--color-brand);
-    border-left-color: var(--color-brand);
   }
 
-  @media (max-width: 1060px) {
-    .article-head,
-    .article-grid {
-      grid-template-columns: minmax(0, var(--content-width));
-      gap: 0;
-    }
-
-    .article-head :global(.head-icon),
-    .article-head .title,
-    .article-head .summary {
-      grid-column: 1;
-    }
-
-    .meta-col,
-    .toc-col {
-      display: none;
-    }
-
-    .article-mobile {
-      display: block;
-    }
-
-    .foot-tags {
-      display: flex;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .article-head .title {
-      font-size: 24px;
-    }
+  .related-section {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
   }
 </style>

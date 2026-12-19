@@ -24,6 +24,20 @@ export function isMermaid(language: string | null | undefined): boolean {
   return language?.toLowerCase() === 'mermaid';
 }
 
+function parseFilename(meta: string | null | undefined): string | null {
+  const trimmed = meta?.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const titleMatch: RegExpExecArray | null = /(?:^|\s)title=(?:"([^"]+)"|'([^']+)'|(\S+))/u.exec(
+    trimmed,
+  );
+  if (titleMatch !== null) {
+    return titleMatch[1] ?? titleMatch[2] ?? titleMatch[3] ?? null;
+  }
+  return trimmed;
+}
+
 export async function renderCodeBlock(
   code: string,
   language: string | null | undefined,
@@ -35,8 +49,9 @@ export async function renderCodeBlock(
     await highlighter.loadLanguage(lang as BundledLanguage);
   }
   const highlighted = highlighter.codeToHtml(code, { lang, theme: CODE_THEME });
-  const caption = filename
-    ? `<figcaption class="code-block-filename">${escapeHtml(filename)}</figcaption>`
+  const parsedFilename = parseFilename(filename);
+  const caption = parsedFilename
+    ? `<figcaption class="code-block-filename">${escapeHtml(parsedFilename)}</figcaption>`
     : '';
   return `<figure class="code-block">${caption}<div class="code-block-body">${highlighted}${COPY_BUTTON}</div></figure>`;
 }

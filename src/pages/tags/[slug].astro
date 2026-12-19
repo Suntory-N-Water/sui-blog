@@ -3,9 +3,9 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import PageShell from '../../components/PageShell.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ArchiveHead from '../../components/ArchiveHead.astro';
 import PostIndex from '../../components/PostIndex.astro';
 import PostRow from '../../components/PostRow.astro';
+import TagBadge from '../../components/TagBadge.astro';
 import { getPosts, postPath, postTags, readingMinutes, summarizeTags } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
@@ -22,30 +22,111 @@ export const getStaticPaths = (async () => {
 const { label, posts } = Astro.props;
 ---
 
-<Base title={`#${label} の記事`} description={`「${label}」タグが付いた記事の一覧`}>
-  <PageShell>
-    <Breadcrumbs
-      items={[
-        { label: 'ホーム', href: '/' },
-        { label: 'タグ一覧', href: '/tags' },
-        { label: `#${label}`, href: Astro.url.pathname },
-      ]}
-    />
-    <ArchiveHead title={`#${label}`} sub={`${posts.length} 件`} />
+<Base title={`${label} の記事`} description={`「${label}」タグが付いた記事の一覧`}>
+  <div class='tag-page'>
+    <div class='breadcrumb-top'>
+      <PageShell>
+        <div class='breadcrumb-top-inner'>
+          <Breadcrumbs
+            items={[
+              { label: 'ホーム', href: '/' },
+              { label: 'タグ一覧', href: '/tags' },
+              { label, href: Astro.url.pathname },
+            ]}
+          />
+        </div>
+      </PageShell>
+    </div>
 
-    <PostIndex>
-      {posts.map((post) => (
-        <PostRow
-          title={post.data.title}
-          href={postPath(post)}
-          date={post.data.date}
-          readingTime={readingMinutes(post.body)}
-          excerpt={post.data.description}
-          iconUrl={post.data.icon_url}
-          tags={postTags(post)}
-          headingLevel={2}
-        />
-      ))}
-    </PostIndex>
-  </PageShell>
+    <PageShell>
+      <div class='tag-banner-wrap'>
+        <header class='tag-banner'>
+          <div class='tag-banner-meta'>
+            <TagBadge label='TAG' />
+            <span class='tag-count'>{posts.length} 件の記事</span>
+          </div>
+          <h1 class='tag-title'>{label}</h1>
+          <p class='tag-desc'>「{label}」タグが付いた記事の一覧</p>
+        </header>
+      </div>
+
+      <section class='tag-posts'>
+        <PostIndex>
+          {posts.map((post) => (
+            <PostRow
+              title={post.data.title}
+              href={postPath(post)}
+              date={post.data.date}
+              readingTime={readingMinutes(post.body)}
+              excerpt={post.data.description}
+              tags={postTags(post)}
+              headingLevel={2}
+            />
+          ))}
+        </PostIndex>
+      </section>
+    </PageShell>
+  </div>
 </Base>
+
+<style>
+  .tag-page {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+  }
+
+  .breadcrumb-top {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .breadcrumb-top {
+      display: block;
+    }
+  }
+
+  .breadcrumb-top-inner {
+    padding-block: 1rem;
+  }
+
+  .tag-banner-wrap {
+    padding-block: 1.5rem;
+  }
+
+  .tag-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .tag-banner-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tag-count {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .tag-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.25;
+  }
+
+  .tag-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .tag-posts {
+    padding-bottom: 3rem;
+  }
+</style>
