@@ -1,8 +1,45 @@
+import { inferRemoteSize } from 'astro/assets/utils/inferRemoteSize.js';
 import type { Element, ElementContent, Root } from 'hast';
 import { visit } from 'unist-util-visit';
 import { isExternalHref, rewriteInternalHref } from './links';
 
 const FAVICON_SIZE = 16;
+const IMAGE_SIZE_TIMEOUT_MS = 8000;
+
+type ImageSize = { width: number; height: number };
+
+const imageSizes = new Map<string, Promise<ImageSize | null>>();
+
+function getImageSize(src: string): Promise<ImageSize | null> {
+  let size = imageSizes.get(src);
+  if (!size) {
+    size = fetchImageSize(src);
+    imageSizes.set(src, size);
+  }
+  return size;
+}
+
+async function fetchImageSize(src: string): Promise<ImageSize | null> {
+  const timeout = new Promise<null>((resolve) => {
+    setTimeout(() => resolve(null), IMAGE_SIZE_TIMEOUT_MS).unref();
+  });
+  const probe = inferRemoteSize(src)
+    .then(({ width, height }) => (width > 0 && height > 0 ? { width, height } : null))
+    .catch(() => null);
+  return Promise.race([probe, timeout]);
+}
+
+async function addImageSize(image: Element): Promise<void> {
+  const { src, width, height } = image.properties;
+  if (typeof src !== 'string' || !/^https?:\/\//u.test(src) || width != null || height != null) {
+    return;
+  }
+  const size = await getImageSize(src);
+  if (size) {
+    image.properties.width = size.width;
+    image.properties.height = size.height;
+  }
+}
 
 function faviconOf(href: string): Element {
   const { hostname } = new URL(href);
@@ -68,8 +105,12 @@ function transformImageParagraph(node: Element): void {
 }
 
 export function rehypeArticle() {
-  return (tree: Root) => {
+  return async (tree: Root) => {
+    const images: Element[] = [];
     visit(tree, 'element', (node, index, parent) => {
+      if (node.tagName === 'img') {
+        images.push(node);
+      }
       if (node.tagName === 'a') {
         transformLink(node);
         return;
@@ -94,5 +135,6 @@ export function rehypeArticle() {
       }
       return undefined;
     });
+    await Promise.all(images.map(addImageSize));
   };
 }

@@ -42,6 +42,18 @@ const ogImage = image ?? `${origin}/opengraph-image.png`;
 const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
 const canonicalUrl = canonical ?? `${origin}${Astro.url.pathname.replace(/\.html$/u, '')}`;
 const metaDescription = description ?? siteTagline;
+const speculationTargets = {
+  and: [
+    { href_matches: '/*' },
+    { not: { href_matches: '/*.*' } },
+    { not: { href_matches: '/pagefind/*' } },
+    { not: { selector_matches: '[target=_blank], [rel~=nofollow], [data-no-prerender]' } },
+  ],
+};
+const speculationRules = JSON.stringify({
+  prerender: [{ where: speculationTargets, eagerness: 'moderate' }],
+  prefetch: [{ where: speculationTargets, eagerness: 'eager' }],
+});
 ---
 
 <!doctype html>
@@ -62,8 +74,10 @@ const metaDescription = description ?? siteTagline;
       media='(prefers-color-scheme: dark)'
       data-theme-color='dark'
     />
-    <Font cssVariable='--font-latin' preload />
-    <Font cssVariable='--font-jp' />
+    <Font
+      cssVariable='--font-latin'
+      preload={[{ weight: 400, style: 'normal', subset: 'latin' }]}
+    />
     <Font cssVariable='--font-mono-latin' />
     <title>{fullTitle}</title>
     <meta name='google-site-verification' content={GOOGLE_SITE_VERIFICATION} />
@@ -88,6 +102,7 @@ const metaDescription = description ?? siteTagline;
     <link rel='alternate' type='application/rss+xml' title={siteTitle} href='/rss.xml' />
     {markdownHref && <link rel='alternate' type='text/markdown' href={markdownHref} />}
     <slot name='head' />
+    <script is:inline type='speculationrules' set:html={speculationRules} />
     <script is:inline>
       (() => {
         const theme = document.cookie.match(/(?:^|;\s*)theme=([^;]*)/)?.[1];
@@ -104,30 +119,39 @@ const metaDescription = description ?? siteTagline;
         }
       })();
     </script>
-    {import.meta.env.PROD && (
-      <>
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        ></script>
-        <script is:inline define:vars={{ measurementId: GA_MEASUREMENT_ID }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-          gtag('js', new Date());
-          gtag('config', measurementId);
-        </script>
-      </>
-    )}
+    {import.meta.env.PROD && <script is:inline define:vars={{ measurementId: GA_MEASUREMENT_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+      const loadGtag = () => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        document.head.append(script);
+      };
+      const scheduleGtag = () => {
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(loadGtag, { timeout: 2000 });
+        } else {
+          window.setTimeout(loadGtag, 1);
+        }
+      };
+      if (document.readyState === 'complete') {
+        scheduleGtag();
+      } else {
+        window.addEventListener('load', scheduleGtag, { once: true });
+      }
+    </script>}
   </head>
   <body>
     <div class='app-shell'>
       <header class='site-header'>
         <nav class='nav' aria-label='サイト'>
           <a href='/' class='site-title'>
-            <img src='/apple-touch-icon.jpg' alt='' width='26' height='26' class='site-logo-img' />
+            <img src='/logo.webp' alt='' width='26' height='26' class='site-logo-img' />
             <span>{siteTitle}</span>
           </a>
           <div class='nav-right'>
@@ -158,13 +182,7 @@ const metaDescription = description ?? siteTagline;
           <div class='footer-grid'>
             <div class='footer-brand'>
               <a href='/' class='footer-logo'>
-                <img
-                  src='/apple-touch-icon.jpg'
-                  alt=''
-                  width='24'
-                  height='24'
-                  class='site-logo-img'
-                />
+                <img src='/logo.webp' alt='' width='24' height='24' class='site-logo-img' />
                 <span>{siteTitle}</span>
               </a>
               <p class='footer-tagline'>{siteTagline}</p>

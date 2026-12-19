@@ -41,14 +41,6 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: 'Noto Sans JP',
-      cssVariable: '--font-jp',
-      weights: [400, 500, 600],
-      subsets: ['japanese', 'latin'],
-      fallbacks: ['sans-serif'],
-    },
-    {
-      provider: fontProviders.google(),
       name: 'JetBrains Mono',
       cssVariable: '--font-mono-latin',
       weights: [400, 500],

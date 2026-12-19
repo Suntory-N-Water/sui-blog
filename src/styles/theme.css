@@ -1,4 +1,7 @@
 :root:where(.site-root) {
+  --font-jp:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', Meiryo,
+    'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
   --font-body: var(--font-latin), var(--font-jp);
   --font-mono: var(--font-mono-latin), var(--font-jp), monospace;
 }
