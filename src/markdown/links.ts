@@ -1,4 +1,4 @@
-const SITE_HOSTS = new Set(['blog.suise.dev', 'suntory-n-water.com', 'www.suntory-n-water.com']);
+const SITE_HOSTS = new Set(['suntory-n-water.com', 'www.suntory-n-water.com']);
 const POST_PATH = /^\/(?:blog|posts)\/([^/?#]+)\/?([?#].*)?$/u;
 
 function sitePath(href: string): string | null {

@@ -21,7 +21,7 @@ Claude Code が書いた文章に残る AI 特有の癖を、私は textlint の
 
 ## AI 特有の癖の種類を Clef に質問するリクエスト
 
-[Clef](https://developers.cloudflare.com/workers-ai/models/clef/) は、渡した文章が質問の内容に当てはまる確率を、質問ごとに 0〜1 の値で返却するモデルです。[Cloudflare の changelog](https://developers.cloudflare.com/changelog/post/2026-10-01-clef-workers-ai/) では、Clef を Typesafe が公開した Jev と同じ系統の判断モデルと説明しています。Jev の使い方は [CSS セレクターの選び直しを Jev に任せた 2026 年 9 月の記事](https://blog.suise.dev/posts/css-selector-repair-with-jev)で解説したので、興味のある方はぜひ見てみてください。
+[Clef](https://developers.cloudflare.com/workers-ai/models/clef/) は、渡した文章が質問の内容に当てはまる確率を、質問ごとに 0〜1 の値で返却するモデルです。[Cloudflare の changelog](https://developers.cloudflare.com/changelog/post/2026-10-01-clef-workers-ai/) では、Clef を Typesafe が公開した Jev と同じ系統の判断モデルと説明しています。Jev の使い方は [CSS セレクターの選び直しを Jev に任せた 2026 年 9 月の記事](https://suntory-n-water.com/blog/css-selector-repair-with-jev)で解説したので、興味のある方はぜひ見てみてください。
 
 Clef は Workers の AI バインディングから呼び出すため、受け取ったリクエストをそのまま Clef に渡す Worker を作りました。
 

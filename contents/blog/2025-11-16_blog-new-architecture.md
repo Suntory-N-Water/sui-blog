@@ -102,7 +102,7 @@ diagram:
 
 以前は外出先からでも気軽に記事を更新できるように設計していました。本ブログでも紹介しましたが、このタイミングで実装しています。
 
-https://blog.suise.dev/posts/notion-images-put-cloudflare
+https://suntory-n-water.com/blog/notion-images-put-cloudflare
 
 たとえば、Notion でブログ記事の情報をデータベースとして管理し、LINE Messaging API に Notion のリンクを送信すると、サーバ側で MDX ファイルを自動生成してPull Requestを作成するしくみです。
 これにより、スマートフォンからでもブログ記事を投稿できる環境を実現していましたが、活用するにつれて課題が見えてきます。

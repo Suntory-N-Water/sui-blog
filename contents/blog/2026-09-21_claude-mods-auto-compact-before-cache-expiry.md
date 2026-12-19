@@ -365,4 +365,4 @@ https://code.claude.com/docs/en/plugins-reference
 
 https://code.claude.com/docs/en/hooks
 
-https://blog.suise.dev/posts/claude-code-next-morning-resume-cost
+https://suntory-n-water.com/blog/claude-code-next-morning-resume-cost

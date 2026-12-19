@@ -1,11 +1,11 @@
-# robots.txt for blog.suise.dev
+# robots.txt for suntory-n-water.com
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Sitemap
-Sitemap: https://blog.suise.dev/sitemap.xml
+Sitemap: https://suntory-n-water.com/sitemap.xml
 
 # Block common non-content paths
 Disallow: /search

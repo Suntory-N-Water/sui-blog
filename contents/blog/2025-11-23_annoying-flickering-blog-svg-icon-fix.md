@@ -17,7 +17,7 @@ tags:
 私のブログでは、絵文字を「Fluent Emoji」という、Windows などで採用されている絵文字デザインに変換してトップページに使用しています。特に深い理由があるわけではないのですが、iPhone のデフォルト絵文字よりも Windows 側の絵文字の方が可愛いからです。
 以前、このブログで「iPhone でも Windows と同じように絵文字を表示したい」という記事を投稿しました。
 
-https://blog.suise.dev/posts/ios-kawaii-emoji
+https://suntory-n-water.com/blog/ios-kawaii-emoji
 
 その記事からの再度の引用になりますが、絵文字というものは Unicode で規定されているものの、表示する媒体によってある程度の「表現の幅」が認められています。たとえば、同じ「サングラスをした顔」であっても、Windows と Apple の絵文字ではデザインが異なります。
 
