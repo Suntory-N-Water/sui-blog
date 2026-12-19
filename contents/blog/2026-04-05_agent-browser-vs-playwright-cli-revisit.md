@@ -119,7 +119,7 @@ tags:
 AIエージェントによるブラウザ自動操作のツール環境は、たった数ヵ月で別物になる速さで動いています。
 2026年1月だけをとっても、Vercelのagent-browserとMicrosoftのPlaywright CLIがほぼ同時にリリースされました。このスピード感は、ツールを選んだ翌月には前提が変わっている、という状況を生み出しています。
 
-私は以前、[playwright-cli と agent-browser のトークン消費量を比較する記事](https://suntory-n-water.com/blog/playwright-cli-vs-agent-browser-token-comparison/)を書きました。検証では、playwright-cliが約40%トークンを節約できるとわかりました。それでもUXと速度の観点からagent-browserを選びました。
+私は以前、[playwright-cli と agent-browser のトークン消費量を比較する記事](https://blog.suise.dev/posts/playwright-cli-vs-agent-browser-token-comparison)を書きました。検証では、playwright-cliが約40%トークンを節約できるとわかりました。それでもUXと速度の観点からagent-browserを選びました。
 
 その後、agent-browserはPlaywrightのNode.jsラッパをCLIから呼び出す構造だったものが、Rustネイティブに変更されました。
 この記事では最新の機能をもとに、agent-browserとplaywright-cliのどちらを選ぶべきか、現時点の比較と判断軸を整理します。
@@ -170,7 +170,7 @@ Rust化後も `--executable-path`、`--args`、`--cdp`[^cdp] のオプション�
 
 ## トークン消費量の比較
 
-変更点の把握ができたところで、前回の比較で最大の論点だったトークン消費量をあらためて計測します。[前記事](https://suntory-n-water.com/blog/playwright-cli-vs-agent-browser-token-comparison)と同条件(Yahoo! JAPAN最新ニュース1件取得)で計測しました。agent-browserは前回と同じ `-i`(interactive)オプションに加えて、Rust化後に追加された `-c`(compact)オプションを組み合わせたパターンも計測しています。
+変更点の把握ができたところで、前回の比較で最大の論点だったトークン消費量をあらためて計測します。[前記事](https://blog.suise.dev/posts/playwright-cli-vs-agent-browser-token-comparison)と同条件(Yahoo! JAPAN最新ニュース1件取得)で計測しました。agent-browserは前回と同じ `-i`(interactive)オプションに加えて、Rust化後に追加された `-c`(compact)オプションを組み合わせたパターンも計測しています。
 
 | ツール | 前回 | 今回 | 差分 |
 |---|---|---|---|

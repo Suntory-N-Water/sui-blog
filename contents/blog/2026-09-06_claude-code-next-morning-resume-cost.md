@@ -12,7 +12,7 @@ tags:
   - Cloudflare
 ---
 
-Claude Code の利用状況を OpenTelemetry で [Cloudflare D1 にためています](https://suntory-n-water.com/blog/claude-code-usage-otel-cloudflare-d1)。ためはじめて 3 か月半が経ち、まとまった量のデータが集まってきました。
+Claude Code の利用状況を OpenTelemetry で [Cloudflare D1 にためています](https://blog.suise.dev/posts/claude-code-usage-otel-cloudflare-d1)。ためはじめて 3 か月半が経ち、まとまった量のデータが集まってきました。
 
 このデータで確かめたいことがありました。odacchi 氏の [Claude Codeのプロンプトキャッシュ TTL](https://zenn.dev/odacchi/articles/claude-code-prompt-cache-ttl)は、プロンプトキャッシュには有効期間があり、それを過ぎて同じセッションに戻ると会話履歴の全体を送り直すことになる、という内容です。仕様と単価から導いた話なので、自分の手元でも同じことが起きているかどうかは、ためたデータで確かめられるはずです。
 
@@ -338,6 +338,6 @@ https://code.claude.com/docs/en/hooks
 
 https://zenn.dev/odacchi/articles/claude-code-prompt-cache-ttl
 
-https://suntory-n-water.com/blog/claude-code-usage-otel-cloudflare-d1
+https://blog.suise.dev/posts/claude-code-usage-otel-cloudflare-d1
 
 https://github.com/Suntory-N-Water/cc-monitor-worker

@@ -170,7 +170,7 @@ async function checkUrlValidity(url: string) {
 
 上記のソースコードを実装したものを、以下の記事で紹介したロジックに追加して記事を追加します。
 
-https://suntory-n-water.com/blog/messaging-api-github-pr
+https://blog.suise.dev/posts/messaging-api-github-pr
 
 確認したところ、iOS で[Fluent
 Emoji](https://fluentemoji.com/)の内容が反映されていますね。
