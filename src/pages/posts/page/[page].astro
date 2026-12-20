@@ -24,7 +24,11 @@ export const getStaticPaths = (async () => {
 const { page, totalPages, posts } = Astro.props;
 ---
 
-<Base title={`記事一覧 - ${page} ページ目`} description={`すべての記事の一覧(${page} ページ目)`}>
+<Base
+  title={`記事一覧 - ${page} ページ目`}
+  description={`すべての記事の一覧(${page} ページ目)`}
+  expectHref='#archive-head'
+>
   <PageShell>
     <PostArchive posts={posts} page={page} totalPages={totalPages} />
   </PageShell>

@@ -65,7 +65,13 @@ const structuredData = {
 };
 ---
 
-<Base title={siteTitle} description={siteTagline} canonical={`${origin}/`} markdownHref='/index.md'>
+<Base
+  title={siteTitle}
+  description={siteTagline}
+  canonical={`${origin}/`}
+  markdownHref='/index.md'
+  expectHref='#home-hero'
+>
   <script
     slot='head'
     type='application/ld+json'
@@ -73,7 +79,7 @@ const structuredData = {
     set:html={JSON.stringify(structuredData).replace(/</gu, '\\u003c')}
   />
   <PageShell class='home-stack'>
-    <section class='hero'>
+    <section id='home-hero' class='hero'>
       <h1 class='hero-title'>{siteTitle}</h1>
       <p class='hero-desc'>{siteTagline}</p>
       <div class='hero-actions'>

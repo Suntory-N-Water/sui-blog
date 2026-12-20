@@ -60,6 +60,7 @@ const breadcrumbItems = [
   publishedTime={publishDateTime}
   modifiedTime={updatedAt(post).toISOString()}
   markdownHref={`${postPath(post)}.md`}
+  expectHref='#article-head'
 >
   <div class='post-page'>
     <div class='breadcrumb-top'>
@@ -72,7 +73,7 @@ const breadcrumbItems = [
 
     <PageShell class='article-shell'>
       <article class='article-wrap' data-pagefind-body>
-        <header class='article-head'>
+        <header id='article-head' class='article-head'>
           <div class='article-meta'>
             {publishDate && <time datetime={publishDateTime}>{publishDate}</time>}
             <span class='meta-sep' aria-hidden='true'>

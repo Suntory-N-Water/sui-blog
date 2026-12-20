@@ -8,7 +8,12 @@ const posts = await getPosts();
 const totalPages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
 ---
 
-<Base title='記事一覧' description='すべての記事の一覧' markdownHref='/posts.md'>
+<Base
+  title='記事一覧'
+  description='すべての記事の一覧'
+  markdownHref='/posts.md'
+  expectHref='#archive-head'
+>
   <PageShell>
     <PostArchive posts={posts.slice(0, PER_PAGE)} page={1} totalPages={totalPages} />
   </PageShell>

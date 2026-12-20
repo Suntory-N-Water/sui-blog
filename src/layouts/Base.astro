@@ -21,6 +21,7 @@ interface Props {
   publishedTime?: string | null;
   modifiedTime?: string | null;
   markdownHref?: string | null;
+  expectHref?: string;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   publishedTime,
   modifiedTime,
   markdownHref,
+  expectHref = '#main-content',
 } = Astro.props;
 const origin = siteOrigin(Astro.site);
 const siteTitle = SITE_TITLE;
@@ -102,7 +104,7 @@ const speculationRules = JSON.stringify({
     <link rel='alternate' type='application/rss+xml' title={siteTitle} href='/rss.xml' />
     {markdownHref && <link rel='alternate' type='text/markdown' href={markdownHref} />}
     <slot name='head' />
-    <link rel='expect' href='#main-content' blocking='render' />
+    <link rel='expect' href={expectHref} blocking='render' />
     <script is:inline type='speculationrules' set:html={speculationRules} />
     <script is:inline>
       (() => {
@@ -170,6 +172,50 @@ const speculationRules = JSON.stringify({
                 <div class='site-search-results' hidden data-site-search-results></div>
               </form>
             </search>
+            <button
+              type='button'
+              class='theme-toggle'
+              aria-label='テーマを切り替え'
+              title='テーマを切り替え'
+              data-theme-toggle
+            >
+              <svg
+                class='theme-icon theme-icon-sun'
+                aria-hidden='true'
+                width='18'
+                height='18'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+              >
+                <circle cx='12' cy='12' r='5'></circle>
+                <line x1='12' y1='1' x2='12' y2='3'></line>
+                <line x1='12' y1='21' x2='12' y2='23'></line>
+                <line x1='4.22' y1='4.22' x2='5.64' y2='5.64'></line>
+                <line x1='18.36' y1='18.36' x2='19.78' y2='19.78'></line>
+                <line x1='1' y1='12' x2='3' y2='12'></line>
+                <line x1='21' y1='12' x2='23' y2='12'></line>
+                <line x1='4.22' y1='19.78' x2='5.64' y2='18.36'></line>
+                <line x1='18.36' y1='5.64' x2='19.78' y2='4.22'></line>
+              </svg>
+              <svg
+                class='theme-icon theme-icon-moon'
+                aria-hidden='true'
+                width='18'
+                height='18'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+              >
+                <path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'></path>
+              </svg>
+            </button>
           </div>
         </nav>
       </header>
@@ -222,91 +268,15 @@ const speculationRules = JSON.stringify({
               </ul>
             </nav>
           </div>
-          <div class='footer-bottom'>
-            <div class='theme-switcher' role='group' aria-label='表示テーマ'>
-              <button
-                type='button'
-                class='theme-btn'
-                data-theme='light'
-                aria-label='ライトテーマ'
-                title='ライトテーマ'
-              >
-                <svg
-                  aria-hidden='true'
-                  width='16'
-                  height='16'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='currentColor'
-                  stroke-width='2'
-                  stroke-linecap='round'
-                  stroke-linejoin='round'
-                >
-                  <circle cx='12' cy='12' r='5'></circle>
-                  <line x1='12' y1='1' x2='12' y2='3'></line>
-                  <line x1='12' y1='21' x2='12' y2='23'></line>
-                  <line x1='4.22' y1='4.22' x2='5.64' y2='5.64'></line>
-                  <line x1='18.36' y1='18.36' x2='19.78' y2='19.78'></line>
-                  <line x1='1' y1='12' x2='3' y2='12'></line>
-                  <line x1='21' y1='12' x2='23' y2='12'></line>
-                  <line x1='4.22' y1='19.78' x2='5.64' y2='18.36'></line>
-                  <line x1='18.36' y1='5.64' x2='19.78' y2='4.22'></line>
-                </svg>
-              </button>
-              <button
-                type='button'
-                class='theme-btn'
-                data-theme='dark'
-                aria-label='ダークテーマ'
-                title='ダークテーマ'
-              >
-                <svg
-                  aria-hidden='true'
-                  width='16'
-                  height='16'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='currentColor'
-                  stroke-width='2'
-                  stroke-linecap='round'
-                  stroke-linejoin='round'
-                >
-                  <path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'></path>
-                </svg>
-              </button>
-              <button
-                type='button'
-                class='theme-btn'
-                data-theme='system'
-                aria-label='システム設定に合わせる'
-                title='システム設定に合わせる'
-              >
-                <svg
-                  aria-hidden='true'
-                  width='16'
-                  height='16'
-                  viewBox='0 0 24 24'
-                  fill='none'
-                  stroke='currentColor'
-                  stroke-width='2'
-                  stroke-linecap='round'
-                  stroke-linejoin='round'
-                >
-                  <rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect>
-                  <line x1='8' y1='21' x2='16' y2='21'></line>
-                  <line x1='12' y1='17' x2='12' y2='21'></line>
-                </svg>
-              </button>
-            </div>
-          </div>
         </div>
       </footer>
     </div>
 
     <script>
       const THEME_REGEX = /(?:^|;\s*)theme=([^;]*)/;
-      const themeBtns = document.querySelectorAll<HTMLButtonElement>('.theme-btn');
+      const toggleBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const root = document.documentElement;
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
       function setCookie(name: string, value: string, maxAge: number = 31536000) {
         const secure = location.protocol === 'https:' ? '; Secure' : '';
@@ -340,39 +310,53 @@ const speculationRules = JSON.stringify({
         }
       }
 
+      function getStoredTheme(): string {
+        const value = document.cookie.match(THEME_REGEX)?.[1];
+        return value === 'light' || value === 'dark' ? value : 'system';
+      }
+
+      function isEffectiveDark(theme: string): boolean {
+        if (theme === 'dark') {
+          return true;
+        }
+        if (theme === 'light') {
+          return false;
+        }
+        return darkMedia.matches;
+      }
+
+      function updateToggleLabel(theme: string) {
+        if (!toggleBtn) {
+          return;
+        }
+        const label = isEffectiveDark(theme) ? 'ライトテーマに切り替え' : 'ダークテーマに切り替え';
+        toggleBtn.setAttribute('aria-label', label);
+        toggleBtn.title = label;
+      }
+
       function applyTheme(theme: string) {
         root.classList.remove('light', 'dark');
         if (theme === 'light' || theme === 'dark') {
           root.classList.add(theme);
         }
         syncThemeMeta(theme);
-        updateActiveBtn(theme);
-      }
-
-      function setTheme(theme: string) {
-        setCookie('theme', theme === 'system' ? '' : theme);
-        applyTheme(theme);
-      }
-
-      function updateActiveBtn(theme: string) {
-        themeBtns.forEach((btn) => {
-          const active = btn.dataset.theme === theme;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-pressed', String(active));
-        });
-      }
-
-      function getStoredTheme(): string {
-        const value = document.cookie.match(THEME_REGEX)?.[1];
-        return value === 'light' || value === 'dark' ? value : 'system';
+        updateToggleLabel(theme);
       }
 
       applyTheme(getStoredTheme());
 
-      themeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setTheme(btn.dataset.theme || 'system');
-        });
+      darkMedia.addEventListener('change', () => {
+        if (getStoredTheme() === 'system') {
+          updateToggleLabel('system');
+        }
+      });
+
+      toggleBtn?.addEventListener('click', () => {
+        const nextIsDark = !isEffectiveDark(getStoredTheme());
+        const nextTheme =
+          nextIsDark === darkMedia.matches ? 'system' : nextIsDark ? 'dark' : 'light';
+        setCookie('theme', nextTheme === 'system' ? '' : nextTheme);
+        applyTheme(nextTheme);
       });
     </script>
 
@@ -407,6 +391,7 @@ const speculationRules = JSON.stringify({
 
         :where(.site-root) {
           scroll-behavior: smooth;
+          background: var(--color-bg);
         }
 
         :where(.site-root) body {
@@ -455,6 +440,19 @@ const speculationRules = JSON.stringify({
 
       @view-transition {
         navigation: auto;
+      }
+
+      ::view-transition {
+        background: var(--color-bg);
+      }
+
+      ::view-transition-group(site-header),
+      ::view-transition-new(site-header) {
+        animation: none;
+      }
+
+      ::view-transition-old(site-header) {
+        display: none;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -525,8 +523,62 @@ const speculationRules = JSON.stringify({
       .nav-right {
         display: flex;
         align-items: center;
-        gap: var(--spacing-6);
+        justify-content: flex-end;
+        gap: var(--spacing-2);
+        min-width: 0;
         margin-inline-start: auto;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        padding: 0;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: var(--radius-md);
+        color: var(--color-muted);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          color var(--transition-fast),
+          background-color var(--transition-fast);
+      }
+
+      .theme-toggle:hover {
+        color: var(--color-text);
+        background: var(--color-surface);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: none;
+        border-color: var(--color-brand);
+        box-shadow: 0 0 0 3px var(--color-brand-ring);
+      }
+
+      .theme-icon-sun {
+        display: none;
+      }
+
+      :global(html.dark) .theme-icon-sun {
+        display: block;
+      }
+
+      :global(html.dark) .theme-icon-moon {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :global(html:not(.light)) .theme-icon-sun {
+          display: block;
+        }
+
+        :global(html:not(.light)) .theme-icon-moon {
+          display: none;
+        }
       }
 
       .site-search {
@@ -640,7 +692,7 @@ const speculationRules = JSON.stringify({
       .footer-inner {
         max-width: var(--wide-width);
         margin: 0 auto;
-        padding: var(--spacing-12) var(--spacing-6);
+        padding: var(--spacing-10) var(--spacing-6);
       }
 
       @media (min-width: 1024px) {
@@ -653,7 +705,6 @@ const speculationRules = JSON.stringify({
         display: grid;
         grid-template-columns: 2fr 1fr 1fr;
         gap: var(--spacing-12);
-        margin-bottom: var(--spacing-10);
       }
 
       .footer-brand {
@@ -713,54 +764,6 @@ const speculationRules = JSON.stringify({
         color: var(--color-brand);
       }
 
-      .footer-bottom {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        padding-top: var(--spacing-6);
-        border-top: var(--rule-width) solid var(--color-border);
-      }
-
-      .theme-switcher {
-        display: flex;
-        gap: var(--spacing-1);
-        padding: var(--spacing-1);
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-      }
-
-      .theme-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 28px;
-        background: transparent;
-        border: none;
-        color: var(--color-muted);
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition:
-          color var(--transition-fast),
-          background-color var(--transition-fast);
-      }
-
-      .theme-btn:hover {
-        color: var(--color-text);
-      }
-
-      .theme-btn.active {
-        background: var(--color-bg);
-        color: var(--color-brand);
-        box-shadow: var(--shadow-sm);
-      }
-
-      .theme-btn svg {
-        width: 16px;
-        height: 16px;
-      }
-
       @media (max-width: 900px) {
         .footer-grid {
           grid-template-columns: 1fr 1fr;
@@ -786,7 +789,7 @@ const speculationRules = JSON.stringify({
         }
 
         .site-search-area {
-          width: min(100%, 180px);
+          flex: 0 1 150px;
           min-width: 0;
         }
 
@@ -889,10 +892,13 @@ const speculationRules = JSON.stringify({
         });
 
         document.addEventListener('click', (event) => {
-          if (!form.contains(event.target as Node)) {
+          const target = event.target as HTMLElement | null;
+          if (!form.contains(target) || target?.closest('.site-search-result')) {
             close();
           }
         });
+
+        window.addEventListener('pageswap', close);
 
         document.addEventListener('keydown', (event) => {
           if ((event.metaKey || event.ctrlKey) && event.key === 'k') {

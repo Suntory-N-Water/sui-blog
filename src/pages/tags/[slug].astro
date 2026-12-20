@@ -22,7 +22,11 @@ export const getStaticPaths = (async () => {
 const { label, posts } = Astro.props;
 ---
 
-<Base title={`${label} の記事`} description={`「${label}」タグが付いた記事の一覧`}>
+<Base
+  title={`${label} の記事`}
+  description={`「${label}」タグが付いた記事の一覧`}
+  expectHref='#tag-banner'
+>
   <div class='tag-page'>
     <div class='breadcrumb-top'>
       <PageShell>
@@ -40,7 +44,7 @@ const { label, posts } = Astro.props;
 
     <PageShell>
       <div class='tag-banner-wrap'>
-        <header class='tag-banner'>
+        <header id='tag-banner' class='tag-banner'>
           <div class='tag-banner-meta'>
             <TagBadge label='TAG' />
             <span class='tag-count'>{posts.length} 件の記事</span>

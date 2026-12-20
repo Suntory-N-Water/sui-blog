@@ -8,7 +8,7 @@ import { getPosts, summarizeTags } from '../../lib/posts';
 const tags = summarizeTags(await getPosts());
 ---
 
-<Base title='タグ一覧' description='記事のタグ一覧'>
+<Base title='タグ一覧' description='記事のタグ一覧' expectHref='#archive-head'>
   <PageShell class='tags-page'>
     <ArchiveHead title='タグ一覧' sub={`${tags.length} タグ / 記事数の多い順`} />
     <div class='tag-index-wrap'>

@@ -7,7 +7,7 @@ interface Props {
 const { title, sub } = Astro.props;
 ---
 
-<header class='archive-head'>
+<header id='archive-head' class='archive-head'>
   <h1>{title}</h1>
   {sub && <p class='archive-sub'>{sub}</p>}
 </header>
