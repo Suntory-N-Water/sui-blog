@@ -8,7 +8,6 @@
     --color-mark-dark: #1d3d5e;
 
     --color-bg: light-dark(#ffffff, #0b1220);
-    --color-bg-subtle: light-dark(#f8fafc, #0f1829);
     --color-card: light-dark(#ffffff, #10192b);
     --color-surface: light-dark(#f2f6fa, #131c2c);
     --color-surface-hover: light-dark(#eaf1f8, #19253a);
@@ -100,7 +99,6 @@
     :root:where(.site-root) {
       color-scheme: light;
       --color-bg: #ffffff;
-      --color-bg-subtle: #f8fafc;
       --color-card: #ffffff;
       --color-surface: #f2f6fa;
       --color-surface-hover: #eaf1f8;

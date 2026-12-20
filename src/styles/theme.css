@@ -9,7 +9,6 @@
 @media (forced-colors: active) {
   :root:where(.site-root) {
     --color-bg: Canvas;
-    --color-bg-subtle: Canvas;
     --color-card: Canvas;
     --color-surface: Canvas;
     --color-heading: CanvasText;
