@@ -559,24 +559,24 @@ const speculationRules = JSON.stringify({
         box-shadow: 0 0 0 3px var(--color-brand-ring);
       }
 
-      .theme-icon-sun {
+      .theme-icon-moon {
         display: none;
       }
 
-      :global(html.dark) .theme-icon-sun {
+      :global(html.dark) .theme-icon-moon {
         display: block;
       }
 
-      :global(html.dark) .theme-icon-moon {
+      :global(html.dark) .theme-icon-sun {
         display: none;
       }
 
       @media (prefers-color-scheme: dark) {
-        :global(html:not(.light)) .theme-icon-sun {
+        :global(html:not(.light)) .theme-icon-moon {
           display: block;
         }
 
-        :global(html:not(.light)) .theme-icon-moon {
+        :global(html:not(.light)) .theme-icon-sun {
           display: none;
         }
       }
@@ -685,7 +685,6 @@ const speculationRules = JSON.stringify({
       }
 
       .site-footer {
-        background: var(--color-bg-subtle);
         border-top: var(--rule-width) solid var(--color-border-subtle);
       }
 

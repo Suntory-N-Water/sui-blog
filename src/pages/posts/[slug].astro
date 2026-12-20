@@ -148,14 +148,6 @@ const breadcrumbItems = [
         )}
       </article>
     </PageShell>
-
-    <div class='breadcrumb-bottom'>
-      <PageShell>
-        <div class='breadcrumb-bottom-inner'>
-          <Breadcrumbs items={breadcrumbItems} structuredData={false} />
-        </div>
-      </PageShell>
-    </div>
   </div>
 
   <script>
@@ -221,26 +213,12 @@ const breadcrumbItems = [
     flex-direction: column;
   }
 
-  .breadcrumb-top {
-    display: none;
-  }
-
-  @media (min-width: 1024px) {
-    .breadcrumb-top {
-      display: block;
-    }
-  }
-
   .breadcrumb-top-inner {
-    padding-block: 1rem;
-  }
-
-  .breadcrumb-bottom-inner {
-    padding-block: 1.5rem;
+    padding-top: 1rem;
   }
 
   :global(.article-shell) {
-    padding-block: 2rem;
+    padding-block: 1.5rem 2rem;
   }
 
   .article-wrap {
