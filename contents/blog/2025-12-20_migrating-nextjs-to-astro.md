@@ -2,6 +2,7 @@
 title: Next.js から Astro へ。拡張性を捨て、シンプルさを選んだ理由
 slug: migrating-nextjs-to-astro
 date: 2025-12-20
+draft: false
 modified_time: 2025-12-20
 description: ブログに「何でもできる」Next.jsは過剰スペックでした。新機能に追いつけず、Web標準APIとの相性に悩んだ末、SSGに特化したAstroへ移行しました。拡張性を捨て、「必要最小限」を選んだ技術選択の記録です。
 icon: 🧐

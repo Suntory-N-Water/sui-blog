@@ -2,6 +2,7 @@
 title: 手を動かして理解するBranded Type
 slug: branded-type-learn-doing
 date: 2024-12-31
+draft: false
 modified_time: 2024-12-31
 description: Branded Typeの概要と実装方法を手を動かして理解します。プリミティブ型に目印を付与して型安全性を高めるテクニックを、既存リポジトリへの適用を通じて学びます。
 icon: 🫠

@@ -2,6 +2,7 @@
 title: 自然言語で自動化ワークフローを作成できるGitHub Agentic Workflowsを試してみた
 slug: github-agentic-workflows-ci-doctor
 date: 2026-02-22
+draft: false
 modified_time: 2026-02-24
 description: GitHub Agentic Workflowsを使って、CIの失敗を自動で診断・修正するワークフローを作りました。Markdownに自然言語で指示を書くだけで、AIエージェントがログを解析し、原因を特定し、修正パッチまで生成します。セットアップから検証結果、セキュリティ設計まで実体験をもとに解説します。
 icon: 🩺

@@ -2,6 +2,7 @@
 title: ラーメン二郎のコールで学ぶ良いアルゴリズムとは何かをGPT先生に聞いてみる
 slug: asking-gpt-sensei-good-algorithm-learn
 date: 2023-08-26
+draft: false
 modified_time: 2023-08-26
 description: ラーメン二郎のコールシステムを例に、良いアルゴリズムとは何かを学ぶ。
 icon: 🍜

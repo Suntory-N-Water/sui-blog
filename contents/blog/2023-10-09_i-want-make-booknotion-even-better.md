@@ -2,6 +2,7 @@
 title: BookNotionを更に神アプリにしたい その１
 slug: i-want-make-booknotion-even-better
 date: 2023-10-09
+draft: false
 modified_time: 2023-10-09
 description: BookNotionをより便利にするための機能拡張について。
 icon: 📔

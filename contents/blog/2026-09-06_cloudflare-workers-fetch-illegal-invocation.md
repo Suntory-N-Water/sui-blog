@@ -2,6 +2,7 @@
 title: Cloudflare Workers で fetcher = fetch と書くと Illegal invocation になる
 slug: cloudflare-workers-fetch-illegal-invocation
 date: 2026-09-06
+draft: false
 modified_time: 2026-09-06
 description: テストのために fetch を差し替えられるクラスを書いたところ、ローカルでは動くのに Cloudflare Workers 上でだけ Illegal invocation で失敗しました。8 通りの呼び出し方を試してエラーになる条件を切り分け、workerd が this を確かめている仕組みと、直し方をまとめます。
 icon: 🥏

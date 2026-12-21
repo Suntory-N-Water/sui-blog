@@ -2,6 +2,7 @@
 title: スマホ無し旅行のすゝめ
 slug: no-smartphone-trip
 date: 2026-04-12
+draft: false
 modified_time: 2026-04-12
 description: スマートフォンの制限をかけても自分で突破してしまうから、物理的に持っていかない旅をしました。温泉地である越後湯沢の宿で1泊2日、本を読んでぼんやりしてきた感想です。
 icon: ❄️

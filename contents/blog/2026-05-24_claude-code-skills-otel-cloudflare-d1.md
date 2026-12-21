@@ -2,6 +2,7 @@
 title: Claude Code の利用状況を Cloudflare D1 にためてみる
 slug: claude-code-usage-otel-cloudflare-d1
 date: 2026-05-24
+draft: false
 modified_time: 2026-05-24
 description: 「どの Skill がどれくらい自動起動しているか」を見るために、Claude Code の 利用状況を Cloudflare Worker + D1 で受け取る仕組みを作りました。個人規模で手軽に始める方法と、Skill 棚卸しに使った実際の集計結果を紹介します。
 icon: 🪤

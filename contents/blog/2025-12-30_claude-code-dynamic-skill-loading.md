@@ -2,6 +2,7 @@
 title: Claude Codeへ「スキルを使って」と言うのに疲れたあなたへ
 slug: claude-code-dynamic-skill-loading
 date: 2025-12-30
+draft: false
 modified_time: 2025-12-30
 description: Claude CodeのAgent Skillsは、ベストプラクティスに従った実装を自動化する優れた仕組みですが、Claudeの推論による実行判定には限界があります。Playwrightを例に挙げると、「クリック操作を修正して」のような自然な指示では、descriptionに「Playwright」が含まれていてもスキルが起動しないことがあります。本記事では、UserPromptSubmitフックを活用し、キーワードマッチングによってスキルを確実に起動させる実装方法を解説します。
 icon: ⚡

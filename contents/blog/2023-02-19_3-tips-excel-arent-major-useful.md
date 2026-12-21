@@ -2,6 +2,7 @@
 title: Excel メジャーじゃないけど知っておくと便利な小技3選
 slug: 3-tips-excel-arent-major-useful
 date: 2023-02-19
+draft: false
 modified_time: 2023-02-19
 description: 職場でExcelを使う際によく使うショートカットキーやコマンドを紹介。
 icon: 📊

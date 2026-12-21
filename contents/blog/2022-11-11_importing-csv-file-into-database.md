@@ -2,6 +2,7 @@
 title: 【MySQL】CSVファイルをDBにインポートする
 slug: importing-csv-file-into-database
 date: 2022-11-11
+draft: false
 modified_time: 2022-11-11
 description: MySQLにCSVファイルをインポートする際に躓いた点と解決方法をまとめた備忘録。データベース、テーブル、権限設定について。
 icon: 💾

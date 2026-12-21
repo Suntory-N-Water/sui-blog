@@ -2,6 +2,7 @@
 title: １０％の確率でドオーしか表示されないポケモン生成サイトを作った
 slug: i-made-pokemon-generator-10percent-chance
 date: 2023-12-23
+draft: false
 modified_time: 2023-12-23
 description: PokeAPIを使って10%の確率でドオーしか表示されないポケモン生成サイトを作成。
 icon: 🎮

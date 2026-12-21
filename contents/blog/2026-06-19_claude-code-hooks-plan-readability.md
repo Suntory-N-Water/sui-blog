@@ -2,6 +2,7 @@
 title: AIの出力を人間が読める状態にする2つのHooks
 slug: claude-code-hooks-plan-readability
 date: 2026-06-19
+draft: false
 modified_time: 2026-06-19
 description: Claude Code のプランファイルが読めなくて苦痛だったので、文体を改善する Hook とファイル名を読みやすくする Hook を作った話。
 icon: 🪝

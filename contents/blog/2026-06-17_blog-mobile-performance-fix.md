@@ -2,6 +2,7 @@
 title: スマホで開いたブログが10秒固まっていた話と、原因が過去の自分だった件
 slug: blog-mobile-performance-fix
 date: 2026-06-17
+draft: false
 modified_time: 2026-06-17
 description: iPhone で自分のブログを開いたら10秒以上白画面が続きました。Cloudflare Fonts や Bot Fight Mode、Astro の client:idle を順に疑っていったら、最後に残った10秒の正体は、過去の自分が書いた1行の CSS でした。
 icon: 🐢

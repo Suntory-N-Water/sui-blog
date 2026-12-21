@@ -2,6 +2,7 @@
 title: Claude Mods でプロンプトキャッシュが切れる前に compact する
 slug: claude-mods-auto-compact-before-cache-expiry
 date: 2026-09-21
+draft: false
 modified_time: 2026-09-21
 description: Claude Code のプロンプトキャッシュは 1 時間で切れます。前に書いた Hook は、戻ってきた最初の入力を止めて /clear を促すものでした。新しく入った Claude Mods には `$.clock.every` があるので、離席中にタイマーを動かして、切れる前に自動で compact する mod を作りました。
 icon: ☕

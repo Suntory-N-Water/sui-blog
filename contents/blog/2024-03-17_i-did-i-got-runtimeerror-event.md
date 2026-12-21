@@ -2,6 +2,7 @@
 title: SQLAlchemy + pytestでRuntimeError Event loop is closedが起きたときにやったこと
 slug: i-did-i-got-runtimeerror-event
 date: 2024-03-17
+draft: false
 modified_time: 2024-03-17
 description: SQLAlchemyとpytestでRuntimeError Event loop is closedエラーが発生した際の対処法。
 icon: 🐛

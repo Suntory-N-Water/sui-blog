@@ -2,6 +2,7 @@
 title: 小諸そばのメニューをガチャで決めるサイトを作った
 slug: komoro-soba-menu-gacha-pwa
 date: 2026-06-14
+draft: false
 modified_time: 2026-06-14
 description: 平日3回通う小諸そばで、毎回同じメニューばかり選んでしまうのを解消するため、ガチャで決める Web アプリを作りました。量の閾値設計と、画像をどう表現するかで一番悩んだ話をまとめます。
 icon: 🥢

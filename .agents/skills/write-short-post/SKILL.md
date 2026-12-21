@@ -50,13 +50,14 @@ description: 利用者が話した内容だけをもとに、sui-blog の 1,000 
 - 調べて足したほうがよいと思うこと(数字、バージョン、公式の説明など)は本文に入れず、7 で出典を付けた提案として別に出します。
 - 見出し、まとめ、参考の節は必須ではありません。話の長さに合わせて、必要なときだけ使います。
 
-ファイルは `contents/blog/<YYYY-MM-DD>_<slug>.md` に作ります。既存の `contents/blog/` と `slug` が重複しないことを先に確かめます。frontmatter は次の 4 つだけにします。`icon`、`icon_url`、`tags` は付けません。
+ファイルは `contents/blog/<YYYY-MM-DD>_<slug>.md` に作ります。既存の `contents/blog/` と `slug` が重複しないことを先に確かめます。frontmatter は次の 5 つだけにします。`icon`、`icon_url`、`tags` は付けません。`draft` は必須項目で、公開する記事では `false` にします。
 
 ```yaml
 ---
 title: ""
 slug: ""
 date: YYYY-MM-DD
+draft: false
 description: ""
 ---
 ```

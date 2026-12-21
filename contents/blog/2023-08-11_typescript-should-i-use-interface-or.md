@@ -2,6 +2,7 @@
 title: TypeScript interfaceとtypeどっち使うんですか？
 slug: typescript-should-i-use-interface-or
 date: 2023-08-11
+draft: false
 modified_time: 2023-08-11
 description: TypeScriptでinterfaceとtypeのどちらを使うべきかについての解説。
 icon: 📘

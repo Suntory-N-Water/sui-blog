@@ -2,6 +2,7 @@
 title: やはり俺のPlaywrightはまちがっている。
 slug: my-playwright-was-wrong
 date: 2026-01-12
+draft: false
 modified_time: 2026-01-12
 description: 過去のプロジェクトから流用したPlaywrightのコードは「動いて」いました。しかし、偶然ドキュメントを読み直したとき、「動く」と「正しく動く」の間には設計思想の違いがあることに気づきました。page.evaluate()ではなくlocatorを使うべき理由、waitForNavigation()が非推奨である理由。公式ドキュメントには、単なるAPIリファレンスではなく「なぜこの方法が推奨されるのか」が書かれています。時間がない現実の中で、それでもドキュメントを読む価値とは何かを考えます。
 icon: 🎭️

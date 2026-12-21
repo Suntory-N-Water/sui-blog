@@ -2,6 +2,7 @@
 title: Viteで始めるGoogleChrome拡張機能開発
 slug: start-developing-google-chrome-extensions-vite
 date: 2024-06-13
+draft: false
 modified_time: 2024-06-13
 description: Vite + TypeScriptを使用してGoogle Chrome拡張機能を開発する方法を解説します。初めて拡張機能を開発する方の第一歩になる記事です。
 icon: ⚡

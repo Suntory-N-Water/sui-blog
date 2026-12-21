@@ -2,6 +2,7 @@
 title: Angularの練習ということで船橋市の人口推移グラフを作ってみた
 slug: angular-practice-i-made-population-graph
 date: 2023-09-18
+draft: false
 modified_time: 2023-09-18
 description: Angularの練習として船橋市の人口推移グラフを作成。
 icon: 📈

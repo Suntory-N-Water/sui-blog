@@ -2,6 +2,7 @@
 title: PreToolUseがfailed with non-blocking status code 127になったときにやったこと
 slug: i-did-pretooluse-failed-non-blocking-status
 date: 2025-08-28
+draft: false
 modified_time: 2025-08-28
 description: Claude CodeのPreToolUseがfailed with non-blocking status code 127になったときの解決方法を解説します。改行コードがCRLFになっている場合にLFに変更することで解決します。
 icon: 🎐

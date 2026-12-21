@@ -2,6 +2,7 @@
 title: Renovate で作る「頑張らない」運用のすすめ
 slug: automate-dependency-updates-with-renovate
 date: 2025-12-25
+draft: false
 modified_time: 2025-12-25
 description: 依存関係更新の手動対応をやめて、Renovate で自動化する方法をまとめました。クールダウン期間(minimum release age)を設定してサプライチェーン攻撃のリスクを回避しつつ、手間をかけずに安全性を維持する「頑張らない運用」の設計方針を紹介します。
 icon: ♻️

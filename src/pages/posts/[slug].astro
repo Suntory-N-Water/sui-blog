@@ -390,6 +390,43 @@ const breadcrumbItems = [
     scroll-margin-top: 5.5rem;
   }
 
+  .prose :global(:is(h5, h6)) {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose :global(h6) {
+    color: var(--color-text-secondary);
+  }
+
+  .prose :global(:is(h2, h3, h4, h5, h6):not(.footnotes-heading))::before {
+    margin-right: 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .prose :global(h2:not(.footnotes-heading))::before {
+    content: '##' / '';
+  }
+
+  .prose :global(h3)::before {
+    content: '###' / '';
+  }
+
+  .prose :global(h4)::before {
+    content: '####' / '';
+  }
+
+  .prose :global(h5)::before {
+    content: '#####' / '';
+  }
+
+  .prose :global(h6)::before {
+    content: '######' / '';
+  }
+
   .prose :global(a:not(.link-card)) {
     color: var(--color-brand);
     border-bottom: 1px solid var(--color-brand-underline);

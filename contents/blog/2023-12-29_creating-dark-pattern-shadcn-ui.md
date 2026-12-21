@@ -2,6 +2,7 @@
 title: ザ・ダークパターンをshadcn/uiで作成する
 slug: creating-dark-pattern-shadcn-ui
 date: 2023-12-29
+draft: false
 modified_time: 2023-12-29
 description: shadcn/uiを使ってダークパターンを実装する例。
 icon: 🌑

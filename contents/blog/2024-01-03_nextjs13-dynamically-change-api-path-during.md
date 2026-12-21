@@ -2,6 +2,7 @@
 title: Next.js13 デプロイ時にAPIのパスを動的に変えるやり方
 slug: nextjs13-dynamically-change-api-path-during
 date: 2024-01-03
+draft: false
 modified_time: 2024-01-03
 description: Next.js13でデプロイ時にAPIのパスを動的に変更する方法。
 icon: 🔗

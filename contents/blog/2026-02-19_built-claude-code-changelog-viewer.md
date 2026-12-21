@@ -2,6 +2,7 @@
 title: Claude Codeの変更履歴を自動で日本語解説するサイトを作った
 slug: built-claude-code-changelog-viewer
 date: 2026-02-19
+draft: false
 modified_time: 2026-03-07
 description: Claude Codeは更新頻度が高く、英語のCHANGELOGを毎回追うのは大変です。日本語で自動解説してくれるサービスが見当たらなかったので、Gemini APIとGitHub Actionsで更新処理を自動化したWebサイトを作りました。
 icon: 📰

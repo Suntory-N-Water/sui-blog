@@ -2,6 +2,7 @@
 title: Claude Code の Pro から Max 20x に移行して1ヶ月使った率直な感想
 slug: claude-code-pro-to-max-one-month-review
 date: 2026-03-07
+draft: false
 modified_time: 2026-03-07
 description: Claude Code を Pro プランで半年間使い、Max 20x に移行して1ヶ月。Opus をフル活用できた喜びと、「使わなきゃ」という圧に追われた正直な体験談です。性能の話だけでなく、課金モデルと自分の性格の相性について考えました。
 icon: 💸

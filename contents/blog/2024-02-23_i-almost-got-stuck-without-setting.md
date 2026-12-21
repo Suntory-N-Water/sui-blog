@@ -2,6 +2,7 @@
 title: Google Places API (New)で言語コードを設定せず沼りかけた
 slug: i-almost-got-stuck-without-setting
 date: 2024-02-23
+draft: false
 modified_time: 2024-02-23
 description: Google Places API (New)で言語コードを設定せず沼りかけた経験。
 icon: 🗺️

@@ -2,6 +2,7 @@
 title: Python Workers で FastAPI を動かし、pywrangler でデプロイまで確かめる
 slug: python-workers-fastapi-pywrangler
 date: 2026-09-23
+draft: false
 modified_time: 2026-09-23
 description: Cloudflare Workers の Python 対応が 2026 年 9 月に正式版になりました。pywrangler でひな形を作り、FastAPI アプリをローカルで起動してから Cloudflare へデプロイするまでの手順を実際に動かして確かめ、同梱されるパッケージの版と Python のバージョンの決まり方をまとめます。
 icon: 🐍

@@ -2,6 +2,7 @@
 title: 【個人開発】水瀬いのりさんのライブで聴いたことのない曲を一覧表示するぞ
 slug: list-songs-you-havent-heard-minase
 date: 2023-10-29
+draft: false
 modified_time: 2023-10-29
 description: 水瀬いのりさんのライブで聴いたことのない曲を一覧表示するアプリの開発。
 icon: 🎵

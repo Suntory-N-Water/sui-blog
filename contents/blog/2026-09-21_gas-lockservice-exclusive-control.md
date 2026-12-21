@@ -2,6 +2,7 @@
 title: GAS のロックは行単位ではない
 slug: gas-lockservice-exclusive-control
 date: 2026-09-21
+draft: false
 modified_time: 2026-09-21
 description: GAS の排他制御を確かめたくて、書籍の貸出を記録するウェブアプリを Google Apps Script とスプレッドシートで作りました。LockService でロックを取得していても、その外で読んだ値を判定に使うと更新が 2 回実行されます。同じ本の貸出を 2 回実行させて確かめた結果と、判定に使う値を読む位置の決め方を書きます。
 icon: 🎫

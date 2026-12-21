@@ -2,6 +2,7 @@
 title: EmDash の CLI と MCP の両方で記事を書かせてみる
 slug: tried-emdash-cli-and-mcp
 date: 2026-09-21
+draft: false
 modified_time: 2026-09-21
 description: EmDash には CLI と MCP サーバーの両方が最初から入っています。blog-cloudflare テンプレートで作ったサイトを Cloudflare Workers と D1 と R2 で動かし、同じ「記事を作って」という指示を CLI と MCP に渡して、公開状態の違い、認証で必要になるもの、不正な入力がどこでエラーになるかの違いを確かめました。
 icon: 🧦

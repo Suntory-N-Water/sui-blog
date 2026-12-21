@@ -2,6 +2,7 @@
 title: Plan Mode でしていた実装前の確認を、指示のテンプレートとテストに移した
 slug: claude-code-without-plan-mode
 date: 2026-09-28
+draft: false
 modified_time: 2026-09-28
 description: Claude Code の Plan Mode の廃止案が出ましたが、私は 2026 年 9 月に Plan Mode を 1 回も使っていません。実装前の確認は、5 項目の指示のテンプレート、AI 自身のレビュー、スキルとテストで行っています。今の手順と、Plan Mode に残してほしい役割を紹介します。
 icon: 🦺

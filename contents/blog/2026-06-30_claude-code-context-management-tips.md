@@ -2,6 +2,7 @@
 title: 今更だけどよくやる Claude Code 活用法
 slug: claude-code-context-management-tips
 date: 2026-06-30
+draft: false
 modified_time: 2026-09-14
 description: Claude Code の会話が長くなるときの仕組みを整理し、私が日常的にやっているリセット、模範解答、計画、巻き戻しに加えて、トークン効率を意識した習慣をまとめます。
 icon: 🧠

@@ -2,6 +2,7 @@
 title: Playwright CLI と agent-browser のどちらがトークン消費量が少ないか比較検証してみた
 slug: playwright-cli-vs-agent-browser-token-comparison
 date: 2026-01-25
+draft: false
 modified_time: 2026-01-25
 description: Playwright CLIとagent-browserで同一操作を行い、トークン消費量を比較しました。スナップショットをファイル出力してGrep検索する設計思想により、Playwright CLIはagent-browserより約40%のトークン削減を達成しています。本記事ではAIブラウザ操作ツールの設計思想の違いがコストに与える影響を検証します。
 icon: 💉

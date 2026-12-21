@@ -2,6 +2,7 @@
 title: もう少し楽にBranded Typeを使えるようにしたい
 slug: i-want-make-easier-use-branded
 date: 2025-01-11
+draft: false
 modified_time: 2025-01-11
 description: Branded Typeを簡単に生成できるツールを作成しました。似たような名前のIDやデータを扱う際の型安全性を高め、間違った型を使う可能性を減らすことができます。
 icon: 🆗

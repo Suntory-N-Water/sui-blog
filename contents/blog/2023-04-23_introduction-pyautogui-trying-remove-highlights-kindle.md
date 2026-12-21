@@ -2,6 +2,7 @@
 title: 【Python】pyautogui入門 -Kindleのハイライトを削除してみる-
 slug: introduction-pyautogui-trying-remove-highlights-kindle
 date: 2023-04-23
+draft: false
 modified_time: 2023-04-23
 description: デスクトップのKindleアプリでハイライトと注記を自動削除するPyAutoGUIスクリプト。
 icon: 📱

@@ -2,6 +2,7 @@
 title: AIエージェント向けに最適化されてたagent-browserをPlaywright MCPと比較検証してみた
 slug: i-tried-using-agent-browser
 date: 2026-01-12
+draft: false
 modified_time: 2026-01-12
 description: agent-browserの「Up to 93% less context than Playwright MCP」は本当か気になったので、Yahoo! JAPANを対象にPlaywright MCPと比較してデータ削減率とトークン消費量を検証します。
 icon: 🌐

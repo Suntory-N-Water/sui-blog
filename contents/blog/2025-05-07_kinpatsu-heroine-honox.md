@@ -1,6 +1,7 @@
 ---
 title: 『ないなら作ればいいじゃない』HonoXで金髪ヒロインしか乗ってないアニメ専門サイトを作った話
 date: 2025-05-07
+draft: false
 modified_time: 2025-05-07
 icon: https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Fire/Flat/fire_flat.svg
 icon_url: /icons/fire_flat.svg

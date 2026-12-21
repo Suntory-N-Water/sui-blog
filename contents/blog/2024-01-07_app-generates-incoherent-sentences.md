@@ -2,6 +2,7 @@
 title: 支離滅裂な文章を生成するアプリ
 slug: app-generates-incoherent-sentences
 date: 2024-01-07
+draft: false
 modified_time: 2024-01-07
 description: GASのLanguageAppクラスを使って支離滅裂な文章を生成するアプリ。
 icon: 🎭

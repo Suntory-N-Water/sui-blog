@@ -2,6 +2,7 @@
 title: コンビニスイーツをランダムに表示するLINE BOTをつくる
 slug: create-line-bot-randomly-displays-convenience
 date: 2024-04-27
+draft: false
 modified_time: 2024-04-27
 description: CloudflareWorkersとHonoを使ってコンビニスイーツをランダムに表示するLINE BOTを作成。
 icon: 🍰

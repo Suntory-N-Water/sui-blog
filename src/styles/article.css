@@ -82,16 +82,10 @@
 
 .prose .markdown-alert {
   margin: 1.5rem 0;
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--alert-fg);
+  padding: 1rem 1.25rem;
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--alert-fg) 10%, transparent);
   color: inherit;
-}
-
-.prose .markdown-alert > :last-child {
-  margin-bottom: 0;
 }
 
 .prose .markdown-alert-note {
@@ -99,7 +93,7 @@
 }
 
 .prose .markdown-alert-tip {
-  --alert-fg: light-dark(#16a34a, #4ade80);
+  --alert-fg: light-dark(#15803d, #4ade80);
 }
 
 .prose .markdown-alert-important {
@@ -107,33 +101,39 @@
 }
 
 .prose .markdown-alert-warning {
-  --alert-fg: light-dark(#d97706, #fbbf24);
+  --alert-fg: light-dark(#a16207, #eab308);
 }
 
 .prose .markdown-alert-caution {
-  --alert-fg: light-dark(#dc2626, #f87171);
+  --alert-fg: light-dark(#b91c1c, #f87171);
 }
 
 .prose .markdown-alert-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
+  gap: 0.375rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.6;
   color: var(--alert-fg);
-  margin-bottom: 0.25rem;
 }
 
 .prose .markdown-alert-title svg {
   flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
   fill: currentColor;
 }
 
-.prose .markdown-alert p {
-  margin: 0.25rem 0 0;
+.prose .markdown-alert > :not(.markdown-alert-title) {
+  margin: 0.75rem 0 0;
   font-size: 0.9375rem;
-  line-height: 1.75;
+  line-height: 1.8;
+}
+
+.prose .markdown-alert > .markdown-alert-title + :not(.markdown-alert-title) {
+  margin-top: 0;
 }
 
 @supports not (color: light-dark(#000, #fff)) {
@@ -142,7 +142,7 @@
   }
 
   .prose .markdown-alert-tip {
-    --alert-fg: #16a34a;
+    --alert-fg: #15803d;
   }
 
   .prose .markdown-alert-important {
@@ -150,11 +150,11 @@
   }
 
   .prose .markdown-alert-warning {
-    --alert-fg: #d97706;
+    --alert-fg: #a16207;
   }
 
   .prose .markdown-alert-caution {
-    --alert-fg: #dc2626;
+    --alert-fg: #b91c1c;
   }
 }
 
@@ -165,7 +165,7 @@
   margin: 1.5rem 0;
   padding: 0.875rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--color-card);
   text-decoration: none;
   color: inherit;
@@ -282,7 +282,7 @@
   height: auto;
   margin: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
 }
 
 .prose .article-image figcaption {

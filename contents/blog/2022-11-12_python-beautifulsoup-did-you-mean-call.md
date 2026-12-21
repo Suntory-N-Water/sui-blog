@@ -2,6 +2,7 @@
 title: Python BeautifulSoup find()を呼び出すつもりが、find_all()を呼び出してしまったのでしょうか？
 slug: python-beautifulsoup-did-you-mean-call
 date: 2022-11-12
+draft: false
 modified_time: 2022-11-12
 description: Pythonでスクレイピングする際に何度も遭遇したfind()とfind_all()の使い分けエラーについての備忘録。
 icon: 🕷️

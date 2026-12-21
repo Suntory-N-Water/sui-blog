@@ -2,6 +2,7 @@
 title: HonoXで短縮URL作成サイトをつくる
 slug: create-url-shortening-site-honox
 date: 2025-03-03
+draft: false
 modified_time: 2025-03-03
 description: HonoXで短縮URL作成サイトを作成します。基本的な環境構築が終わっているsetupブランチから完成版までの変化を追いながら、実装の流れを解説します。
 icon: 🔗

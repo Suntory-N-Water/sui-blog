@@ -1,6 +1,7 @@
 ---
 title: 
 date: <% tp.date.now("YYYY-MM-DD") %>
+draft: false
 description: 
 icon: 
 icon_url:

@@ -2,6 +2,7 @@
 title: Claude Code にコーディングルールを守らせるのは諦めて、全部 Biome に任せることにした
 slug: delegate-coding-rules-to-biome
 date: 2025-12-06
+draft: false
 modified_time: 2025-12-06
 description: Claude Code の CLAUDE.md に記載したコーディング規約が守られない課題を、Biome v2.x の GritQL 機能を使って解決します。「引数が2個以上の場合はオブジェクト形式にする」といった独自ルールを Linter で機械的に強制することで、コンテキストウィンドウを圧迫せず、AI が確実にルールを遵守できる環境を構築する方法を解説します。
 icon: 🛡️

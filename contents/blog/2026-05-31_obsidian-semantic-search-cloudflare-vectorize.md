@@ -2,6 +2,7 @@
 title: "あいまいな記憶を手がかりに過去のメモを引き出すセマンティック検索を Cloudflare Vectorize で作った"
 slug: obsidian-semantic-search-cloudflare-vectorize
 date: 2026-05-31
+draft: false
 modified_time: 2026-05-31
 description: "キーワードで思い出せない記憶を手がかりに過去のメモを引き出したくて、Obsidian のデータを Cloudflare Vectorize でベクトル化し Claude Code からセマンティック検索できるしくみを作りました。"
 icon: 🫧

@@ -2,6 +2,7 @@
 title: Anacondaはシステム環境変数の設定方法が異なるらしい
 slug: anaconda-seems-different-way-setting-system
 date: 2023-04-01
+draft: false
 modified_time: 2023-04-01
 description: Anacondaとcmdでは環境変数の設定方法が異なるという発見についての備忘録。
 icon: 🐍

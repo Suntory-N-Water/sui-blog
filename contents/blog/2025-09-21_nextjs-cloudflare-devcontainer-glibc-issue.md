@@ -1,6 +1,7 @@
 ---
 title: Next.js + OpenNext.js をdevcontainerで起動しようとしたときにハマったこと
 date: 2025-09-21
+draft: false
 modified_time: 2025-09-21
 icon: https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Wrench/Flat/wrench_flat.svg
 icon_url: /icons/wrench_flat.svg

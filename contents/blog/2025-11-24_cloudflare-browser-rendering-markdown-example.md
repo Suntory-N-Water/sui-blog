@@ -2,6 +2,7 @@
 title: Cloudflareのグローバルネットワーク上でヘッドレスChromeを実行するBrowser Rendering
 slug: cloudflare-browser-rendering-markdown-example
 date: 2025-11-24
+draft: false
 modified_time: 2025-11-24
 description: Cloudflare Browser RenderingのREST APIを使って、WebページをMarkdownに変換するAPIを構築する方法を解説します。不要な要素の削除やリソース最適化など、実践的な実装例を紹介します。
 icon: 🌐

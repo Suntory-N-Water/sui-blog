@@ -2,6 +2,7 @@
 title: WebFetch を hook で差し替えて、手でマークダウンを貼り直す運用をやめる
 slug: webfetch-hook-file-output
 date: 2026-08-14
+draft: false
 modified_time: 2026-08-14
 description: Claude Code の WebFetch を PreToolUse hook で deny し、本文をマークダウンファイルに書き出してパスと行数だけを返す方式に差し替えました。全文を応答で返してコンテキストを使い切った失敗から、抽出ライブラリの選定や画像除去まで、設計の理由を書いています。
 icon: 🏄️

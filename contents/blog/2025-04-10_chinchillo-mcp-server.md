@@ -1,6 +1,7 @@
 ---
 title: チンチロをするMCPサーバーを作ってみる
 date: 2025-04-10
+draft: false
 modified_time: 2025-04-10
 icon: https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Game%20die/Flat/game_die_flat.svg
 icon_url: /icons/game_die_flat.svg

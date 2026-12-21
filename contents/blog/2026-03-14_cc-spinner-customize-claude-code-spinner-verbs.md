@@ -2,6 +2,7 @@
 title: Claude Code の待ち時間にアニメのセリフを流したくて OSS を作った
 slug: cc-spinner-customize-claude-code-spinner-verbs
 date: 2026-03-14
+draft: false
 modified_time: 2026-03-14
 description: Claude Code の処理中に表示される Spinner Verbs をカスタマイズできる CLI ツール「cc-spinner」を作りました。アニメのセリフを入れたら記憶が蘇る体験ができるのではと思い、1日で形にしました。
 icon: 🧙‍♀️

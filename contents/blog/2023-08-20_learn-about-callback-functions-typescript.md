@@ -2,6 +2,7 @@
 title: TypeScriptでコールバック関数を知る
 slug: learn-about-callback-functions-typescript
 date: 2023-08-20
+draft: false
 modified_time: 2023-08-20
 description: TypeScriptでコールバック関数について学習した備忘録。
 icon: 🔄

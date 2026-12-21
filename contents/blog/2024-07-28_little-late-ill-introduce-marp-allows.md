@@ -2,6 +2,7 @@
 title: 今更だけどMarkdownでPowerPointが作成できるMarpに入門してみる
 slug: little-late-ill-introduce-marp-allows
 date: 2024-07-28
+draft: false
 modified_time: 2024-07-28
 description: MarkdownでPowerPointスライドが作成できるMarpに入門します。ハンズオン形式でMarpの環境構築から実際のスライド作成までを解説します。
 icon: 📺

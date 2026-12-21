@@ -2,6 +2,7 @@
 title: Cloudflare Workers のプレビュー URL を自動で無効化する
 slug: cloudflare-workers-preview-version-cleanup
 date: 2026-02-23
+draft: false
 modified_time: 2026-02-23
 description: Cloudflare Workers のプレビュー URL は、PR をマージしても自動で無効化されません。バージョンの削除ではアクセスを止められないため、Subdomain API の previews_enabled を GitHub Actions で自動制御する方法を実装しました。
 icon: 🧹

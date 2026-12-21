@@ -2,6 +2,7 @@
 title: ブログを Astro の SSG から EmDash へ移行しました
 slug: blog-migrate-astro-emdash
 date: 2026-09-23
+draft: false
 modified_time: 2026-09-23
 description: Astro の静的サイト生成で運用していたこのブログを、Cloudflare 上で動く CMS の EmDash へ移行しました。移行した理由と、移行後に行ったキャッシュや読み込み量の調整を簡単にまとめています。
 icon: 🚚

@@ -2,6 +2,7 @@
 title: Postman localhostにリクエストが送信できない
 slug: postman-unable-send-request-localhost
 date: 2023-08-27
+draft: false
 modified_time: 2023-08-27
 description: Postmanでlocalhostにリクエストを送信できない問題の解決方法。
 icon: 📮

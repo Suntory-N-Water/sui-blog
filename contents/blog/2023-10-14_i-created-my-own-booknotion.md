@@ -2,6 +2,7 @@
 title: 自分だけのBookNotionを爆誕させた
 slug: i-created-my-own-booknotion
 date: 2023-10-14
+draft: false
 modified_time: 2023-10-14
 description: KindleのハイライトをNotionにまとめる自分専用BookNotionアプリを開発。
 icon: 📔

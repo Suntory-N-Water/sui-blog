@@ -10,12 +10,14 @@ const CHARS_PER_MINUTE_JA = 650;
 let postsPromise: Promise<Post[]> | undefined;
 
 export function getPosts(): Promise<Post[]> {
-  postsPromise ??= getCollection('posts').then((posts) => {
-    assertUniqueTagSlugs(posts.flatMap((post) => post.data.tags));
-    return posts.sort(
-      (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
-    );
-  });
+  postsPromise ??= getCollection('posts', (post) => import.meta.env.DEV || !post.data.draft).then(
+    (posts) => {
+      assertUniqueTagSlugs(posts.flatMap((post) => post.data.tags));
+      return posts.sort(
+        (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
+      );
+    },
+  );
   return postsPromise;
 }
 

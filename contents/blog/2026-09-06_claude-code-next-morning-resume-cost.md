@@ -2,6 +2,7 @@
 title: Claude Code で「さっきの続きやって」が一番高いのか確かめた
 slug: claude-code-next-morning-resume-cost
 date: 2026-09-06
+draft: false
 modified_time: 2026-09-06
 description: Claude Code の利用状況を Cloudflare D1 にためています。3 か月半ぶんのデータで、「1 時間以上あけて同じセッションに戻る最初の入力が一番高い」が自分の環境でも成り立つのかを確かめました。
 icon: 🧾

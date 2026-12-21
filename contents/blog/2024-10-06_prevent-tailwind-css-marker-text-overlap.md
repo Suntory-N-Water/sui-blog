@@ -2,6 +2,7 @@
 title: Tailwind CSS マーカーとテキストの重なりを防ぐ方法
 slug: prevent-tailwind-css-marker-text-overlap
 date: 2024-10-06
+draft: false
 modified_time: 2024-10-06
 description: Tailwind CSSでリストアイテムが長くなった場合に、テキストがマーカーと重なってしまう問題の解決方法を解説します。
 icon: 😊

@@ -2,6 +2,7 @@
 title: Claude Code にルールを強制させる Stop Hooks とBiome v2による仕組みづくり
 slug: enforce-rules-with-stop-hooks-and-biome-v2
 date: 2025-12-07
+draft: false
 modified_time: 2025-12-07
 description: AIに「ルールを覚えておいて」と頼むのは間違ったアプローチです。Claude CodeのHooksとBiome v2を使えば、規約違反を自動検知してAI自身に修正させる環境を構築できます。
 icon: ⚖️

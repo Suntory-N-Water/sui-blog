@@ -2,6 +2,7 @@
 title: 走っているのに歩いていなかった
 slug: grafana-apple-health-sleep-steps-vo2max
 date: 2026-05-04
+draft: false
 modified_time: 2026-10-07
 description: Apple Watch で記録したヘルスケアのデータを、Python と SQLite と Grafana を使って手元の PC で可視化しました。週 1〜2 回のランニングで VO2 Max は 46 まで上がった一方、1 日の歩数は平均 4,000 歩にとどまっていたことを、歩数と VO2 Max の推移から振り返ります。
 icon: 🏃

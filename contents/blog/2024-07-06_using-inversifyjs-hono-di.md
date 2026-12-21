@@ -2,6 +2,7 @@
 title: Hono + DIでInversifyJSを使用する
 slug: using-inversifyjs-hono-di
 date: 2024-07-06
+draft: false
 modified_time: 2024-07-06
 description: HonoとDIで実装したアプリケーションにInversifyJSを使用して改修します。依存性の注入をサポートする軽量のIoCコンテナであるInversifyJSの使い方を解説します。
 icon: 🧨

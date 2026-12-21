@@ -2,6 +2,7 @@
 title: メルカリShopsの再出品があまりにもだるすぎたので効率化してみた
 slug: relisting-items-mercari-shops-so-tedious
 date: 2023-05-02
+draft: false
 modified_time: 2023-05-02
 description: メルカリShopsの再出品作業を効率化するため、Pythonとseleniumを使った自動化アプリを開発。
 icon: 🛍️

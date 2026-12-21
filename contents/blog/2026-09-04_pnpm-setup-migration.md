@@ -2,6 +2,7 @@
 title: pnpm のセットアップに 7 分かかっていたので pnpm/setup へ移行した
 slug: pnpm-setup-migration
 date: 2026-09-05
+draft: false
 modified_time: 2026-09-05
 description: GitHub Actions で pnpm v11 を pnpm/action-setup で入れていたら、セットアップ step だけで 7 分かかっていました。pnpm v11 以降で使える pnpm/setup へ差し替える手順と、移行時に引っかかる pnpm install の扱い、pnpm v10 以前が対象外である点までを紹介します。
 icon: 🔨

@@ -2,6 +2,7 @@
 title: 「Cloudflare を入れていれば安心」は半分正解だった
 slug: cloudflare-waf-free-plan-reality
 date: 2026-04-29
+draft: false
 modified_time: 2026-04-29
 description: 個人サイトに Cloudflare を入れると、ダッシュボードに攻撃ブロックのログが並びます。WordPress の設定ファイルを狙った攻撃は確実にブロックされますが、認証情報を狙った攻撃は素通りしてしまいます。それでも実害はゼロだった理由は Cloudflare ではなく、サイトの構成にありました。
 icon: 👀

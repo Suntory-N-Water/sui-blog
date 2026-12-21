@@ -2,6 +2,7 @@
 title: ブログをさらに爆速にするためにやったこと
 slug: blog-even-faster
 date: 2026-12-20
+draft: false
 description: ブログをさらに爆速にするためにやった、フォントの削減、ETagの有効化、ロゴと画像のWebP化、画像の独自ドメインでの配信をまとめました。
 ---
 

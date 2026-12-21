@@ -2,6 +2,7 @@
 title: 父島に全部賭けろ
 slug: bet-everything-on-chichijima
 date: 2026-02-08
+draft: false
 modified_time: 2026-10-02
 description: 東京から船で片道 24 時間かかり、船は週 1 便しかない父島に、2022 年と 2025 年の 2 回行きました。不便さのおかげで生まれる「何もしない時間」が、他の観光地では得られない体験だった理由と、旅にかかった費用を紹介します。
 icon: 🌴

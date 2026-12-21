@@ -2,6 +2,7 @@
 title: built-in subagent で足りていると思っていたら、軽い調査も Opus で走っていた
 slug: claude-code-subagent-model-inheritance
 date: 2026-06-28
+draft: false
 modified_time: 2026-06-28
 description: Claude Code の subagent 利用を 1 か月分集計したら、general-purpose は親が使っているモデルを継承していて、軽い調査も Opus で走っていました。Explore が Haiku 固定だったことと対比しながら、Haiku 固定のカスタム agent に切り出す判断軸を整理します。
 icon: 🧩

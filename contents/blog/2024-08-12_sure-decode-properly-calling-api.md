@@ -2,6 +2,7 @@
 title: API叩くときはしっかりデコードしよう
 slug: sure-decode-properly-calling-api
 date: 2024-08-12
+draft: false
 modified_time: 2024-08-12
 description: Hono + LINE Messaging APIを使ったコンビニスイーツ提供BOTで、HTMLエンティティのデコードを忘れたことで発生したエラーと、その解決方法を解説します。APIを叩く際のデータ処理の重要性を学びます。
 icon: 😥

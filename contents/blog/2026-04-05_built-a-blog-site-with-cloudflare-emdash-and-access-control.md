@@ -2,6 +2,7 @@
 title: Cloudflare が WordPress の後継 CMS「EmDash」を作ったので触ってみる
 slug: built-a-blog-site-with-cloudflare-emdash-and-access-control
 date: 2026-04-05
+draft: false
 modified_time: 2026-04-05
 description: Cloudflare EmDashのマーケティングテンプレートをベースに、ブログ機能の移植、seed反映の確認、デザイン調整、Cloudflare Accessによる管理画面保護まで試した内容をまとめました。
 icon: 📝

@@ -2,6 +2,7 @@
 title: リーダブルコードの個人的重要部分をざっくりまとめてみた
 slug: rough-summary-important-parts-readable-code
 date: 2022-12-03
+draft: false
 modified_time: 2022-12-03
 description: リーダブルコードの重要な部分をざっくりまとめて、振り返れるようにした備忘録。
 icon: 📖
