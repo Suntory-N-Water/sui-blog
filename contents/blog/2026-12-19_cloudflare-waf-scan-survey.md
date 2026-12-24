@@ -4,6 +4,9 @@ slug: cloudflare-waf-scan-survey
 date: 2026-12-19
 draft: false
 description: Claude Codeの変更履歴を日本語で解説するサイトにどんなスキャンが来ているかを、Cloudflare WAFで1か月分集計しました。AIの認証情報を狙うリクエストが意外と多く、昔作ったWAFのルールも役立っていました。
+tags:
+  - Cloudflare
+  - セキュリティ
 ---
 
 私はClaude Codeの変更履歴を日本語で解説するサイトを公開しています。このサイトに来た不正なリクエストを、Cloudflare WAFで1か月分(2026年11月19日から12月18日まで)集計したところ、めちゃくちゃ面白い結果になりました。

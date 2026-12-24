@@ -4,6 +4,9 @@ slug: websocket-and-webrtc
 date: 2026-12-14
 draft: false
 description: WebRTCを使ったチャットアプリが少しバズったのを見て、WebSocketとWebRTCが何だったかを確かめるため、リポジトリを作って図解しました。WebRTCはブラウザ同士がつながる仕組みで、最初のマッチングだけサーバーが仲介するようです。
+tags:
+  - WebRTC
+  - WebSocket
 ---
 
 WebRTCを使ってブラウザ同士でチャットする[Webアプリ](https://darekato.pengu.info/)が、少しバズっています。私はソフトウェアエンジニアですが、これを見たときに、
