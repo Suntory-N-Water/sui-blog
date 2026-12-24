@@ -50,7 +50,7 @@ description: 利用者が話した内容だけをもとに、sui-blog の 1,000 
 - 調べて足したほうがよいと思うこと(数字、バージョン、公式の説明など)は本文に入れず、7 で出典を付けた提案として別に出します。
 - 見出し、まとめ、参考の節は必須ではありません。話の長さに合わせて、必要なときだけ使います。
 
-ファイルは `contents/blog/<YYYY-MM-DD>_<slug>.md` に作ります。既存の `contents/blog/` と `slug` が重複しないことを先に確かめます。frontmatter は次の 5 つだけにします。`icon`、`icon_url`、`tags` は付けません。`draft` は必須項目で、公開する記事では `false` にします。
+ファイルは `contents/blog/<YYYY-MM-DD>_<slug>.md` に作ります。既存の `contents/blog/` と `slug` が重複しないことを先に確かめます。frontmatter は次の 6 つだけにします。`icon` と `icon_url` は付けません。`draft` は必須項目で、公開する記事では `false` にします。
 
 ```yaml
 ---
@@ -59,12 +59,15 @@ slug: ""
 date: YYYY-MM-DD
 draft: false
 description: ""
+tags:
+  - 
 ---
 ```
 
 - `slug` は小文字、数字、ハイフンだけで作ります。
 - `title` と `description` にコロンなどの YAML 記号が入る場合は引用符で囲みます。
 - `description` は本文に書いたことだけから、敬体で 1〜2 文にします。
+- `tags` は本文を書き終えてから、`contents/CLAUDE.md` の「タグ」の手順で選びます。
 
 ## 3. 日本語を直す
 
@@ -125,6 +128,7 @@ pnpm run build
 - パス: `<記事のパス>`
 - 原文ファイル: `<原文ファイルのパス>`
 - 本文の文字数: <N> 字
+- タグ: <付けたタグ。新しく作ったタグには「新規」と添える>
 
 ## 照合結果
 - スクリプト照合: <問題なし / 残した語とその理由>
@@ -141,6 +145,6 @@ pnpm run build
 利用者が「出して」のように公開を指示するまでは、コミットもしません。指示があったら次を確認してから公開します。
 
 1. `git branch --show-current` で `main` ブランチにいることを確かめます。
-2. 記事のファイルだけを `git add` してコミットし、他の変更を含めないようにしてから `main` へ push します。
+2. 記事のファイル(新しいタグを登録したときは `contents/tags.json` も)だけを `git add` してコミットし、他の変更を含めないようにしてから `main` へ push します。
 
 `main` への push で GitHub Actions が `wrangler deploy` を実行し、記事が公開されます。

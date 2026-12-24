@@ -10,6 +10,7 @@
     "deploy": "wrangler deploy --minify",
     "icons": "node scripts/update-icons.ts",
     "image": "node scripts/upload-image.ts",
+    "tags": "node scripts/list-tags.ts",
     "format": "biome format --write . && prettier --write '**/*.astro'",
     "format:check": "biome format . && prettier --check '**/*.astro'",
     "lint": "biome lint .",
