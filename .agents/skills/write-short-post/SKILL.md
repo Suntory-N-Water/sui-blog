@@ -139,4 +139,7 @@ node .agents/skills/write-short-post/scripts/check-additions.ts <原文ファイ
 1. `git branch --show-current` で `main` ブランチにいることを確かめます。
 2. 記事のファイル(新しいタグを登録したときは `contents/tags.json` も)だけを `git add` してコミットし、他の変更を含めないようにしてから `main` へ push します。
 
-`main` への push で GitHub Actions が `wrangler deploy` を実行し、記事が公開されます。
+3. `gh run list --commit <push したコミットの SHA>` で CI と Deploy の run ID を調べ、それぞれ `gh run watch <run ID> --exit-status` をバックグラウンドで実行して完了を待ちます。`gh event listen` は PR のイベントしか待てないため、`main` への直接 push では使いません。
+4. 両方が成功したら `https://blog.suise.dev/posts/<slug>` を開き、200 が返ることを確かめてから「公開した」と伝えます。失敗したら `gh run view <run ID> --log-failed` で原因を調べて伝えます。
+
+`main` への push で GitHub Actions が `wrangler deploy` を実行します。push が成功しただけでは記事はまだ公開されていません。
