@@ -42,7 +42,12 @@ const siteTagline = SITE_TAGLINE;
 const githubUrl = AUTHOR_SAME_AS[0] ?? null;
 const ogImage = image ?? `${origin}/opengraph-image.png`;
 const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
-const canonicalUrl = canonical ?? `${origin}${Astro.url.pathname.replace(/\.html$/u, '')}`;
+const currentPath = Astro.url.pathname.replace(/\.html$/u, '');
+const navLinks = [
+  { href: '/posts', label: '記事一覧' },
+  { href: '/tags', label: 'タグ一覧' },
+];
+const canonicalUrl = canonical ?? `${origin}${currentPath}`;
 const metaDescription = description ?? siteTagline;
 const speculationTargets = {
   and: [
@@ -157,6 +162,15 @@ const speculationRules = JSON.stringify({
             <img src='/logo.webp' alt='' width='26' height='26' class='site-logo-img' />
             <span>{siteTitle}</span>
           </a>
+          <ul class='nav-links'>
+            {navLinks.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <div class='nav-right'>
             <search class='site-search-area'>
               <form class='site-search' role='search' data-site-search>
@@ -225,50 +239,29 @@ const speculationRules = JSON.stringify({
       </main>
 
       <footer class='site-footer'>
-        <div class='footer-inner'>
-          <div class='footer-grid'>
-            <div class='footer-brand'>
-              <a href='/' class='footer-logo'>
-                <img src='/logo.webp' alt='' width='24' height='24' class='site-logo-img' />
-                <span>{siteTitle}</span>
-              </a>
-              <p class='footer-tagline'>{siteTagline}</p>
-            </div>
-            <nav class='footer-nav' aria-labelledby='footer-pages-heading'>
-              <h2 class='footer-heading' id='footer-pages-heading'>
-                ページ
-              </h2>
-              <ul class='footer-links'>
-                <li>
-                  <a href='/'>ホーム</a>
-                </li>
-                <li>
-                  <a href='/posts'>記事一覧</a>
-                </li>
-                <li>
-                  <a href='/tags'>タグ一覧</a>
-                </li>
-              </ul>
-            </nav>
-            <nav class='footer-nav' aria-labelledby='footer-links-heading'>
-              <h2 class='footer-heading' id='footer-links-heading'>
-                リンク
-              </h2>
-              <ul class='footer-links'>
-                {githubUrl && (
-                  <li>
-                    <a href={githubUrl} target='_blank' rel='noreferrer'>
-                      GitHub
-                    </a>
-                  </li>
-                )}
-                <li>
-                  <a href='/rss.xml'>RSS</a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </div>
+        <nav class='footer-inner' aria-label='フッター'>
+          <a href='/' class='site-title'>
+            <img src='/logo.webp' alt='' width='26' height='26' class='site-logo-img' />
+            <span>{siteTitle}</span>
+          </a>
+          <ul class='footer-links'>
+            {navLinks.map(({ href, label }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+            {githubUrl && (
+              <li>
+                <a href={githubUrl} target='_blank' rel='noreferrer'>
+                  GitHub
+                </a>
+              </li>
+            )}
+            <li>
+              <a href='/rss.xml'>RSS</a>
+            </li>
+          </ul>
+        </nav>
       </footer>
     </div>
 
@@ -489,14 +482,29 @@ const speculationRules = JSON.stringify({
         align-items: center;
         max-width: var(--wide-width);
         margin: 0 auto;
-        padding: var(--spacing-4) var(--spacing-6);
+        padding-inline: var(--page-gutter);
         height: var(--nav-height);
       }
 
-      @media (min-width: 1024px) {
-        .nav {
-          padding-inline: var(--spacing-8);
-        }
+      .nav-links {
+        display: flex;
+        gap: var(--spacing-6);
+        margin-inline-start: var(--spacing-8);
+        list-style: none;
+      }
+
+      .nav-links a,
+      .footer-links a {
+        display: block;
+        padding-block: var(--spacing-2);
+        font-size: var(--font-size-sm);
+        color: var(--color-text-secondary);
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current],
+      .footer-links a:hover {
+        color: var(--color-brand);
       }
 
       .site-title {
@@ -689,97 +697,30 @@ const speculationRules = JSON.stringify({
       }
 
       .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-4) var(--spacing-8);
         max-width: var(--wide-width);
         margin: 0 auto;
-        padding: var(--spacing-10) var(--spacing-6);
-      }
-
-      @media (min-width: 1024px) {
-        .footer-inner {
-          padding-inline: var(--spacing-8);
-        }
-      }
-
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr;
-        gap: var(--spacing-12);
-      }
-
-      .footer-brand {
-        max-width: 280px;
-      }
-
-      .footer-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: var(--font-size-lg);
-        font-weight: 600;
-        color: var(--color-heading);
-        text-decoration: none;
-        letter-spacing: var(--tracking-snug);
-      }
-
-      .footer-logo:hover {
-        color: var(--color-brand);
-      }
-
-      .footer-tagline {
-        margin-top: var(--spacing-3);
-        font-size: var(--font-size-sm);
-        color: var(--color-muted);
-        line-height: var(--leading-relaxed);
-      }
-
-      .footer-nav {
-        min-width: 0;
-      }
-
-      .footer-heading {
-        font-size: var(--font-size-xs);
-        font-weight: 500;
-        letter-spacing: var(--tracking-wider);
-        color: var(--color-muted);
-        margin-bottom: var(--spacing-4);
+        padding: var(--spacing-8) var(--page-gutter);
       }
 
       .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 var(--spacing-6);
         list-style: none;
-      }
-
-      .footer-links li {
-        margin-bottom: var(--spacing-2);
-      }
-
-      .footer-links a {
-        color: var(--color-text-secondary);
-        text-decoration: none;
-        font-size: var(--font-size-sm);
-        transition: color var(--transition-fast);
-      }
-
-      .footer-links a:hover {
-        color: var(--color-brand);
-      }
-
-      @media (max-width: 900px) {
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: var(--spacing-8);
-        }
-
-        .footer-brand {
-          grid-column: span 2;
-          max-width: none;
-        }
       }
 
       @media (max-width: 640px) {
         .nav {
-          height: auto;
           gap: var(--spacing-3);
-          padding: var(--spacing-3) var(--spacing-4);
+        }
+
+        .nav-links {
+          display: none;
         }
 
         .site-title {
@@ -793,20 +734,19 @@ const speculationRules = JSON.stringify({
         }
 
         .site-search {
+          position: static;
           width: 100%;
         }
 
         :global(.site-search-input) {
           width: 100%;
-          font-size: var(--font-size-sm);
+          font-size: var(--font-size-base);
         }
 
-        .footer-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .footer-brand {
-          grid-column: span 1;
+        :global(.site-search-results) {
+          right: var(--page-gutter);
+          left: var(--page-gutter);
+          width: auto;
         }
       }
     </style>

@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import PageShell from '../../components/PageShell.astro';
+import ArchiveHead from '../../components/ArchiveHead.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostIndex from '../../components/PostIndex.astro';
 import PostRow from '../../components/PostRow.astro';
@@ -24,37 +25,18 @@ const { label, posts } = Astro.props;
 <Base
   title={`${label} の記事`}
   description={`「${label}」タグが付いた記事の一覧`}
-  expectHref='#tag-banner'
+  expectHref='#archive-head'
 >
-  <div class='tag-page'>
-    <div class='breadcrumb-top'>
-      <PageShell>
-        <div class='breadcrumb-top-inner'>
-          <Breadcrumbs
-            items={[
-              { label: 'ホーム', href: '/' },
-              { label: 'タグ一覧', href: '/tags' },
-              { label, href: Astro.url.pathname },
-            ]}
-          />
-        </div>
-      </PageShell>
-    </div>
-
-    <PageShell>
-      <div class='tag-banner-wrap'>
-        <header id='tag-banner' class='tag-banner'>
-          <div class='tag-banner-text'>
-            <h1 class='tag-title'>{label}</h1>
-            <p class='tag-desc'>「{label}」タグが付いた記事の一覧</p>
-          </div>
-          <p class='tag-count'>
-            <span class='tag-count-num'>{posts.length}</span>
-            <span class='tag-count-unit'>件の記事</span>
-          </p>
-        </header>
-      </div>
-
+  <PageShell>
+    <div class='tag-page'>
+      <Breadcrumbs
+        items={[
+          { label: 'ホーム', href: '/' },
+          { label: 'タグ一覧', href: '/tags' },
+          { label, href: Astro.url.pathname },
+        ]}
+      />
+      <ArchiveHead title={label} sub={`${posts.length}件の記事`} />
       <section class='tag-posts'>
         <PostIndex>
           {posts.map((post) => (
@@ -70,101 +52,20 @@ const { label, posts } = Astro.props;
           ))}
         </PostIndex>
       </section>
-    </PageShell>
-  </div>
+    </div>
+  </PageShell>
 </Base>
 
 <style>
   .tag-page {
-    display: flex;
-    flex: 1 1 0%;
-    flex-direction: column;
+    padding-block: 1rem 3rem;
   }
 
-  .breadcrumb-top-inner {
-    padding-top: 1rem;
-  }
-
-  .tag-banner-wrap {
-    padding-block: 1.5rem;
-  }
-
-  .tag-banner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-  }
-
-  .tag-banner-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    min-width: 0;
-  }
-
-  .tag-title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    letter-spacing: var(--tracking-tight);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  .tag-desc {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-  }
-
-  .tag-count {
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tag-count-num {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1;
-    color: var(--color-heading);
-  }
-
-  .tag-count-unit {
-    font-size: 0.8125rem;
-  }
-
-  @media (min-width: 640px) {
-    .tag-banner {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 1.75rem 2rem;
-    }
-
-    .tag-count {
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-      gap: 0.375rem;
-      padding-top: 0;
-      padding-left: 1.5rem;
-      border-top: none;
-      border-left: 1px solid var(--color-border);
-    }
-
-    .tag-count-num {
-      font-size: 2rem;
-    }
+  .tag-page :global(.archive-head) {
+    padding-top: 1.5rem;
   }
 
   .tag-posts {
-    padding-bottom: 3rem;
+    margin-top: 1.5rem;
   }
 </style>

@@ -10,7 +10,7 @@ const tags = summarizeTags(await getPosts());
 
 <Base title='タグ一覧' description='記事のタグ一覧' expectHref='#archive-head'>
   <PageShell class='tags-page'>
-    <ArchiveHead title='タグ一覧' sub={`${tags.length} タグ / 記事数の多い順`} />
+    <ArchiveHead title='タグ一覧' sub={`${tags.length}件のタグを記事数の多い順に表示`} />
     <div class='tag-index-wrap'>
       <TagIndex tags={tags} />
     </div>

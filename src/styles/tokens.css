@@ -76,6 +76,7 @@
 
     --content-width: 48rem;
     --wide-width: 64rem;
+    --page-gutter: clamp(1rem, 3.125vw, 2rem);
     --nav-height: 4rem;
     --search-input-width: 11rem;
     --rule-width: 1px;

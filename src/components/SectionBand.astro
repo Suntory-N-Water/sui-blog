@@ -12,19 +12,7 @@ const { title, href, linkLabel } = Astro.props;
   <h2>{title}</h2>
   {href && linkLabel && (
     <a href={href} class='section-link'>
-      <span>{linkLabel}</span>
-      <svg
-        viewBox='0 0 24 24'
-        fill='none'
-        stroke='currentColor'
-        stroke-width='2'
-        stroke-linecap='round'
-        stroke-linejoin='round'
-        aria-hidden='true'
-      >
-        <path d='M5 12h14'></path>
-        <path d='m12 5 7 7-7 7'></path>
-      </svg>
+      {linkLabel}
     </a>
   )}
 </div>
@@ -35,7 +23,8 @@ const { title, href, linkLabel } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1rem;
+    min-height: 2.5rem;
+    margin-bottom: 0.5rem;
   }
 
   .section-header h2 {
@@ -46,27 +35,14 @@ const { title, href, linkLabel } = Astro.props;
   }
 
   .section-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    height: 1.75rem;
-    padding: 0 0.625rem;
-    border-radius: var(--radius-md);
-    font-size: 0.8125rem;
+    flex-shrink: 0;
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-muted);
-    transition:
-      background-color var(--transition-fast),
-      color var(--transition-fast);
   }
 
   .section-link:hover {
-    background: var(--color-surface);
-    color: var(--color-text);
-  }
-
-  .section-link svg {
-    width: 0.875rem;
-    height: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>

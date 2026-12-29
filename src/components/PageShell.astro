@@ -6,28 +6,15 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div class='container-wrapper'>
-  <div class:list={['container', className]}>
-    <slot />
-  </div>
+<div class:list={['container', className]}>
+  <slot />
 </div>
 
 <style>
-  .container-wrapper {
-    width: 100%;
-    margin-inline: auto;
-    padding-inline: 1rem;
-  }
-
   .container {
+    width: 100%;
     max-width: var(--wide-width);
     margin-inline: auto;
-    padding-inline: 1rem;
-  }
-
-  @media (min-width: 1024px) {
-    .container {
-      padding-inline: 2rem;
-    }
+    padding-inline: var(--page-gutter);
   }
 </style>

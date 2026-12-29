@@ -91,7 +91,7 @@ const nextHref = currentPage < totalPages ? pageHref(currentPage + 1) : null;
   .pagination-content {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -101,8 +101,8 @@ const nextHref = currentPage < totalPages ? pageHref(currentPage + 1) : null;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: var(--radius-md);
     border: 1px solid transparent;
     font-size: 0.875rem;
@@ -125,8 +125,8 @@ const nextHref = currentPage < totalPages ? pageHref(currentPage + 1) : null;
   }
 
   .page-link.is-active {
-    border-color: var(--color-border);
-    background: var(--color-bg);
+    background: var(--color-surface);
+    color: var(--color-brand);
   }
 
   .page-link svg {

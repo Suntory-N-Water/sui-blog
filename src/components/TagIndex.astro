@@ -3,20 +3,14 @@ import TagBadge from './TagBadge.astro';
 
 interface Props {
   tags: Array<{ slug: string; label: string; count?: number | null }>;
-  currentSlug?: string | null;
 }
 
-const { tags, currentSlug } = Astro.props;
+const { tags } = Astro.props;
 ---
 
 <div class='tag-cloud'>
   {tags.map((tag) => (
-    <TagBadge
-      slug={tag.slug}
-      label={typeof tag.count === 'number' ? `${tag.label} (${tag.count})` : tag.label}
-      size='md'
-      current={tag.slug === currentSlug}
-    />
+    <TagBadge slug={tag.slug} label={tag.label} count={tag.count} size='md' />
   ))}
 </div>
 
