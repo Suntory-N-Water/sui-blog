@@ -5,6 +5,7 @@
   "ClaudeCode": "claude-code",
   "ClaudeMods": "claude-mods",
   "CloudflareWorkers": "cloudflare-workers",
+  "Essay": "poem",
   "GitHubActions": "github-actions",
   "GitHubAgenticWorkflows": "github-agentic-workflows",
   "GitHubCopilot": "github-copilot",

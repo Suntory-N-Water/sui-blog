@@ -1,5 +1,6 @@
 import { renderMermaidSVGAsync } from 'beautiful-mermaid';
 import { type BundledLanguage, bundledLanguagesInfo, createHighlighter } from 'shiki';
+import type { Locale } from '../lib/locale';
 import { escapeHtml } from './html';
 
 const CODE_THEME = 'dark-plus';
@@ -8,7 +9,13 @@ const SUPPORTED_LANGUAGES = new Set(
   bundledLanguagesInfo.flatMap((info) => [info.id, ...(info.aliases ?? [])]),
 );
 
-const COPY_BUTTON = `<button type="button" class="code-copy" aria-label="コードをコピー"><svg class="code-copy-icon copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="code-copy-icon done" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>`;
+const COPY_LABELS = { ja: 'コードをコピー', en: 'Copy code' } as const satisfies Record<
+  Locale,
+  string
+>;
+
+const copyButton = (locale: Locale) =>
+  `<button type="button" class="code-copy" aria-label="${COPY_LABELS[locale]}"><svg class="code-copy-icon copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="code-copy-icon done" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>`;
 
 const highlighterPromise = createHighlighter({ themes: [CODE_THEME], langs: [] });
 
@@ -42,6 +49,7 @@ export async function renderCodeBlock(
   code: string,
   language: string | null | undefined,
   filename: string | null | undefined,
+  locale: Locale,
 ): Promise<string> {
   const highlighter = await highlighterPromise;
   const lang = resolveLanguage(language);
@@ -53,7 +61,7 @@ export async function renderCodeBlock(
   const caption = parsedFilename
     ? `<figcaption class="code-block-filename">${escapeHtml(parsedFilename)}</figcaption>`
     : '';
-  return `<figure class="code-block">${caption}<div class="code-block-body">${highlighted}${COPY_BUTTON}</div></figure>`;
+  return `<figure class="code-block">${caption}<div class="code-block-body">${highlighted}${copyButton(locale)}</div></figure>`;
 }
 
 const MERMAID_FONT_TOKEN = '__site-font__';

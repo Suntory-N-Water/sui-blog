@@ -1,4 +1,7 @@
 ---
+import { splitLocale } from '../lib/locale';
+import { messagesFor } from '../lib/messages';
+
 interface Props {
   currentPage: number;
   totalPages: number;
@@ -6,6 +9,7 @@ interface Props {
 }
 
 const { currentPage, totalPages, basePath } = Astro.props;
+const t = messagesFor(splitLocale(Astro.url.pathname).locale);
 const MAX_LINKS = 5;
 
 const pageHref = (page: number) => (page === 1 ? basePath : `${basePath}/page/${page}`);
@@ -23,11 +27,11 @@ const prevHref = currentPage > 1 ? pageHref(currentPage - 1) : null;
 const nextHref = currentPage < totalPages ? pageHref(currentPage + 1) : null;
 ---
 
-<nav class='pagination' aria-label='ページ送り'>
+<nav class='pagination' aria-label={t.pagination}>
   <ul class='pagination-content'>
     {prevHref && (
       <li>
-        <a href={prevHref} class='page-link' rel='prev' aria-label='前のページへ'>
+        <a href={prevHref} class='page-link' rel='prev' aria-label={t.previousPage}>
           <svg
             viewBox='0 0 24 24'
             fill='none'
@@ -62,7 +66,7 @@ const nextHref = currentPage < totalPages ? pageHref(currentPage + 1) : null;
 
     {nextHref && (
       <li>
-        <a href={nextHref} class='page-link' rel='next' aria-label='次のページへ'>
+        <a href={nextHref} class='page-link' rel='next' aria-label={t.nextPage}>
           <svg
             viewBox='0 0 24 24'
             fill='none'

@@ -61,7 +61,11 @@ function withIconUrl(source: string, iconUrl: string): string {
 }
 
 let updated = 0;
-for (const file of readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'))) {
+const files = [
+  ...readdirSync(BLOG_DIR),
+  ...readdirSync(join(BLOG_DIR, 'en')).map((f) => join('en', f)),
+].filter((f) => f.endsWith('.md'));
+for (const file of files) {
   const path = join(BLOG_DIR, file);
   const source = readFileSync(path, 'utf8');
   const { data } = matter(source);

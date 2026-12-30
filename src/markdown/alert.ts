@@ -1,14 +1,24 @@
 import type { Blockquote, Paragraph } from 'mdast';
+import type { Locale } from '../lib/locale';
 
 type AlertKind = 'note' | 'tip' | 'important' | 'warning' | 'caution';
 
-const ALERT_LABEL_JA: Record<AlertKind, string> = {
-  note: 'メモ',
-  tip: 'ヒント',
-  important: '重要',
-  warning: '警告',
-  caution: '注意',
-};
+const ALERT_LABELS = {
+  ja: {
+    note: 'メモ',
+    tip: 'ヒント',
+    important: '重要',
+    warning: '警告',
+    caution: '注意',
+  },
+  en: {
+    note: 'Note',
+    tip: 'Tip',
+    important: 'Important',
+    warning: 'Warning',
+    caution: 'Caution',
+  },
+} as const satisfies Record<Locale, Record<AlertKind, string>>;
 
 const ALERT_ICON_PATH: Record<AlertKind, string> = {
   note: 'M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z',
@@ -23,7 +33,7 @@ const ALERT_ICON_PATH: Record<AlertKind, string> = {
 
 const MARKER = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*(?:\r?\n|$)/iu;
 
-export function transformAlert(node: Blockquote): void {
+export function transformAlert(node: Blockquote, locale: Locale): void {
   const first = node.children[0];
   if (first?.type !== 'paragraph') {
     return;
@@ -58,7 +68,7 @@ export function transformAlert(node: Blockquote): void {
         type: 'html',
         value: `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="${ALERT_ICON_PATH[kind]}"></path></svg>`,
       },
-      { type: 'text', value: ALERT_LABEL_JA[kind] },
+      { type: 'text', value: ALERT_LABELS[locale][kind] },
     ],
   };
   node.children.unshift(title);

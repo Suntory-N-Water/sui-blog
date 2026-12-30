@@ -1,35 +1,45 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageShell from '../components/PageShell.astro';
-import SectionBand from '../components/SectionBand.astro';
-import PostCard from '../components/PostCard.astro';
-import PostIndex from '../components/PostIndex.astro';
-import PostRow from '../components/PostRow.astro';
-import TagIndex from '../components/TagIndex.astro';
-import { AUTHOR_NAME, AUTHOR_SAME_AS, SITE_TAGLINE, SITE_TITLE, siteOrigin } from '../lib/site';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageShell from '../../components/PageShell.astro';
+import SectionBand from '../../components/SectionBand.astro';
+import PostCard from '../../components/PostCard.astro';
+import PostIndex from '../../components/PostIndex.astro';
+import PostRow from '../../components/PostRow.astro';
+import TagIndex from '../../components/TagIndex.astro';
+import { DEFAULT_LOCALE, localePath } from '../../lib/locale';
+import { messagesFor } from '../../lib/messages';
+import { AUTHOR_NAME, AUTHOR_SAME_AS, SITE_TITLE, siteOrigin } from '../../lib/site';
 import {
+  activeLocales,
   getPosts,
   HOME_POST_LIMIT,
+  localePaths,
   postPath,
   postTags,
   readingMinutes,
   summarizeTags,
   updatedAt,
-} from '../lib/posts';
+} from '../../lib/posts';
+
+export const getStaticPaths = (() => localePaths()) satisfies GetStaticPaths;
 
 const LATEST_COUNT = 3;
 const HOME_TAG_LIMIT = 20;
 
-const allPosts = await getPosts();
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+const allPosts = await getPosts(locale);
 const latestPosts = allPosts.slice(0, LATEST_COUNT);
 const morePosts = allPosts.slice(LATEST_COUNT, HOME_POST_LIMIT);
 const featuredPosts = allPosts.slice(0, HOME_POST_LIMIT);
 const topTags = summarizeTags(allPosts).slice(0, HOME_TAG_LIMIT);
 
 const siteTitle = SITE_TITLE;
-const siteTagline = SITE_TAGLINE;
+const siteTagline = t.tagline;
 
 const origin = siteOrigin(Astro.site);
+const homeUrl = `${origin}${localePath(locale, '/')}`;
 const personId = `${origin}/#person`;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -43,11 +53,11 @@ const structuredData = {
     },
     {
       '@type': 'Blog',
-      '@id': `${origin}/#blog`,
+      '@id': `${homeUrl}#blog`,
       name: siteTitle,
       description: siteTagline,
-      url: `${origin}/`,
-      inLanguage: 'ja',
+      url: homeUrl,
+      inLanguage: locale,
       author: { '@id': personId },
       isPartOf: { '@id': `${origin}/#website` },
       blogPost: featuredPosts.map((post) => ({
@@ -67,9 +77,10 @@ const structuredData = {
 <Base
   title={siteTitle}
   description={siteTagline}
-  canonical={`${origin}/`}
-  markdownHref='/index.md'
+  canonical={homeUrl}
+  markdownHref={locale === DEFAULT_LOCALE ? '/index.md' : null}
   expectHref='#home-hero'
+  locales={await activeLocales()}
 >
   <script
     slot='head'
@@ -85,12 +96,16 @@ const structuredData = {
 
     {allPosts.length === 0 ? (
       <div class='empty-state'>
-        <p>まだ記事がありません。</p>
+        <p>{t.noPosts}</p>
       </div>
     ) : (
       <Fragment>
-        <section aria-label='最新の記事'>
-          <SectionBand title='最新の記事' href='/posts' linkLabel='すべての記事を見る' />
+        <section aria-label={t.latestPosts}>
+          <SectionBand
+            title={t.latestPosts}
+            href={localePath(locale, '/posts')}
+            linkLabel={t.allPosts}
+          />
           <div class='card-grid'>
             {latestPosts.map((post) => (
               <PostCard
@@ -105,15 +120,15 @@ const structuredData = {
         </section>
 
         {morePosts.length > 0 && (
-          <section aria-label='その他の記事'>
-            <SectionBand title='その他の記事' />
+          <section aria-label={t.otherPosts}>
+            <SectionBand title={t.otherPosts} />
             <PostIndex>
               {morePosts.map((post) => (
                 <PostRow
                   title={post.data.title}
                   href={postPath(post)}
                   date={post.data.date}
-                  readingTime={readingMinutes(post.body)}
+                  readingTime={readingMinutes(post)}
                   excerpt={post.data.description}
                   tags={postTags(post)}
                 />
@@ -125,8 +140,12 @@ const structuredData = {
     )}
 
     {topTags.length > 0 && (
-      <section aria-label='タグから探す'>
-        <SectionBand title='タグから探す' href='/tags' linkLabel='すべてのタグを見る' />
+      <section aria-label={t.browseTags}>
+        <SectionBand
+          title={t.browseTags}
+          href={localePath(locale, '/tags')}
+          linkLabel={t.allTags}
+        />
         <TagIndex tags={topTags} />
       </section>
     )}

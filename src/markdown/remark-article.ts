@@ -2,6 +2,7 @@ import type { Html, Link, Paragraph, Root, RootContent } from 'mdast';
 import { visit } from 'unist-util-visit';
 import { transformAlert } from './alert';
 import { isMermaid, renderCodeBlock, renderMermaid } from './code';
+import { fileLocale, type MarkdownFile } from './file-locale';
 import { renderLinkCard } from './link-card';
 
 type Replacement = { node: RootContent; render: () => Promise<string> };
@@ -22,12 +23,13 @@ function bareLink(node: Paragraph): Link | null {
 }
 
 export function remarkArticle() {
-  return async (tree: Root) => {
+  return async (tree: Root, file: MarkdownFile) => {
+    const locale = fileLocale(file);
     const replacements: Replacement[] = [];
 
     visit(tree, (node) => {
       if (node.type === 'blockquote') {
-        transformAlert(node);
+        transformAlert(node, locale);
         return;
       }
       if (node.type === 'code') {
@@ -35,7 +37,9 @@ export function remarkArticle() {
         replacements.push({
           node,
           render: () =>
-            isMermaid(lang) ? renderMermaid(value) : renderCodeBlock(value, lang, meta?.trim()),
+            isMermaid(lang)
+              ? renderMermaid(value)
+              : renderCodeBlock(value, lang, meta?.trim(), locale),
         });
         return 'skip';
       }

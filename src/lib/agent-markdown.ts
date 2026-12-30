@@ -1,4 +1,5 @@
-import { type Post, postPath, postTags, updatedAt } from './posts';
+import { messagesFor } from './messages';
+import { type Post, postLocale, postPath, postTags, updatedAt } from './posts';
 import { SITE_TAGLINE, SITE_TITLE } from './site';
 
 export const MARKDOWN_CONTENT_TYPE = 'text/markdown; charset=utf-8';
@@ -108,7 +109,9 @@ export function postMarkdown(origin: string, post: Post): string {
     date: published,
     tags: postTags(post).map((tag) => tag.label),
   });
-  return `${head}\n# ${post.data.title}\n\n${(post.body ?? '').trim()}\n`;
+  const { translationNotice } = messagesFor(postLocale(post));
+  const notice = translationNotice ? `> ${translationNotice}\n\n` : '';
+  return `${head}\n# ${post.data.title}\n\n${notice}${(post.body ?? '').trim()}\n`;
 }
 
 export function markdownResponse(body: string): Response {

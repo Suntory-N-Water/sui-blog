@@ -1,4 +1,7 @@
 ---
+import { splitLocale } from '../lib/locale';
+import { messagesFor } from '../lib/messages';
+
 interface Crumb {
   label: string;
   href: string;
@@ -9,6 +12,7 @@ interface Props {
 }
 
 const { items } = Astro.props;
+const t = messagesFor(splitLocale(Astro.url.pathname).locale);
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -22,7 +26,7 @@ const jsonLd = JSON.stringify({
 }).replace(/</gu, '\\u003c');
 ---
 
-<nav class='breadcrumbs' aria-label='パンくずリスト'>
+<nav class='breadcrumbs' aria-label={t.breadcrumbs}>
   <ol>
     {items.map((item, index) => (
       <li>

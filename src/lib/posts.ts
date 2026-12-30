@@ -1,24 +1,86 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
+import { DEFAULT_LOCALE, LOCALES, type Locale, localeParam, localePath } from './locale';
 import { assertUniqueTagSlugs, type Tag, toTags } from './tags';
 
-export type Post = CollectionEntry<'posts'>;
+export type Post = CollectionEntry<'posts'> | CollectionEntry<'postsEn'>;
 
 export const PER_PAGE = 10;
 export const HOME_POST_LIMIT = 8;
 const CHARS_PER_MINUTE_JA = 650;
+const WORDS_PER_MINUTE_EN = 200;
 
-let postsPromise: Promise<Post[]> | undefined;
+const postsByLocale = new Map<Locale, Promise<Post[]>>();
 
-export function getPosts(): Promise<Post[]> {
-  postsPromise ??= getCollection('posts', (post) => import.meta.env.DEV || !post.data.draft).then(
-    (posts) => {
-      assertUniqueTagSlugs(posts.flatMap((post) => post.data.tags));
-      return posts.sort(
-        (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
-      );
-    },
+async function loadPosts(locale: Locale): Promise<Post[]> {
+  const collection = locale === 'en' ? 'postsEn' : 'posts';
+  const posts: Post[] = await getCollection(
+    collection,
+    (post) => import.meta.env.DEV || !post.data.draft,
   );
-  return postsPromise;
+  assertUniqueTagSlugs(posts.flatMap((post) => post.data.tags));
+  return posts.sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
+  );
+}
+
+export function getPosts(locale: Locale): Promise<Post[]> {
+  let posts = postsByLocale.get(locale);
+  if (!posts) {
+    posts = loadPosts(locale);
+    postsByLocale.set(locale, posts);
+  }
+  return posts;
+}
+
+export async function activeLocales(): Promise<Locale[]> {
+  const active: Locale[] = [];
+  for (const locale of LOCALES) {
+    if (locale === DEFAULT_LOCALE || import.meta.env.DEV || (await getPosts(locale)).length > 0) {
+      active.push(locale);
+    }
+  }
+  return active;
+}
+
+export async function localePaths() {
+  return (await activeLocales()).map((locale) => ({
+    params: { locale: localeParam(locale) },
+    props: { locale },
+  }));
+}
+
+export async function postPaths() {
+  const byLocale = await Promise.all(
+    LOCALES.map(async (locale) =>
+      (await getPosts(locale)).map((post) => ({
+        params: { locale: localeParam(locale), slug: post.id },
+        props: { post },
+      })),
+    ),
+  );
+  return byLocale.flat();
+}
+
+async function localesWhere(matches: (post: Post) => boolean): Promise<Locale[]> {
+  const found: Locale[] = [];
+  for (const locale of LOCALES) {
+    if ((await getPosts(locale)).some(matches)) {
+      found.push(locale);
+    }
+  }
+  return found;
+}
+
+export function postLocales(id: string): Promise<Locale[]> {
+  return localesWhere((post) => post.id === id);
+}
+
+export function tagLocales(slug: string): Promise<Locale[]> {
+  return localesWhere((post) => postTags(post).some((tag) => tag.slug === slug));
+}
+
+export function postLocale(post: Post): Locale {
+  return post.collection === 'postsEn' ? 'en' : 'ja';
 }
 
 export function postTags(post: Post): Tag[] {
@@ -30,7 +92,7 @@ export function updatedAt(post: Post): Date {
 }
 
 export function postPath(post: Post): string {
-  return `/posts/${post.id}`;
+  return localePath(postLocale(post), `/posts/${post.id}`);
 }
 
 export type TagSummary = Tag & { count: number };
@@ -49,8 +111,8 @@ export function summarizeTags(posts: Post[]): TagSummary[] {
   );
 }
 
-export function readingMinutes(body: string | undefined): number {
-  const readableText = (body ?? '')
+export function readingMinutes(post: Post): number {
+  const readableText = (post.body ?? '')
     .replace(/<details>[\s\S]*?<\/details>/gu, '')
     .replace(/```[\s\S]*?```/gu, '')
     .replace(/`[^`]+`/gu, '')
@@ -59,8 +121,13 @@ export function readingMinutes(body: string | undefined): number {
     .replace(/^\[\^[^\]]+\]:.*$/gmu, '')
     .replace(/\[\^[^\]]+\]/gu, '')
     .replace(/^#+\s*/gmu, '')
-    .replace(/\n{2,}/gu, '\n');
-  return Math.max(1, Math.round(readableText.trim().length / CHARS_PER_MINUTE_JA));
+    .replace(/\n{2,}/gu, '\n')
+    .trim();
+  const minutes =
+    postLocale(post) === 'en'
+      ? readableText.split(/\s+/u).length / WORDS_PER_MINUTE_EN
+      : readableText.length / CHARS_PER_MINUTE_JA;
+  return Math.max(1, Math.round(minutes));
 }
 
 export function relatedPosts(current: Post, posts: Post[], count: number): Post[] {

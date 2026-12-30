@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PageShell from '../../../components/PageShell.astro';
+import ArchiveHead from '../../../components/ArchiveHead.astro';
+import TagIndex from '../../../components/TagIndex.astro';
+import { messagesFor } from '../../../lib/messages';
+import { activeLocales, getPosts, localePaths, summarizeTags } from '../../../lib/posts';
+
+export const getStaticPaths = (() => localePaths()) satisfies GetStaticPaths;
+
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+const tags = summarizeTags(await getPosts(locale));
+---
+
+<Base
+  title={t.tags}
+  description={t.tagsDescription}
+  expectHref='#archive-head'
+  locales={await activeLocales()}
+>
+  <PageShell class='tags-page'>
+    <ArchiveHead title={t.tags} sub={t.tagCount(tags.length)} />
+    <div class='tag-index-wrap'>
+      <TagIndex tags={tags} />
+    </div>
+  </PageShell>
+</Base>
+
+<style>
+  :global(.tags-page) {
+    padding-bottom: 4rem;
+  }
+
+  .tag-index-wrap {
+    margin-top: 2rem;
+  }
+</style>

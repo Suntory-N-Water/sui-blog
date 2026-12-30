@@ -1,5 +1,7 @@
 ---
 import { formatIndexDate } from '../utils/format-date';
+import { splitLocale } from '../lib/locale';
+import { messagesFor } from '../lib/messages';
 import type { Tag } from '../lib/tags';
 
 interface Props {
@@ -13,7 +15,9 @@ interface Props {
 }
 
 const { title, href, date, readingTime, excerpt, tags = [], headingLevel = 3 } = Astro.props;
-const displayDate = formatIndexDate(date);
+const { locale } = splitLocale(Astro.url.pathname);
+const t = messagesFor(locale);
+const displayDate = formatIndexDate(date, locale);
 const Heading = `h${headingLevel}` as const;
 ---
 
@@ -22,7 +26,7 @@ const Heading = `h${headingLevel}` as const;
     <div class='post-item-content'>
       <div class='post-item-meta'>
         {displayDate && <time datetime={date?.toISOString()}>{displayDate}</time>}
-        {readingTime && <span>{readingTime}分で読める</span>}
+        {readingTime && <span>{t.readingTime(readingTime)}</span>}
         {tags.map((tag) => (
           <span>{tag.label}</span>
         ))}

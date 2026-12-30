@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PageShell from '../../../components/PageShell.astro';
+import PostArchive from '../../../components/PostArchive.astro';
+import { DEFAULT_LOCALE } from '../../../lib/locale';
+import { messagesFor } from '../../../lib/messages';
+import { activeLocales, getPosts, localePaths, PER_PAGE } from '../../../lib/posts';
+
+export const getStaticPaths = (() => localePaths()) satisfies GetStaticPaths;
+
+const { locale } = Astro.props;
+const t = messagesFor(locale);
+const posts = await getPosts(locale);
+const totalPages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
+---
+
+<Base
+  title={t.posts}
+  description={t.postsDescription}
+  markdownHref={locale === DEFAULT_LOCALE ? '/posts.md' : null}
+  expectHref='#archive-head'
+  locales={await activeLocales()}
+>
+  <PageShell>
+    <PostArchive posts={posts.slice(0, PER_PAGE)} page={1} totalPages={totalPages} />
+  </PageShell>
+</Base>

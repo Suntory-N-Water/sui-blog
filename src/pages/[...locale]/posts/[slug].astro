@@ -1,52 +1,56 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import PageShell from '../../components/PageShell.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import SectionBand from '../../components/SectionBand.astro';
-import ShareLinks from '../../components/ShareLinks.astro';
-import PostIndex from '../../components/PostIndex.astro';
-import PostRow from '../../components/PostRow.astro';
-import TagBadge from '../../components/TagBadge.astro';
+import Base from '../../../layouts/Base.astro';
+import PageShell from '../../../components/PageShell.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SectionBand from '../../../components/SectionBand.astro';
+import ShareLinks from '../../../components/ShareLinks.astro';
+import PostIndex from '../../../components/PostIndex.astro';
+import PostRow from '../../../components/PostRow.astro';
+import TagBadge from '../../../components/TagBadge.astro';
+import { DEFAULT_LOCALE, localePath } from '../../../lib/locale';
+import { messagesFor } from '../../../lib/messages';
 import {
   getPosts,
   type Post,
+  postLocale,
+  postLocales,
   postPath,
+  postPaths,
   postTags,
   readingMinutes,
   relatedPosts,
   updatedAt,
-} from '../../lib/posts';
-import { siteOrigin } from '../../lib/site';
-import { formatIndexDate } from '../../utils/format-date';
-import '../../styles/article.css';
+} from '../../../lib/posts';
+import { siteOrigin } from '../../../lib/site';
+import { formatIndexDate } from '../../../utils/format-date';
+import '../../../styles/article.css';
 
-export const getStaticPaths = (async () => {
-  const relatedCount = 3;
-  const posts = await getPosts();
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post, related: relatedPosts(post, posts, relatedCount) },
-  }));
-}) satisfies GetStaticPaths;
+export const getStaticPaths = (() => postPaths()) satisfies GetStaticPaths;
 
-const { post, related } = Astro.props as { post: Post; related: Post[] };
+const RELATED_COUNT = 3;
+
+const { post } = Astro.props as { post: Post };
+const locale = postLocale(post);
+const t = messagesFor(locale);
+const related = relatedPosts(post, await getPosts(locale), RELATED_COUNT);
+const locales = await postLocales(post.id);
 const { Content } = await render(post);
 
 const origin = siteOrigin(Astro.site);
 const canonical = `${origin}${postPath(post)}`;
-const readingTime = readingMinutes(post.body);
+const readingTime = readingMinutes(post);
 const tags = postTags(post);
 const primaryTag = tags[0] ?? null;
-const publishDate = formatIndexDate(post.data.date);
+const publishDate = formatIndexDate(post.data.date, locale);
 const publishDateTime = post.data.date.toISOString();
 
 const breadcrumbItems = [
-  { label: 'ホーム', href: '/' },
+  { label: t.home, href: localePath(locale, '/') },
   ...(primaryTag
-    ? [{ label: primaryTag.label, href: `/tags/${primaryTag.slug}` }]
-    : [{ label: '記事一覧', href: '/posts' }]),
+    ? [{ label: primaryTag.label, href: localePath(locale, `/tags/${primaryTag.slug}`) }]
+    : [{ label: t.posts, href: localePath(locale, '/posts') }]),
   { label: post.data.title, href: postPath(post) },
 ];
 ---
@@ -54,13 +58,14 @@ const breadcrumbItems = [
 <Base
   title={post.data.title}
   description={post.data.description}
-  image={`${origin}/posts/ogp/${post.id}.png`}
+  image={`${origin}${localePath(locale, `/posts/ogp/${post.id}.png`)}`}
   canonical={canonical}
   type='article'
   publishedTime={publishDateTime}
   modifiedTime={updatedAt(post).toISOString()}
   markdownHref={`${postPath(post)}.md`}
   expectHref='#article-head'
+  locales={locales}
 >
   <PageShell>
     <div class='post-page'>
@@ -74,22 +79,33 @@ const breadcrumbItems = [
 
           <div class='article-meta' data-pagefind-ignore>
             {publishDate && <time datetime={publishDateTime}>{publishDate}</time>}
-            <span>{readingTime}分で読める</span>
+            <span>{t.readingTime(readingTime)}</span>
             {tags.length > 0 && (
               <div class='article-tags'>
-                {tags.map((t) => (
-                  <TagBadge slug={t.slug} label={t.label} />
+                {tags.map((tag) => (
+                  <TagBadge slug={tag.slug} label={tag.label} />
                 ))}
               </div>
             )}
           </div>
 
           {post.data.description && <p class='article-summary'>{post.data.description}</p>}
+
+          {t.translationNotice && (
+            <p class='translation-notice' role='note' data-pagefind-ignore>
+              {`${t.translationNotice} `}
+              {locales.includes(DEFAULT_LOCALE) && (
+                <a href={localePath(DEFAULT_LOCALE, `/posts/${post.id}`)} hreflang={DEFAULT_LOCALE}>
+                  {t.originalPost}
+                </a>
+              )}
+            </p>
+          )}
         </header>
 
         <details class='article-toc' id='article-toc' data-pagefind-ignore>
           <summary class='toc-summary'>
-            <span>目次</span>
+            <span>{t.toc}</span>
             <svg
               class='toc-chevron'
               viewBox='0 0 24 24'
@@ -103,7 +119,7 @@ const breadcrumbItems = [
               <path d='m6 9 6 6 6-6'></path>
             </svg>
           </summary>
-          <nav class='toc-nav' aria-label='目次'>
+          <nav class='toc-nav' aria-label={t.toc}>
             <ul id='toc-list'></ul>
           </nav>
         </details>
@@ -116,21 +132,21 @@ const breadcrumbItems = [
           <div class='foot-actions'>
             <ShareLinks url={canonical} title={post.data.title} />
             <a href={`${postPath(post)}.md`} class='md-link'>
-              この記事を Markdown で取得
+              {t.markdownLink}
             </a>
           </div>
         </footer>
 
         {related.length > 0 && (
-          <aside class='related-section' aria-label='関連する記事' data-pagefind-ignore>
-            <SectionBand title='関連する記事' />
+          <aside class='related-section' aria-label={t.relatedPosts} data-pagefind-ignore>
+            <SectionBand title={t.relatedPosts} />
             <PostIndex>
               {related.map((p) => (
                 <PostRow
                   title={p.data.title}
                   href={postPath(p)}
                   date={p.data.date}
-                  readingTime={readingMinutes(p.body)}
+                  readingTime={readingMinutes(p)}
                   tags={postTags(p)}
                 />
               ))}
@@ -142,6 +158,8 @@ const breadcrumbItems = [
   </PageShell>
 
   <script>
+    import { clientMessages } from '../../../scripts/client-messages';
+
     function buildToc() {
       const content = document.querySelector('.prose');
       const tocList = document.getElementById('toc-list');
@@ -188,10 +206,10 @@ const breadcrumbItems = [
         return;
       }
       button.classList.add('copied');
-      button.setAttribute('aria-label', 'コピーしました');
+      button.setAttribute('aria-label', clientMessages.codeCopied);
       window.setTimeout(() => {
         button.classList.remove('copied');
-        button.setAttribute('aria-label', 'コードをコピー');
+        button.setAttribute('aria-label', clientMessages.copyCode);
       }, COPIED_DURATION_MS);
     });
   </script>
@@ -247,6 +265,20 @@ const breadcrumbItems = [
     font-size: 1rem;
     line-height: 1.75;
     color: var(--color-text-secondary);
+  }
+
+  .translation-notice {
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .translation-notice a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .article-toc {

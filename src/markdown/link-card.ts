@@ -1,5 +1,5 @@
 import { escapeHtml } from './html';
-import { internalPostSlug, rewriteInternalHref } from './links';
+import { internalPost, rewriteInternalHref } from './links';
 import { findPost } from './post-lookup';
 
 const FETCH_TIMEOUT_MS = 8000;
@@ -148,12 +148,12 @@ function card(options: {
 }
 
 export async function renderLinkCard(url: string): Promise<string> {
-  const slug = internalPostSlug(url);
-  if (slug) {
+  const target = internalPost(url);
+  if (target) {
     const href = rewriteInternalHref(url);
-    const post = findPost(slug);
+    const post = findPost(target.locale, target.slug);
     if (!post) {
-      throw new Error(`リンクカードの記事「${slug}」が contents/blog にありません。`);
+      throw new Error(`リンクカードの記事「${href}」が contents/blog にありません。`);
     }
     const thumbnail = post.iconUrl
       ? `<img src="${escapeHtml(post.iconUrl)}" alt="" loading="lazy" decoding="async" class="link-card-icon">`

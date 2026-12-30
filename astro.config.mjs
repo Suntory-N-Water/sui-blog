@@ -1,6 +1,7 @@
 import { unified } from '@astrojs/markdown-remark';
 import { defineConfig, fontProviders } from 'astro/config';
 import { pagefindDev } from './src/integrations/pagefind-dev.ts';
+import { DEFAULT_LOCALE, LOCALES } from './src/lib/locale.ts';
 import { rehypeArticle } from './src/markdown/rehype-article.ts';
 import { remarkArticle } from './src/markdown/remark-article.ts';
 
@@ -13,8 +14,8 @@ export default defineConfig({
   },
   integrations: [pagefindDev()],
   i18n: {
-    defaultLocale: 'ja',
-    locales: ['ja'],
+    defaultLocale: DEFAULT_LOCALE,
+    locales: [...LOCALES],
   },
   markdown: {
     syntaxHighlight: false,

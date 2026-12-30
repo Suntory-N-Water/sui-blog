@@ -1,5 +1,6 @@
 ---
 import { formatIndexDate } from '../utils/format-date';
+import { splitLocale } from '../lib/locale';
 import type { Tag } from '../lib/tags';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const { title, href, date, excerpt, tags = [] } = Astro.props;
-const displayDate = formatIndexDate(date);
+const displayDate = formatIndexDate(date, splitLocale(Astro.url.pathname).locale);
 ---
 
 <a href={href} class='post-card-link'>

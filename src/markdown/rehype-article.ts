@@ -1,6 +1,7 @@
 import { inferRemoteSize } from 'astro/assets/utils/inferRemoteSize.js';
 import type { Element, ElementContent, Root } from 'hast';
 import { visit } from 'unist-util-visit';
+import { fileLocale, type MarkdownFile } from './file-locale';
 import { isExternalHref, rewriteInternalHref } from './links';
 
 const FAVICON_SIZE = 16;
@@ -104,10 +105,25 @@ function transformImageParagraph(node: Element): void {
   node.children = [image, ...caption];
 }
 
+function translateFootnote(node: Element): void {
+  const { className, dataFootnoteBackref } = node.properties;
+  if (Array.isArray(className) && className.includes('footnotes-heading')) {
+    node.children = [{ type: 'text', value: 'Footnotes' }];
+  }
+  if (dataFootnoteBackref !== undefined) {
+    const [reference, repeat] = String(node.properties.ariaLabel).match(/\d+/gu) ?? [];
+    node.properties.ariaLabel = `Back to reference ${reference}${repeat ? `-${repeat}` : ''}`;
+  }
+}
+
 export function rehypeArticle() {
-  return async (tree: Root) => {
+  return async (tree: Root, file: MarkdownFile) => {
+    const locale = fileLocale(file);
     const images: Element[] = [];
     visit(tree, 'element', (node, index, parent) => {
+      if (locale === 'en') {
+        translateFootnote(node);
+      }
       if (node.tagName === 'img') {
         images.push(node);
       }

@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import { localePath, splitLocale } from '../lib/locale';
+import { messagesFor } from '../lib/messages';
+import PageShell from './PageShell.astro';
+
+const { locale } = splitLocale(Astro.url.pathname);
+const t = messagesFor(locale);
+---
+
+<Base title={t.notFound} robots='noindex'>
+  <PageShell>
+    <div class='not-found'>
+      <h1>{t.notFound}</h1>
+      <p class='not-found-desc'>{t.notFoundDescription}</p>
+      <div class='not-found-actions'>
+        <a href={localePath(locale, '/posts')} class='btn btn-primary'>
+          {t.viewPosts}
+        </a>
+        <button type='button' class='btn' data-history-back>
+          {t.goBack}
+        </button>
+      </div>
+    </div>
+  </PageShell>
+
+  <script>
+    const backBtn = document.querySelector<HTMLButtonElement>('[data-history-back]');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        window.history.back();
+      });
+    }
+  </script>
+</Base>
+
+<style>
+  .not-found {
+    padding-block: 3rem 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .not-found {
+      padding-top: 4rem;
+    }
+  }
+
+  .not-found h1 {
+    font-size: 1.875rem;
+    line-height: 1.25;
+  }
+
+  .not-found-desc {
+    margin-top: 0.5rem;
+    color: var(--color-text-secondary);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+
+  .btn:hover {
+    background: var(--color-surface);
+  }
+
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-brand-ring);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-brand-hover);
+    color: var(--color-primary-foreground);
+  }
+</style>

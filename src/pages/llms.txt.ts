@@ -5,7 +5,8 @@ import { SITE_TAGLINE, SITE_TITLE, siteOrigin } from '../lib/site';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = siteOrigin(site);
-  const posts = await getPosts();
+  const posts = await getPosts('ja');
+  const englishPosts = await getPosts('en');
 
   const lines = [
     `# ${SITE_TITLE}`,
@@ -29,6 +30,14 @@ export const GET: APIRoute = async ({ site }) => {
     '## 記事',
     '',
     ...posts.map((post) => postListItem(origin, post)),
+    ...(englishPosts.length > 0
+      ? [
+          '',
+          '## 英語の記事(AI による翻訳)',
+          '',
+          ...englishPosts.map((post) => postListItem(origin, post)),
+        ]
+      : []),
   ];
 
   return new Response(`${lines.join('\n')}\n`, {

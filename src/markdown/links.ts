@@ -1,5 +1,9 @@
+import { DEFAULT_LOCALE, type Locale, localePath } from '../lib/locale';
+
 const SITE_HOSTS = new Set(['blog.suise.dev', 'suntory-n-water.com', 'www.suntory-n-water.com']);
-const POST_PATH = /^\/(?:blog|posts)\/([^/?#]+)\/?([?#].*)?$/u;
+const POST_PATH = /^(\/en)?\/(?:blog|posts)\/([^/?#]+)\/?([?#].*)?$/u;
+
+type PostLink = { locale: Locale; slug: string; suffix: string };
 
 function sitePath(href: string): string | null {
   if (!/^https?:\/\//u.test(href)) {
@@ -12,25 +16,25 @@ function sitePath(href: string): string | null {
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
-function matchPostPath(path: string): { slug: string; suffix: string } | null {
+function matchPostPath(path: string): PostLink | null {
   const match: RegExpExecArray | null = POST_PATH.exec(path);
   if (match === null) {
     return null;
   }
-  const [, slug, suffix] = match;
+  const [, prefix, slug, suffix] = match;
   if (!slug) {
     return null;
   }
-  return { slug, suffix: suffix ?? '' };
+  return { locale: prefix ? 'en' : DEFAULT_LOCALE, slug, suffix: suffix ?? '' };
 }
 
-export function internalPostSlug(href: string): string | null {
+export function internalPost(href: string): { locale: Locale; slug: string } | null {
   const path = sitePath(href);
   const post = path === null ? null : matchPostPath(path);
   if (post === null || post.slug === 'page' || post.slug === 'ogp') {
     return null;
   }
-  return decodeURIComponent(post.slug);
+  return { locale: post.locale, slug: decodeURIComponent(post.slug) };
 }
 
 export function rewriteInternalHref(href: string): string {
@@ -39,7 +43,7 @@ export function rewriteInternalHref(href: string): string {
   if (post === null) {
     return href;
   }
-  return `/posts/${post.slug}${post.suffix}`;
+  return localePath(post.locale, `/posts/${post.slug}${post.suffix}`);
 }
 
 export function isExternalHref(href: string): boolean {

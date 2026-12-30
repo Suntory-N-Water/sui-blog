@@ -1,3 +1,5 @@
+import type { Locale } from '../lib/locale';
+
 const TIME_ZONE = 'Asia/Tokyo';
 
 const dateParts = new Intl.DateTimeFormat('en-US', {
@@ -15,9 +17,14 @@ function partsOf(date: Date) {
   return found;
 }
 
-export function formatIndexDate(date: Date | null | undefined) {
+const englishDate = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, dateStyle: 'medium' });
+
+export function formatIndexDate(date: Date | null | undefined, locale: Locale) {
   if (!date) {
     return null;
+  }
+  if (locale === 'en') {
+    return englishDate.format(date);
   }
   const { year, month, day } = partsOf(date);
   return `${year}/${Number(month)}/${Number(day)}`;

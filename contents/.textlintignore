@@ -1,3 +1,5 @@
+blog/en/**
+
 # 既存のブログファイルをtextlintの対象外にする
 blog/2025-03-17_add-blog-to-portfolio.md
 blog/2025-03-20_messaging-api-github-pr.md

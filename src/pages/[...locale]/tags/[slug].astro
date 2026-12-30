@@ -1,0 +1,89 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import PageShell from '../../../components/PageShell.astro';
+import ArchiveHead from '../../../components/ArchiveHead.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PostIndex from '../../../components/PostIndex.astro';
+import PostRow from '../../../components/PostRow.astro';
+import { LOCALES, localeParam, localePath } from '../../../lib/locale';
+import { messagesFor } from '../../../lib/messages';
+import {
+  getPosts,
+  postPath,
+  postTags,
+  readingMinutes,
+  summarizeTags,
+  tagLocales,
+} from '../../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const byLocale = await Promise.all(
+    LOCALES.map(async (locale) => {
+      const posts = await getPosts(locale);
+      return summarizeTags(posts).map((tag) => ({
+        params: { locale: localeParam(locale), slug: tag.slug },
+        props: {
+          locale,
+          tag,
+          posts: posts.filter((post) => postTags(post).some(({ slug }) => slug === tag.slug)),
+        },
+      }));
+    }),
+  );
+  return byLocale.flat();
+}) satisfies GetStaticPaths;
+
+const { locale, tag, posts } = Astro.props;
+const { label } = tag;
+const t = messagesFor(locale);
+---
+
+<Base
+  title={t.tagTitle(label)}
+  description={t.tagDescription(label)}
+  expectHref='#archive-head'
+  locales={await tagLocales(tag.slug)}
+>
+  <PageShell>
+    <div class='tag-page'>
+      <Breadcrumbs
+        items={[
+          { label: t.home, href: localePath(locale, '/') },
+          { label: t.tags, href: localePath(locale, '/tags') },
+          { label, href: Astro.url.pathname },
+        ]}
+      />
+      <ArchiveHead title={label} sub={t.postCount(posts.length)} />
+      <section class='tag-posts'>
+        <PostIndex>
+          {posts.map((post) => (
+            <PostRow
+              title={post.data.title}
+              href={postPath(post)}
+              date={post.data.date}
+              readingTime={readingMinutes(post)}
+              excerpt={post.data.description}
+              tags={postTags(post)}
+              headingLevel={2}
+            />
+          ))}
+        </PostIndex>
+      </section>
+    </div>
+  </PageShell>
+</Base>
+
+<style>
+  .tag-page {
+    padding-block: 1rem 3rem;
+  }
+
+  .tag-page :global(.archive-head) {
+    padding-top: 1.5rem;
+  }
+
+  .tag-posts {
+    margin-top: 1.5rem;
+  }
+</style>

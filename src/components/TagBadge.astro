@@ -1,4 +1,6 @@
 ---
+import { localePath, splitLocale } from '../lib/locale';
+
 interface Props {
   slug: string;
   label: string;
@@ -7,9 +9,10 @@ interface Props {
 }
 
 const { slug, label, count, size = 'sm' } = Astro.props;
+const href = localePath(splitLocale(Astro.url.pathname).locale, `/tags/${slug}`);
 ---
 
-<a href={`/tags/${slug}`} class:list={['tag-badge', size === 'md' && 'is-md']}>
+<a href={href} class:list={['tag-badge', size === 'md' && 'is-md']}>
   {label}
   {typeof count === 'number' && <span class='tag-count'>{count}</span>}
 </a>

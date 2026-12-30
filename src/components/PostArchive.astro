@@ -3,6 +3,8 @@ import ArchiveHead from './ArchiveHead.astro';
 import PostIndex from './PostIndex.astro';
 import PostRow from './PostRow.astro';
 import Pagination from './Pagination.astro';
+import { localePath, splitLocale } from '../lib/locale';
+import { messagesFor } from '../lib/messages';
 import { type Post, postPath, postTags, readingMinutes } from '../lib/posts';
 
 interface Props {
@@ -12,14 +14,16 @@ interface Props {
 }
 
 const { posts, page, totalPages } = Astro.props;
-const sub = `${page} / ${totalPages} ページ`;
+const { locale } = splitLocale(Astro.url.pathname);
+const t = messagesFor(locale);
+const basePath = localePath(locale, '/posts');
 ---
 
 <section class='archive-section'>
-  <ArchiveHead title='記事一覧' sub={sub} />
+  <ArchiveHead title={t.posts} sub={t.pageOf(page, totalPages)} />
 
   {posts.length === 0 ? (
-    <p class='empty'>まだ記事がありません。</p>
+    <p class='empty'>{t.noPosts}</p>
   ) : (
     <div class='archive-list'>
       <PostIndex>
@@ -28,7 +32,7 @@ const sub = `${page} / ${totalPages} ページ`;
             title={post.data.title}
             href={postPath(post)}
             date={post.data.date}
-            readingTime={readingMinutes(post.body)}
+            readingTime={readingMinutes(post)}
             excerpt={post.data.description}
             tags={postTags(post)}
             headingLevel={2}
@@ -39,7 +43,7 @@ const sub = `${page} / ${totalPages} ページ`;
   )}
 </section>
 
-{totalPages > 1 && <Pagination currentPage={page} totalPages={totalPages} basePath='/posts' />}
+{totalPages > 1 && <Pagination currentPage={page} totalPages={totalPages} basePath={basePath} />}
 
 <style>
   .archive-section {
