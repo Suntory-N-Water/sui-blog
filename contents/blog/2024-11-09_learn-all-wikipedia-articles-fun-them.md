@@ -23,7 +23,7 @@ https://www.youtube.com/watch?v=sK3HqLwag_w&list=WL&index=38
 
 ## できたもの
 
-https://github.com/Suntory-N-Water/word-vectors-api
+https://github.com/suise-dev/word-vectors-api
 
 API にして公開したら面白そうだな～と思いましたが、Render だと学習データの容量が重くて NG な点とできる限り無料で運用したかったのでやめました🤔
 学習させた model データもありますのでぜひ遊んでみてください。

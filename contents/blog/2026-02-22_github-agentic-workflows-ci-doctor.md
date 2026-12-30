@@ -505,7 +505,7 @@ gh secret set COPILOT_GITHUB_TOKEN
 
 fetch-docs の失敗から Issue 作成まで約 4 分ほどで、そのうちエージェント本体の実行は 2 分 27 秒、残りはセキュリティ基盤の環境構築です。
 
-実際にエージェントが作成した Issue #32 は[こちら](https://github.com/Suntory-N-Water/claude-code-changelog-viewer/issues/32)です。
+実際にエージェントが作成した Issue #32 は[こちら](https://github.com/suise-dev/claude-code-changelog-viewer/issues/32)です。
 
 ![GitHub Agentic Workflowで作成されたissue](https://assets.blog.suise.dev/images/150a5fa239bbb9928350.webp)
 

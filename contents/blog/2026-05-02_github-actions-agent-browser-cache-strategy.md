@@ -218,7 +218,7 @@ Need to get 66.9 MB of archives.
 
 ### Chrome バイナリのみキャッシュ
 
-`~/.agent-browser/browsers/` を `actions/cache` でキャッシュして Chrome の再ダウンロードをスキップする方法です。このアプローチの[検証ワークフロー](https://github.com/Suntory-N-Water/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-chrome.yml)はこちらです。
+`~/.agent-browser/browsers/` を `actions/cache` でキャッシュして Chrome の再ダウンロードをスキップする方法です。このアプローチの[検証ワークフロー](https://github.com/suise-dev/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-chrome.yml)はこちらです。
 
 キャッシュヒット時のログで `✓ Chrome 148.0.7778.97 is already installed` が確認でき、Chrome のダウンロードはスキップされています。ただしシステム依存の `apt-get` は毎回実行されるため、ほとんど改善しませんでした。
 
@@ -230,7 +230,7 @@ Chrome のダウンロードの 2.5 秒を節約しても、APT の 30 秒超は
 
 ### 最小パッケージの手動指定
 
-`--with-deps` を使わず、実際に不足している 2 パッケージだけを直接指定する方法です。このアプローチの[検証ワークフロー](https://github.com/Suntory-N-Water/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-min-packages.yml)はこちらです。
+`--with-deps` を使わず、実際に不足している 2 パッケージだけを直接指定する方法です。このアプローチの[検証ワークフロー](https://github.com/suise-dev/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-min-packages.yml)はこちらです。
 
 | | ベースライン | 計測範囲(5回) |
 |---|---|---|
@@ -242,10 +242,10 @@ Chrome のダウンロードの 2.5 秒を節約しても、APT の 30 秒超は
 
 `.deb` ファイルそのものをキャッシュし、ヒット時は `apt-get update` なしで `dpkg` から直接インストールする方法です。
 
-既存ライブラリを調べると、最も使われているのが [awalsh128/cache-apt-pkgs-action](https://github.com/awalsh128/cache-apt-pkgs-action)(★346)でした。このアクションを使った[検証ワークフロー](https://github.com/Suntory-N-Water/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-apt-packages.yml)はこちらです。
+既存ライブラリを調べると、最も使われているのが [awalsh128/cache-apt-pkgs-action](https://github.com/awalsh128/cache-apt-pkgs-action)(★346)でした。このアクションを使った[検証ワークフロー](https://github.com/suise-dev/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-apt-packages.yml)はこちらです。
 動作確認では最速(ヒット時 4 秒)でしたが、内部で `actions/cache@v4`(Node.js 20)を使用しています。そのため、Node.js 20 の廃止予定(2026 年 9 月 16 日)以降に動作しなくなる可能性があり、[Issue #193](https://github.com/awalsh128/cache-apt-pkgs-action/issues/193) や [PR #198](https://github.com/awalsh128/cache-apt-pkgs-action/pull/198) で議論されているものの、メンテナンスの動きが止まっています。
 
-もう 1 つ調べたのが [gerlero/apt-install](https://github.com/gerlero/apt-install) です。このアクションを使った[検証ワークフロー](https://github.com/Suntory-N-Water/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-apt-gerlero.yml)はこちらです。シェルスクリプトのみで構成された composite action[^composite] で、内部の `actions/cache@v5` は Node.js 24 を使用しているため廃止リスクはありません。ただしキャッシュヒット時も `apt-get update` を実行するため、ヒット時でも 20 秒かかりました。
+もう 1 つ調べたのが [gerlero/apt-install](https://github.com/gerlero/apt-install) です。このアクションを使った[検証ワークフロー](https://github.com/suise-dev/github-actions-agent-browser-cache-strategy/blob/main/.github/workflows/cache-apt-gerlero.yml)はこちらです。シェルスクリプトのみで構成された composite action[^composite] で、内部の `actions/cache@v5` は Node.js 24 を使用しているため廃止リスクはありません。ただしキャッシュヒット時も `apt-get update` を実行するため、ヒット時でも 20 秒かかりました。
 
 | 実装 | 計測範囲(4回) | Node.js 問題 |
 |---|---|---|
@@ -402,7 +402,7 @@ https://github.com/awalsh128/cache-apt-pkgs-action/issues/193
 
 https://github.com/gerlero/apt-install
 
-https://github.com/Suntory-N-Water/github-actions-agent-browser-cache-strategy
+https://github.com/suise-dev/github-actions-agent-browser-cache-strategy
 
 [^apt]: Advanced Package Tool の略。Ubuntu などの GNU/Linux ディストリビューションで使われるパッケージ管理システムです。
 [^dpkg]: `.deb` パッケージファイルを直接インストール・管理するローレベルのツール。`apt-get` の内部でも使われています。

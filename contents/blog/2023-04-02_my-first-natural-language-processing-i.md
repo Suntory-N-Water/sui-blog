@@ -176,4 +176,4 @@ Received message: ピピーっ！👮👮ネガティブ警察です🚨🚨🚨
 
 ## その他
 
-github → https://github.com/Suntory-N-Water/NegativeCommentsCheck
+github → https://github.com/suise-dev/NegativeCommentsCheck

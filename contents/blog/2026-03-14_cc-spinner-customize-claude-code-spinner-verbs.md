@@ -125,7 +125,7 @@ Claude Code で作業していると、処理待ちの時間が意外と長い�
 先日、「[Claude CodeのSpinner Verbsに癒されてみた](https://dev.classmethod.jp/articles/claude-code-spinner-verbs/)」という記事を読みました。`~/.claude/settings.json` に直接書き込んでカスタマイズする方法と、顔文字や絵文字系などのサンプル集が紹介されていて、読んでいるだけで楽しい記事でした。
 これを読んでふと、「アニメのセリフを入れたらもっと楽しくなるのでは？」と思い、テーマを共有・適用できる CLI ツール「[cc-spinner](https://www.npmjs.com/package/@suntory-n-water/cc-spinner)」を1日で作って OSS として公開しました。
 
-https://github.com/Suntory-N-Water/cc-spinner
+https://github.com/suise-dev/cc-spinner
 
 ## Spinner Verbs とは
 
@@ -173,7 +173,7 @@ Claude Code の処理待ちは長いときだと数十秒続きます。その�
 
 ## cc-spinner の使い方
 
-[cc-spinner](https://github.com/Suntory-N-Water/cc-spinner) は `npx` でそのまま実行できます。
+[cc-spinner](https://github.com/suise-dev/cc-spinner) は `npx` でそのまま実行できます。
 
 ### テーマを適用する
 
@@ -254,7 +254,7 @@ npx @suntory-n-water/cc-spinner add owner/repo
 
 ## 参考
 
-https://github.com/Suntory-N-Water/cc-spinner
+https://github.com/suise-dev/cc-spinner
 
 https://dev.classmethod.jp/articles/claude-code-spinner-verbs/
 

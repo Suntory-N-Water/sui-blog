@@ -55,9 +55,9 @@ ORM: Prisma
 データベース: Vercel Postgres
 ホスティング: Vercel
 
-リポジトリ: https://github.com/Suntory-N-Water/inori-track
+リポジトリ: https://github.com/suise-dev/inori-track
 
-https://github.com/Suntory-N-Water/inori-track
+https://github.com/suise-dev/inori-track
 
 ## 実際に使ってみる
 

@@ -384,7 +384,7 @@ touch hooks/dynamic-context-skill-loader.ts hooks/context-skills-schema.json hoo
 実際に設定ファイルを定義していきましょう。今回は検証のため GitHub の操作を楽にするためのスキルを用意しました。
 詳細はこちらからご確認ください。
 
-https://github.com/Suntory-N-Water/sui-blog/tree/main/.claude/skills/managing-git-github-workflow
+https://github.com/suise-dev/sui-blog/tree/main/.claude/skills/managing-git-github-workflow
 
 スキル名は `managing-git-github-workflow` ですので、設定ファイルでは以下のように定義します。
 `git` という単語を必須項目に設定して、その他の単語(`add` や `プルリク`)は任意キーワードとして定義します。これにより「Git でプルリクまでよろしく！」のような、スキルが実行されるか判断が難しい内容でも、Claude Code へスキルを実行するよう確実に指示を与えることが可能です。

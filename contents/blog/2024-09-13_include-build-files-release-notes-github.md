@@ -111,7 +111,7 @@ https://github.com/TheDoctor0/zip-release
 
 修正したところ、無事 Release Note にファイルを添付できました。
 
-https://github.com/Suntory-N-Water/flea-assist-plus/releases/tag/0.0.3
+https://github.com/suise-dev/flea-assist-plus/releases/tag/0.0.3
 
 ```yaml
 name: Create Release Note

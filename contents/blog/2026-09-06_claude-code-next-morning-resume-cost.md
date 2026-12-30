@@ -341,4 +341,4 @@ https://zenn.dev/odacchi/articles/claude-code-prompt-cache-ttl
 
 https://blog.suise.dev/posts/claude-code-usage-otel-cloudflare-d1
 
-https://github.com/Suntory-N-Water/cc-monitor-worker
+https://github.com/suise-dev/cc-monitor-worker

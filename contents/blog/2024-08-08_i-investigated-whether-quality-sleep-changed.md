@@ -215,7 +215,7 @@ https://developer.apple.com/documentation/healthkit
 
 ## 使用したソースコード
 
-https://github.com/Suntory-N-Water/healthcare-sleep-analysis
+https://github.com/suise-dev/healthcare-sleep-analysis
 
 
 

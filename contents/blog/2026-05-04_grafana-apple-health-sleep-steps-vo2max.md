@@ -26,7 +26,7 @@ tags:
 
 セットアップの手順は、次のリポジトリの README に書いています。
 
-https://github.com/Suntory-N-Water/apple-health-grafana
+https://github.com/suise-dev/apple-health-grafana
 
 ## 歩数の推移
 

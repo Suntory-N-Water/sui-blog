@@ -40,7 +40,7 @@ Claude Code のプランモードでファイルを作らせたあと、しば�
 EnterPlanMode[^enter-plan-mode] ツールの実行時に発火する Hook で、文体指針を Claude に注入します。
 「過剰な形容詞・感嘆・誇張を削除」「言い切る」「同じことを二度書かない」といった指示を自動で渡します。
 
-https://gist.github.com/Suntory-N-Water/014ef19e993a2db4ea3761b6dd81c9e8#file-plan-mode-style-ts
+https://gist.github.com/suise-dev/014ef19e993a2db4ea3761b6dd81c9e8#file-plan-mode-style-ts
 
 文体の指示はプランモードでしか使いません。会話全体に影響する CLAUDE.md ではなく、Hooks で動的に注入する方が適しています。
 
@@ -57,7 +57,7 @@ https://x.com/rikkamajp/status/2067571351481987098?s=20
 原本は移動も改名もしません。Claude Code が内部で参照しているファイルパスを壊さないためです。
 人間が見返すときだけ、読みやすい名前でアクセスできます。
 
-https://gist.github.com/Suntory-N-Water/014ef19e993a2db4ea3761b6dd81c9e8#file-create-plan-link-ts
+https://gist.github.com/suise-dev/014ef19e993a2db4ea3761b6dd81c9e8#file-create-plan-link-ts
 
 離席して戻ったときや、並行して計画だけ作らせていたときに「あのプランどれだっけ」とならずに済みます。
 

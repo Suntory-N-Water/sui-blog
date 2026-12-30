@@ -280,7 +280,7 @@ EmDash の公式テンプレートはマーケティング・ブログ・ポー�
 - `src/pages/rss.xml.ts`
 - `src/utils/reading-time.ts`
 
-詳細な移植内容は[こちらのコミット履歴](https://github.com/Suntory-N-Water/sui-corporate-example/commit/f241053daa2f6c17aaa7d8d11c2cb5479b46a3f6)を見てください。
+詳細な移植内容は[こちらのコミット履歴](https://github.com/suise-dev/sui-corporate-example/commit/f241053daa2f6c17aaa7d8d11c2cb5479b46a3f6)を見てください。
 CSS 変数(`--color-accent` など)はマーケティングテンプレートのものが使われるので、レイアウトが崩れることなくテーマが統一された状態でブログが表示されます。
 
 ## 実際にブログを公開してみる
@@ -315,7 +315,7 @@ https://sui-corporate-example.ayasnppk00.workers.dev/
 CSSは `theme.css` が本来のカスタマイズ用ファイルになりますが、現状は `Base.astro` の `<style is:global>` が後優先で反映されます。
 そのため、`src/layouts/Base.astro` に設定されている CSS 変数を上書きする形で、全体のテーマカラーやフォントを変更するのが良さそうです。
 
-このように柔らかい雰囲気の色にしてみました。実際の変更は[こちらのコミット履歴](https://github.com/Suntory-N-Water/sui-corporate-example/commit/5e881980ba3bb94ec9913ceba1ffd4f4402e3acf)を見てください。
+このように柔らかい雰囲気の色にしてみました。実際の変更は[こちらのコミット履歴](https://github.com/suise-dev/sui-corporate-example/commit/5e881980ba3bb94ec9913ceba1ffd4f4402e3acf)を見てください。
 
 ![カスタマイズ後のサイト全体の雰囲気](https://assets.blog.suise.dev/images/28cd6a0b7c41fc4d3e82.webp)
 

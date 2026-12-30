@@ -144,7 +144,7 @@ https://code.claude.com/docs/en/sub-agents
 
 https://code.claude.com/docs/en/monitoring-usage
 
-https://github.com/Suntory-N-Water/cc-monitor-worker
+https://github.com/suise-dev/cc-monitor-worker
 
 [^built-in]: Claude Code 本体に同梱されている subagent のこと。ユーザーが定義するカスタム agent と対比して使われる呼び方で、公式ドキュメントでも [Built-in subagents](https://code.claude.com/docs/en/sub-agents#built-in-subagents) として整理されています。
 [^cross-tab]: 2 つの軸(ここでは `agent_type` と `model`)の組み合わせごとに件数や平均値を出した表のこと。どの agent がどのモデルで動いていたか、その分布が一目で分かります。

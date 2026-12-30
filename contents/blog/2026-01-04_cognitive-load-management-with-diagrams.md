@@ -237,7 +237,7 @@ diagram:
 
 本ブログは Astro で開発しており、Astro の Markdown ファイルに記述されたフロントマターを型安全に解析しています。`diagram` 配下の `type` セクションの値に応じて専用のコンポーネントを用意し、それらを上から順に読み込んでレンダリングするしくみです。詳細な実装は、以下のリポジトリをご確認ください。
 
-https://github.com/Suntory-N-Water/sui-blog/tree/main/src/components/feature/diagram
+https://github.com/suise-dev/sui-blog/tree/main/src/components/feature/diagram
 
 フロントマターに定義された `diagram` 情報をもとに、記事を書いたあとに追加の工数をほとんどかけることなく図解ページを生成できました。
 

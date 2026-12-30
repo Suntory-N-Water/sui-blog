@@ -243,7 +243,7 @@ Claude Code 側では、`~/.claude/settings.json` に `env` を設定します�
 
 ## D1 に保存するデータ
 
-詳しい実装は [Suntory-N-Water/cc-monitor-worker](https://github.com/Suntory-N-Water/cc-monitor-worker) にありますので、興味ある人は見てみてください！Cloudflare Workers のデプロイ先を変更するだけで動作するしくみにはなっています。
+詳しい実装は [suise-dev/cc-monitor-worker](https://github.com/suise-dev/cc-monitor-worker) にありますので、興味ある人は見てみてください！Cloudflare Workers のデプロイ先を変更するだけで動作するしくみにはなっています。
 
 最初は Skill の起動ログだけを考えていましたが、Claude Code の利用状況を見るなら、コストやトークン使用量も同じ場所に保存した方が見やすいです。現在は、以下のようなテーブルに分けています。
 
@@ -336,6 +336,6 @@ https://developers.cloudflare.com/workers/reference/protocols/
 
 https://developers.cloudflare.com/d1/
 
-https://github.com/Suntory-N-Water/cc-monitor-worker
+https://github.com/suise-dev/cc-monitor-worker
 
 https://techblog.zozo.com/entry/claudecode-otel

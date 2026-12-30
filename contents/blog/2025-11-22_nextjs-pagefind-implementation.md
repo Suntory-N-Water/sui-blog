@@ -127,4 +127,4 @@ https://www.petemillspaugh.com/nextjs-search-with-pagefind
 作成したコードを載せてもよかったのですが、フロントエンドを触るのが久しぶりすぎたので気になる人だけ見てください…(結構汚いです)
 本当は検索で引っかかった記事アイコンのキャッシュとかもできたらよいですね。
 
-https://github.com/Suntory-N-Water/sui-blog/blob/main/src/components/feature/search/search-dialog.tsx
+https://github.com/suise-dev/sui-blog/blob/main/src/components/feature/search/search-dialog.tsx

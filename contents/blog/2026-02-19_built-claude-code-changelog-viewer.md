@@ -184,7 +184,7 @@ https://claude-code-log.com/
 
 GitHubリポジトリも公開しています。
 
-https://github.com/Suntory-N-Water/claude-code-changelog-viewer
+https://github.com/suise-dev/claude-code-changelog-viewer
 
 やっていることはシンプルで、Claude Codeの公式CHANGELOGを自動取得して、日本語に翻訳し、各変更の恩恵を解説するサイトです。
 GitHub Actionsで毎時実行されるので、新しいバージョンがリリースされれば自動的に反映されます。私が手動で何かする必要はありません。
@@ -256,7 +256,7 @@ https://claude-code-log.com/notify
 
 ソースコードはこちらです。
 
-https://github.com/Suntory-N-Water/claude-code-changelog-viewer/blob/main/apps/changelog-fetcher/src/ai/gemini-client.ts
+https://github.com/suise-dev/claude-code-changelog-viewer/blob/main/apps/changelog-fetcher/src/ai/gemini-client.ts
 
 ### ドキュメントの自動追跡
 
